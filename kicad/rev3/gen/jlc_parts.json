@@ -62,7 +62,7 @@
   "model": "502585-0470",
   "type": "extended",
   "stock": 22696,
-  "pkg": "SMD,P=1.5mm,Surface Mount\uff0cRight Angle"
+  "pkg": "SMD,P=1.5mm,Surface Mount，Right Angle"
  },
  {
   "MPN": "ADC128D818CIMTX/NOPB",
@@ -1662,5 +1662,83 @@
   "type": "extended",
   "stock": 0,
   "pkg": "THrough hole"
+ },
+ {
+  "MPN": "1N4148W-7-F",
+  "Value": "1N4148W",
+  "Footprint": "Diode_SMD:D_SOD-123",
+  "Qty": 0,
+  "Refs": "",
+  "match": "exact",
+  "LCSC": "C83528",
+  "model": "1N4148W-7-F",
+  "type": "extended",
+  "stock": null,
+  "pkg": ""
+ },
+ {
+  "MPN": "PMEG2005EB,115",
+  "Value": "PMEG2005EB",
+  "Footprint": "Diode_SMD:D_SOD-523",
+  "Qty": 0,
+  "Refs": "",
+  "match": "exact",
+  "LCSC": "C133634",
+  "model": "PMEG2005EB,115",
+  "type": "extended",
+  "stock": null,
+  "pkg": ""
+ },
+ {
+  "MPN": "C0603C101J5GACTU",
+  "Value": "100pF",
+  "Footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+  "Qty": 0,
+  "Refs": "",
+  "match": "exact",
+  "LCSC": "C2167328",
+  "model": "C0603C101J5GACTU",
+  "type": "extended",
+  "stock": null,
+  "pkg": ""
+ },
+ {
+  "MPN": "C0603C224K3RACTU",
+  "Value": "220nF",
+  "Footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+  "Qty": 0,
+  "Refs": "",
+  "match": "exact",
+  "LCSC": "C2167342",
+  "model": "C0603C224K3RACTU",
+  "type": "extended",
+  "stock": null,
+  "pkg": ""
+ },
+ {
+  "MPN": "CRCW251215R0FKEG",
+  "Value": "15",
+  "Footprint": "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder",
+  "Qty": 0,
+  "Refs": "",
+  "match": "exact",
+  "LCSC": "C2077727",
+  "model": "CRCW251215R0FKEG",
+  "type": "extended",
+  "stock": null,
+  "pkg": ""
+ },
+ {
+  "MPN": "RC2512FK-0722RL",
+  "Value": "22",
+  "Footprint": "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder",
+  "Qty": 0,
+  "Refs": "",
+  "match": "series",
+  "LCSC": "C137007",
+  "model": "RC2512JK-0722RL",
+  "type": "extended",
+  "stock": null,
+  "pkg": ""
  }
 ]

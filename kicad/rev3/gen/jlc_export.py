@@ -49,6 +49,10 @@ SUBSTITUTE = {
     "C0603C820J5GACTU": ("C1683", "FH 0603CG820J500NT", "82 pF 50 V C0G 5 % 0603"),
     "RC0603FR-0762KL": ("C23221", "UniOhm 0603WAF6202T5E", "62 k 1 % 0603"),
     "ERJ-6ENF60R4V": ("C72998", "UniOhm 0805W8F604JT5E", "60.4 Ohm 1 % 0805"),
+    # added 2026-11-29 (schematic review): the stocked code of the same series, or an equivalent
+    "CRCW251215R0FKEG": ("C3009010", "Vishay CRCW251215R0JNEG", "same series, 5 % (pre-charge current limit)"),
+    "RC2512FK-0722RL": ("C137007", "Yageo RC2512JK-0722RL", "same series, 5 % (pre-charge current limit)"),
+    "C0603C224K3RACTU": ("C106857", "Yageo CC0603KRX7R8BB224", "220 nF 25 V X7R 0603"),
 }
 # fitted by hand, not by JLC (2026-11-26): the through-hole connectors (power and JST headers). The fine-pitch SMD
 # ones stay with JLC: USB-C J32 (0.5 mm pins), the CAN CLIK-Mates J34 / J35
@@ -105,13 +109,16 @@ def main():
         for f in sorted(tmp.glob("*")):
             z.write(f, f.name)
     # BOM
-    run("kicad-cli", "sch", "export", "bom", "--fields", "MPN,Value,Footprint,${QUANTITY},Reference",
-        "--labels", "MPN,Value,Footprint,Qty,References", "--group-by", "MPN,Footprint", "--sort-field", "MPN",
+    run("kicad-cli", "sch", "export", "bom", "--fields", "MPN,Value,Footprint,${QUANTITY},Reference,${DNP}",
+        "--labels", "MPN,Value,Footprint,Qty,References,DNP", "--group-by", "MPN,Footprint,${DNP}", "--sort-field", "MPN",
         "-o", str(tmp / "bom.csv"), str(SCH))
     by_mpn = {p["MPN"]: p for p in PARTS}
     bom, left, subs, glob_, fitted = [], [], [], [], []
     for r in csv.DictReader((tmp / "bom.csv").open()):
         mpn = r["MPN"].strip()
+        if r.get("DNP", "").strip():
+            left.append((r["Value"], r["References"], f"not fitted (DNP), {mpn}: sized once the loads are known"))
+            continue
         if not mpn or mpn.startswith("none"):
             left.append((r["Value"], r["References"], mpn))
             continue

@@ -89,14 +89,17 @@ def main():
             "-o", str(OUT / f"assembly_{side}.pdf"), str(je.BOARD))
         crop(OUT / f"assembly_{side}.pdf")
     # BOM
-    run("kicad-cli", "sch", "export", "bom", "--fields", "MPN,Value,Footprint,${QUANTITY},Reference",
-        "--labels", "MPN,Value,Footprint,Qty,References", "--group-by", "MPN,Footprint", "--sort-field", "MPN",
+    run("kicad-cli", "sch", "export", "bom", "--fields", "MPN,Value,Footprint,${QUANTITY},Reference,${DNP}",
+        "--labels", "MPN,Value,Footprint,Qty,References,DNP", "--group-by", "MPN,Footprint,${DNP}", "--sort-field", "MPN",
         "-o", str(tmp / "bom.csv"), str(je.SCH))
     kind = footprint_types()
     bom, left = [], []
     for r in csv.DictReader((tmp / "bom.csv").open()):
         mpn = r["MPN"].strip()
         rr = je.refs(r["References"])
+        if r.get("DNP", "").strip():
+            left.append((r["Value"], ",".join(rr), "not fitted (DNP): sized once the loads are known"))
+            continue
         if not mpn or mpn.startswith("none"):
             why = "fitted by the customer" if all(hand_fit(x) for x in rr) else "not a part: " + (mpn[5:].strip(" :") or "PCB feature")
             left.append((r["Value"], ",".join(rr), why))

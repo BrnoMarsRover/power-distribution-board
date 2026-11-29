@@ -221,7 +221,7 @@ def design_rail(r):
                                            f"{v['c_tmr'] * v['k_tmr'] * 1e3:.0f} ms"),
         ("R_ISCP", iscp),
         ("R_IMON", f"{fmt_r(v['r_imon'])} -> {v['mv_per_a']:.0f} mV/A, {ADC_FULL_SCALE_V:g} V at {v['i_fs']:.0f} A"),
-        ("C_g / R_g (pre-charge slew)", f"{fmt_c(v['c_g'])} / 330R -> {v['i_inrush']:.1f} A for {v['t_ramp'] * 1e3:.0f} ms"),
+        ("C_g / R_g (pre-charge slew)", f"{fmt_c(v['c_g'])} / 1k -> {v['i_inrush']:.1f} A for {v['t_ramp'] * 1e3:.0f} ms" + (" (R_PRE 22R caps it at 0.33-0.49 A)" if r["v"] < 30 else " (R_PRE 15R)")),
         ("Pre-charge FET stress", f"{v['energy']:.2f} J, {r['v'] * v['i_inrush']:.0f} W peak (ASSUMED "
                                   f"{fmt_c(v['c_load'])} load) - check its SOA"),
         ("C_BST", f"{v['n_bst']} x {fmt_c(C_BST_PART[1])}/50V X7R 1210 (need {fmt_c(v['c_bst_req'])} at 12 V; counted at "

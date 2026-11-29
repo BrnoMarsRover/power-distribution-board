@@ -286,6 +286,8 @@ class Part:
         self.at, self.mirror = at, mirror
         self.label_at = {}             # field name -> (dx, dy): text placed there, reading left to right
         self.rot, self.unit, self.fields = rot, unit, fields or {}
+        self.fixed_ref = None          # parts added after the layout freeze keep a reference of their own
+        self.dnp = False               # do not populate: left off the assembly order
         self.sym = get_symbol(lib_id)
         self.pins = lib_pins(self.sym, unit)
         self.conns = {str(k): v for k, v in conns.items()}
@@ -458,7 +460,7 @@ class Emitter:
                       f'(effects (font (size 1.27 1.27)) (justify {just}) (hide yes))))')
 
     def symbol(self, lib_id, ref, value, x, y, rot, pins, footprint="", fields=None, unit=1, hide_ref=False,
-               two_pin=False, vertical=False, mirror=False, label_at=None):
+               two_pin=False, vertical=False, mirror=False, label_at=None, dnp=False):
         self.lib_ids.add(lib_id)
         key = uid(self.s.name, "sym", ref)
         props = [("Reference", ref, hide_ref), ("Value", value, False), ("Footprint", footprint, True),
@@ -466,7 +468,7 @@ class Emitter:
         props += [(k, v, True) for k, v in (fields or {}).items()]
         s = (f'(symbol (lib_id {q(lib_id)}) (at {fmt(x)} {fmt(y)} {rot}){"" if not mirror else " (mirror x)" if mirror == "x" else " (mirror y)"} (unit {unit}) '
              f'(exclude_from_sim no) (in_bom {"no" if ref.startswith("#") else "yes"}) '
-             f'(on_board {"no" if ref.startswith("#") else "yes"}) (dnp no) (uuid {q(key)})\n')
+             f'(on_board {"no" if ref.startswith("#") else "yes"}) (dnp {"yes" if dnp else "no"}) (uuid {q(key)})\n')
         sym = get_symbol(lib_id)
         th = math.radians(rot)
         for i, (k, v, hide) in enumerate(props):
@@ -533,8 +535,11 @@ class Emitter:
             self.label(net, x, y + 2.54, 270)
 
     def part(self, p, X, Y):
-        PREFIX_COUNT[p.prefix] += 1
-        ref = f"{p.prefix}{PREFIX_COUNT[p.prefix]}"
+        if p.fixed_ref:
+            ref = p.fixed_ref
+        else:
+            PREFIX_COUNT[p.prefix] += 1
+            ref = f"{p.prefix}{PREFIX_COUNT[p.prefix]}"
         p.ref = ref
         fields = dict(p.fields)
         if not fields.get("MPN"):
@@ -542,7 +547,8 @@ class Emitter:
         g = p.geom()
         self.symbol(p.lib_id, ref, p.value, X, Y, p.rot, [a["number"] for a in p.pins],
                     footprint=p.footprint, fields=fields, unit=p.unit, two_pin=len(p.pins) == 2,
-                    vertical=len(g) == 2 and g[0]["sx"] == g[1]["sx"], mirror=p.mirror, label_at=p.label_at)
+                    vertical=len(g) == 2 and g[0]["sx"] == g[1]["sx"], mirror=p.mirror, label_at=p.label_at,
+                    dnp=p.dnp)
         done = set()
         for a in p.geom():
             net = p.conns[a["number"]]
@@ -663,6 +669,7 @@ FP = dict(
     SMB="Diode_SMD:D_SMB",
     SMA="Diode_SMD:D_SMA",
     SOD123="Diode_SMD:D_SOD-123",
+    SOD523="Diode_SMD:D_SOD-523",
     LED="LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder",
     TP="TestPoint:TestPoint_Pad_D1.5mm",
     TPLOOP="TestPoint:TestPoint_Keystone_5015_Micro_Mini",     # SMD GND clip point: no leads through the board
@@ -795,6 +802,20 @@ def auto_mpn(p):
     if p.value.startswith("Deans"):
         return "none: Deans T, bought outside TME / Mouser (sourcing exception)"
     raise SystemExit(f"no MPN rule for {p.lib_id} {p.value}")
+
+
+def fixed(p, ref):
+    """Give a part added after the layout freeze (2026-11-29) its own reference: numbering in sheet order would
+    otherwise renumber every later part and break the hand-made PCB."""
+    p.fixed_ref = ref
+    return p
+
+
+# References of the parts added on 2026-11-29 (schematic review), per eFuse
+PRE_REF = {"42V-D": "R176", "42V-C": "R177", "24V": "R178", "12V": "R179", "5V": "R180"}
+ENR_REF = {"42V-C": "D24", "24V": "D25", "12V": "D26", "5V": "D27"}
+CDIODE_REF = {"42V-D": "C121", "42V-C": "C122", "24V": "C123", "12V": "C124", "5V": "C125"}
+CLAMP_REF = {"42V-D": "D22", "42V-C": "D23"}
 
 
 def hang(sh, p, pt, gap=2.54, top=1, bot=2, gnd=True):
@@ -994,13 +1015,26 @@ def sheet_switch(r):
     W(enp, (73.66, enp[1]), (73.66, 139.7), (66.04, 139.7))
     # test pads per eFuse (2026-11-20): VOUT, IMON, FLT and GATE only; EN, INP, INP_G and VIN are probed on their
     # resistors
-    if r["name"] == "42V-D":
-        qe = sh.add("Transistor_FET:2N7002", "Q", "2N7002", FP["SOT23"], {1: "MOTOR_KILL", 2: "GND", 3: en},
-                    at=(53.34, 144.78))
+    # The over-temperature latch (FLT_T) clears only with EN/UVLO below V(ENF) (SLUSEE5E 8.3.6). Drive group: the
+    # motor-kill FET. The others (2026-11-29): a low-Vf Schottky from EN to INP_G, so INP_G low also holds EN at
+    # about 0.1 V (shutdown, below the 0.3 V minimum V(ENF)). Firmware keeps INP_G high while the rail is on (the
+    # pre-charge FET stays on beside the main FETs, its R_PRE carrying next to nothing) and drops INP and INP_G to
+    # turn it off, which clears a latched over-temperature trip. Pins 1 and 2 are neighbours: a local part.
+    gate_net = "MOTOR_KILL"
+    new = r["name"] in PRE_REF     # not on the dropped 54 V eFuse, which is only counted (keeps references in place)
+    qe = None if r["name"] != "42V-D" else sh.add("Transistor_FET:2N7002", "Q", "2N7002", FP["SOT23"], {1: gate_net, 2: "GND", 3: en},
+                at=(53.34, 144.78))
+    if qe:
         W(PIN(qe, 3), (66.04, 139.7))
         gnd(PIN(qe, 2))
         W(PIN(qe, 1), (43.18, 144.78))
-        lab("MOTOR_KILL", (43.18, 144.78), 180)
+        lab(gate_net, (43.18, 144.78), 180)
+    if new and r["name"] != "42V-D":
+        dz = fixed(DS(sh, "PMEG2005EB", f"INPG_{n}", en, fp="SOD523", MPN="PMEG2005EB,115"), ENR_REF[r["name"]])
+        at_pin(dz, 2, (60.96, 139.7))
+        W(PIN(dz, 2), (66.04, 139.7))
+        W(PIN(dz, 1), (45.72, 139.7))
+        lab(f"INPG_{n}", (45.72, 139.7), 180)
 
     # --- control inputs from the left. Every eFuse powers up OFF (pull-downs); the ESP32 sequences
     # the boot rails through the expander.
@@ -1051,11 +1085,26 @@ def sheet_switch(r):
 
     # --- pre-charge FET, gate slewed by R_g + C_g from the G pin
     xp = xs[-1] + 33.02
-    qp = FET(sh, r["fet"], "L:GPRE", "L:DRN", out, at=(xp, yQ))
+    # R_PRE in the pre-charge FET's source (2026-11-29): the TPS48111 does not turn G off on an over-current or
+    # short-circuit trip (SLUSEE5E 8.3.3), so the source resistor limits the FET to (V(BST-SRC) - VGS) / R_PRE,
+    # 0.5-0.7 A with 15 R, even into a shorted output; firmware aborts a pre-charge that does not raise VSNS_OUT.
+    # 42 V groups: 15 R keeps the 0.41 A C_g ramp (0.73 J in the resistor per start). Rails: 22 R, so their faster C_g
+    # ramp is cut to 0.33-0.49 A (at most 0.73 J) and a short costs the FET at most 12 W.
+    r_pre, pre_mpn = (15, "CRCW251215R0FKEG") if r["v"] > 30 else (22, "RC2512FK-0722RL")
+    qp = FET(sh, r["fet"], "L:GPRE", "L:DRN", "L:PRE" if new else out, at=(xp, yQ))
     W(PIN(qp, 2), (PIN(qp, 2)[0], yR))
-    W(PIN(qp, 3), (PIN(qp, 3)[0], yO))
+    if not new:
+        W(PIN(qp, 3), (PIN(qp, 3)[0], yO))
+    rpre = None if not new else fixed(R(sh, r_pre, "L:PRE", out, fp="R2512", rot=0, MPN=pre_mpn), PRE_REF[r["name"]])
+    if rpre:
+        at_pin(rpre, 1, (PIN(qp, 3)[0], PIN(qp, 3)[1] + 2.54))
+        rpre.label_at = {"Reference": (2.54, -1.27), "Value": (2.54, 1.27)}
+        W(PIN(qp, 3), PIN(rpre, 1))
+        W(PIN(rpre, 2), (PIN(qp, 3)[0], yO))
     W(g, (xp - 10.16, g[1]), (xp - 10.16, yQ), PIN(qp, 1))
-    rgp = R(sh, 330, "L:GPRE", "L:CG", at=(185.42, g[1] + 3.81), rot=0)
+    # 1 k (was 330, 2026-11-29): when the output collapses C_g must not push more into G than its 92 mA minimum sink,
+    # or the pre-charge FET turns back on into the short (VOUT / R_g = 42 mA at 42 V)
+    rgp = R(sh, 1e3, "L:GPRE", "L:CG", at=(185.42, g[1] + 3.81), rot=0)
     # C_g charges to VOUT + 12 V (about 54 V on the 42 V rails)
     cgp = C(sh, v["c_g"], "L:CG", "GND", fp="C1206", volt=100 if r["v"] > 30 else 50, at=(185.42, g[1] + 15.24), rot=0)
     W(PIN(rgp, 2), PIN(cgp, 1))
@@ -1100,6 +1149,9 @@ def sheet_switch(r):
     gnd(PIN(led, 1))
     M("flag", (281.94, yO))
     TP(sh, out, at=(297.18, yO))
+    if r["name"] in CLAMP_REF:     # SLUSEE5E 9.5: a diode from GND to the output takes the negative swing at cut-off
+        fixed(hang(sh, DS(sh, "STPS3H100U", out, "GND", fp="SMB", rot=270, MPN="STPS3H100U"), (284.48, yO), gap=3.81),
+              CLAMP_REF[r["name"]])
 
     # --- settings below the driver
     gp, dp, ip, wp, tp_ = P(6), P(10), P(7), P(8), P(9)
@@ -1110,6 +1162,10 @@ def sheet_switch(r):
     W(dp, (dp[0], 208.28), (PIN(qt, 1)[0], 208.28), PIN(qt, 1))
     W(PIN(qt, 3), (PIN(qt, 3)[0], 208.28))
     gnd(PIN(qt, 2))
+    # SLUSEE5E 9.6.1: a 1000 pF bypass must be placed in parallel with the MMBT3904 (2026-11-29)
+    if new:
+        W((PIN(qt, 3)[0], 208.28), (PIN(qt, 3)[0] + 7.62, 208.28))
+        fixed(hang(sh, C(sh, 1e-9, "L:DIODE", "GND", rot=0), (PIN(qt, 3)[0] + 7.62, 208.28)), CDIODE_REF[r["name"]])
     W(ip, (ip[0], 215.9), (175.26, 215.9))
     lab(f"IMON_{n}", (175.26, 215.9), 0)
     rim = R(sh, v["r_imon"], f"IMON_{n}", "GND", at=(ip[0], 219.71), rot=0)
@@ -1266,6 +1322,7 @@ def sheet_outputs():
                 part, pfp = ptc
                 f = sh.add("Device:Polyfuse", "F", part, FP[pfp], {1: net, 2: f"L:O{net[3:]}_{i + 1}"}, rot=90,
                            fields={"MPN": part})
+                f.dnp = True       # 2026-11-29: not fitted at assembly; sized (or bridged) once the loads are known
                 at_pin(f, 1, (xb + 2.54, y))
                 f.label_at = {"Reference": (-3.81, -2.54), "Value": (-3.81, 2.54)}
                 W((xb, y), PIN(f, 1))
@@ -1348,7 +1405,7 @@ def sheet_boost():
     sh.mark("flag", (90.17, 106.68))
     rcp = hang(sh, R(sh, 100, "OUT42C", "L:CSP", rot=0), PIN(rs, 1), gap=7.62, gnd=False)
     rcn = hang(sh, R(sh, 100, "L:LIN", "L:CSN", rot=0), PIN(rs, 2), gap=7.62, gnd=False)
-    ccs = C(sh, 1e-9, "L:CSP", "L:CSN")
+    ccs = C(sh, 100e-12, "L:CSP", "L:CSN")        # TI 8.2.2.6: 100 pF (was 1 nF, 200 ns delay in the current loop)
     at_pin(ccs, 1, (P(4)[0], 106.68))
     W(PIN(rcp, 2), P(4))
     W(PIN(rcn, 2), P(3))
@@ -1392,7 +1449,7 @@ def sheet_boost():
     W((35.56, yi), PIN(rut, 1))
     W(P(6), PIN(rut, 2))
     hang(sh, R(sh, 9.1e3, "L:UVLO", "GND", rot=0), PIN(rut, 2))
-    comb = [(7, 43.18, C(sh, 100e-9, "L:SS", "GND", rot=0)),
+    comb = [(7, 43.18, C(sh, 220e-9, "L:SS", "GND", rot=0)),     # eq. 12 with the Zyxel's ~600 uF input: >= 198 nF
             (8, 50.8, R(sh, rails.nearest(9e9 / b["fsw"], rails.E24), "L:RT", "GND", rot=0)),
             (12, 58.42, R(sh, bv["r_slope"], "L:SLOPE", "GND", rot=0)),
             (14, 66.04, C(sh, 470e-9, "L:RES", "GND", rot=0))]
@@ -1842,7 +1899,7 @@ ADC_MAP = [["IMON_42D", "IMON_42C", "IMON_24", "IMON_12", "IMON_5", "GND", "VSNS
 # L3 hops in the 5 V output's current (far42.py)
 EXP_MAP = {4: "INPG_42C", 5: "INP_42C", 6: "INP_24", 7: "INP_12", 8: "INP_5", 9: None, 10: "INPG_42D",
            11: "INP_42D", 13: "INPG_24", 14: "INPG_12", 15: "INPG_5", 16: None, 17: "MOTOR_ARM",
-           18: "BOOST_DIS", 19: None, 20: None}
+           18: "BOOST_DIS", 19: None, 20: None}     # P05, P13, P16, P17 unused: firmware drives them low at boot
 
 
 def sheet_io():
@@ -1924,7 +1981,9 @@ def sheet_io():
     at_pin(r1m, 1, (83.82, yl))
     W(PIN(re1, 2), PIN(r1m, 1))
     hang(sh, C(sh, 100e-9, "MOTOR_OK", "GND", rot=0), (76.2, yl))
-    dc = DS(sh, "1N5819HW", "MOTOR_OK", "L:CLR_RC", fp="SOD123", MPN="1N5819HW-7-F")
+    # low-leakage switching diode (was a 1N5819HW Schottky, 2026-11-29): its 10-50 uA reverse leakage beat R169's
+    # 3 uA and cut the 100 ms power-up hold-off to a few ms
+    dc = sh.add("Device:D", "D", "1N4148W", FP["SOD123"], {1: "MOTOR_OK", 2: "L:CLR_RC"}, fields={"MPN": "1N4148W-7-F"})
     at_pin(dc, 1, (83.82, 190.5))
     W((78.74, yl), (78.74, 190.5), PIN(dc, 1))
     W(PIN(dc, 2), (96.52, 190.5), (96.52, yl))
@@ -1935,8 +1994,10 @@ def sheet_io():
     W(PIN(r1m, 2), PIN(sb, 2))
     W(PIN(sb, 4), (Q(6)[0], yl), Q(6))
     gnd(PIN(sb, 3))
-    W(PIN(sb, 5), (PIN(sb, 5)[0], PIN(sb, 5)[1] - 2.54))
-    v33((PIN(sb, 5)[0], PIN(sb, 5)[1] - 2.54))
+    W(PIN(sb, 5), (PIN(sb, 5)[0], PIN(sb, 5)[1] - 5.08))
+    v33((PIN(sb, 5)[0], PIN(sb, 5)[1] - 5.08))
+    W((PIN(sb, 5)[0], PIN(sb, 5)[1] - 2.54), (PIN(sb, 5)[0] + 12.7, PIN(sb, 5)[1] - 2.54))
+    fixed(hang(sh, C(sh, 100e-9, "+3V3", "GND", rot=0), (PIN(sb, 5)[0] + 12.7, PIN(sb, 5)[1] - 2.54)), "C126")
     hang(sh, C(sh, 100e-9, "L:CLR_RC", "GND", rot=0), (101.6, yl))
     W((73.66, yl), (73.66, 182.88), (66.04, 182.88))
     lab("MOTOR_OK", (66.04, 182.88), 180)
