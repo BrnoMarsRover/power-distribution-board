@@ -580,6 +580,11 @@ ESP32 + expander + ADCs + motor latch + CAN) found nothing wired wrong. What cha
 - **Connector labels:** "42V CHG", "42V PACK", "BRAKE RES 42V" and "12V ONLY". J2 / J3 (XT60 male) are the same family
   as the 12 V input J6, and J4 (XT60 female) as the 12 V outputs: use coloured housings as well.
 
+Copper loss after these changes (copper_sim, all 16 power nets at design current, 2 oz outer): 9.33 W with 0.5 oz
+inner (was 9.18 W), 6.38 W with 1 oz inner (was 6.34 W). Every power net is within 2 mW of before (the four OUT42C vias
+by Q8 carried next to nothing); GND rose 148 mW (5.29 -> 5.44 W): R177 / R176 and their PRE tracks cut the bottom GND
+fill in the 42 V blocks, so more of the return runs on L2.
+
 Kept, with a note:
 
 - **Battery shunt R1 (2 mΩ, 5 W at 70 °C terminals):** 52 A would be 5.4 W. Sustained battery current stays at or
