@@ -602,6 +602,48 @@ Firmware notes from the review: INA228 SHUNT_CAL = 4096 (CURRENT_LSB 156.25 uA, 
 FLT_24 is IO18; turn GPIO39's internal pull-up off (BRAKE_ACT); unused expander pins P05 / P13 / P16 / P17 are
 outputs driven low; P14 (MOTOR_ARM) gets its level written before it becomes an output.
 
+### 4.9 Routing review (2026-12-06)
+
+Five reviews of the routed board (power paths with copper_sim, sense / analog, the two switchers against TI's layout
+guidelines, digital interfaces + general quality, EMI) found nothing broken. What changed:
+
+- **42 V output strips reopened at the second FET's gate (Q3, Q7).** The gate via at the west end of the gate pad cut the
+  OUT42D strip to 0.6 mm and the OUT42C strip completely, forcing Q2's / Q6's current through 0.5 oz L3; the vias moved
+  to the pad's east end, beside R15 / R33.
+- **Drive output decoupling (C129-C131, 2.2 uF/100 V)** between J4 and J10: OUT42D had no capacitor to GND, so the brake
+  chopper's 10 A edges closed through ~110 mm of copper.
+- **Zyxel cable filter (L3 1 uH XAL4020, C133 2.2 uF, C134 10 nF at J13):** about 23 dB at 409 kHz; the boost's
+  feedback is taken before it.
+- **Boost low-side gate resistor R185 (0 R fitted; 2.2-3.3 R if the switch node rings)**, on the top side above Q23.
+- **EN filter caps C127 / C128 (10 nF)** on the 42 V groups' 30 mm EN lines over the switched outputs; **C132 1 nF** on
+  the brake comparator's IN+, **C138 4.7 nF** on BRAKE_ACT, **C136 100 nF** at the ESP32's EN pin.
+- **Lines moved off switch nodes:** the three J33-side UART lines (L3) from under R139's SW pad; BRAKE_ACT / BOOST_DIS
+  (L3) 1.7-2.4 mm from the boost SW pour (were 0.8-1.4 mm).
+- **GND stitching:** 69 vias (27 along the edges, 42 infill in sparse B.Cu GND areas, 3 beside lone vias that carried
+  > 2 A), each only where B.Cu is GND fill and F.Cu is GND or bare (no vias in power pours); L3 GND strips along the
+  top and bottom edges of the logic half over the +3V3 pour (the right edge is left: the pour there joins two +3V3
+  areas).
+- **Six fiducials** (three per side, three corners).
+- Copper loss after all of it: 9.20 W at 0.5 oz inner (was 9.33 W; OUT42C 189 -> 154 mW, OUT42D 314 -> 293 mW, GND
+  5.44 -> 5.37 W), 6.34 W at 1 oz inner.
+
+Looked at and left, with the reason:
+
+- **R5's sense via in the BUS42 strip** (the board's hottest copper, 98 mW/mm² at 30 A): about 0.5 W of local loss,
+  roughly 7 K above the surrounding pour by lateral spreading in 2 oz copper (IPC-2221's 127 K is for a long isolated
+  trace). Moving the via would cross R5's CS- line.
+- **CAN logic over the I2C trunk:** ~1 pF of coupling against ~85 pF of line, ~40 mV glitches, under the I2C inputs'
+  165 mV hysteresis.
+- **CAN TVS:** a 24 V TVS would burn if a CAN line shorted to the 42 V motor supply in the shared harness; the TCAN1044
+  alone takes ±58 V on its bus pins.
+- **OUT42C bulk electrolytic, boost RC snubber, extra LDO input cap:** no room near the right copper; the converters'
+  own input electrolytics damp the OUT42C resonance, R185 gives edge-rate control.
+- **U10 (LM5122) exposed pad has no vias** (removed 2026-11-26, no vias in pads): its ground reaches the plane through
+  a neck of B.Cu fill and one via 7 mm away, and the pad cannot get vias round its edge (pins on two sides, COMP / SLOPE /
+  RES traces on the third, CSP / CSN / LIN on the top side over the fourth). OPEN: 6 vias in the pad would fix both its
+  grounding and its heat path.
+- **Emergency bypass links JP1 / JP2** reach their output only through L3: treat bypass as an emergency mode, about 15 A.
+
 ## 5. Control and telemetry
 
 ### 5.1 Switching
