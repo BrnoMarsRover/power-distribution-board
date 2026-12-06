@@ -3812,6 +3812,12 @@
 		(uuid "5938d01f-186f-5d26-b475-076bbad4957b")
 	)
 	(junction
+		(at 50.8 83.82)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "687b669a-952a-548a-870c-6191cb9b58c0")
+	)
+	(junction
 		(at 165.1 101.6)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -4479,6 +4485,16 @@
 	)
 	(wire
 		(pts
+			(xy 50.8 83.82) (xy 50.8 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "88823b76-a22a-5372-b209-c7dbd74b5c8f")
+	)
+	(wire
+		(pts
 			(xy 40.64 185.42) (xy 48.26 185.42)
 		)
 		(stroke
@@ -4679,6 +4695,16 @@
 	)
 	(wire
 		(pts
+			(xy 50.8 83.82) (xy 55.88 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "a729a250-7508-567f-9be4-2f4f21934225")
+	)
+	(wire
+		(pts
 			(xy 149.86 165.1) (xy 144.78 165.1)
 		)
 		(stroke
@@ -4706,16 +4732,6 @@
 			(type default)
 		)
 		(uuid "b0851adb-f08f-5b1b-89e0-b7499d1e7757")
-	)
-	(wire
-		(pts
-			(xy 45.72 83.82) (xy 55.88 83.82)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "b0d131ab-d7ba-542b-81f7-6b3849d2a77f")
 	)
 	(wire
 		(pts
@@ -4806,6 +4822,16 @@
 			(type default)
 		)
 		(uuid "cbc900ff-d313-5408-b587-dab6fb419c99")
+	)
+	(wire
+		(pts
+			(xy 45.72 83.82) (xy 50.8 83.82)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cd570eb0-ad1b-5430-b7d1-7e26869d5bd2")
 	)
 	(wire
 		(pts
@@ -6367,7 +6393,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 271.78 134.62 0)
+		(at 281.94 109.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6377,7 +6403,7 @@
 		(dnp no)
 		(uuid "03a29fc9-9f71-508d-a5bf-bc57d20c1be0")
 		(property "Reference" "#PWRmcu020"
-			(at 271.78 140.97 0)
+			(at 281.94 115.57 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6388,7 +6414,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 271.78 138.43 0)
+			(at 281.94 113.03 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6398,7 +6424,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 271.78 134.62 0)
+			(at 281.94 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6409,7 +6435,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 271.78 134.62 0)
+			(at 281.94 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6420,7 +6446,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 271.78 134.62 0)
+			(at 281.94 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6444,7 +6470,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 152.4 205.74 0)
+		(at 142.24 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6454,7 +6480,7 @@
 		(dnp no)
 		(uuid "050da7d3-653b-5164-a915-e00e510df1ec")
 		(property "Reference" "#PWRmcu026"
-			(at 152.4 209.55 0)
+			(at 142.24 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6465,7 +6491,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 152.4 202.184 0)
+			(at 142.24 202.184 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6475,7 +6501,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 152.4 205.74 0)
+			(at 142.24 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6486,7 +6512,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 152.4 205.74 0)
+			(at 142.24 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6497,7 +6523,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 152.4 205.74 0)
+			(at 142.24 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6611,7 +6637,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 248.92 203.2 0)
+		(at 248.92 193.04 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -6621,7 +6647,7 @@
 		(dnp no)
 		(uuid "0546393a-4457-580f-9ddf-7787894d21ef")
 		(property "Reference" "#PWRmcu033"
-			(at 248.92 209.55 0)
+			(at 248.92 199.39 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6632,7 +6658,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 248.92 207.01 0)
+			(at 248.92 196.85 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -6642,7 +6668,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 248.92 203.2 0)
+			(at 248.92 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6653,7 +6679,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 248.92 203.2 0)
+			(at 248.92 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6664,7 +6690,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 248.92 203.2 0)
+			(at 248.92 193.04 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7039,7 +7065,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 292.1 134.62 0)
+		(at 271.78 134.62 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7049,7 +7075,7 @@
 		(dnp no)
 		(uuid "1bf6d091-c9c7-579d-a070-905957f97295")
 		(property "Reference" "#PWRmcu021"
-			(at 292.1 140.97 0)
+			(at 271.78 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7060,7 +7086,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 292.1 138.43 0)
+			(at 271.78 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7070,7 +7096,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 292.1 134.62 0)
+			(at 271.78 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7081,7 +7107,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 292.1 134.62 0)
+			(at 271.78 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7092,7 +7118,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 292.1 134.62 0)
+			(at 271.78 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7116,7 +7142,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 248.92 213.36 0)
+		(at 248.92 203.2 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7126,7 +7152,7 @@
 		(dnp no)
 		(uuid "26bf1fd1-97cb-519a-9408-9f809f044f96")
 		(property "Reference" "#PWRmcu034"
-			(at 248.92 219.71 0)
+			(at 248.92 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7137,7 +7163,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 248.92 217.17 0)
+			(at 248.92 207.01 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7147,7 +7173,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 248.92 213.36 0)
+			(at 248.92 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7158,7 +7184,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 248.92 213.36 0)
+			(at 248.92 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7169,7 +7195,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 248.92 213.36 0)
+			(at 248.92 203.2 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7193,7 +7219,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 162.56 205.74 0)
+		(at 152.4 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7203,7 +7229,7 @@
 		(dnp no)
 		(uuid "310e4338-dfc0-5124-a029-7ec3131ae989")
 		(property "Reference" "#PWRmcu027"
-			(at 162.56 209.55 0)
+			(at 152.4 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7214,7 +7240,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 162.56 202.184 0)
+			(at 152.4 202.184 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7224,7 +7250,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 162.56 205.74 0)
+			(at 152.4 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7235,7 +7261,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 162.56 205.74 0)
+			(at 152.4 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7246,7 +7272,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 162.56 205.74 0)
+			(at 152.4 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7270,7 +7296,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 30.48 175.26 0)
+		(at 63.5 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7280,7 +7306,7 @@
 		(dnp no)
 		(uuid "348f9d45-d318-5cca-838e-ef2d21d22612")
 		(property "Reference" "#PWRmcu012"
-			(at 30.48 179.07 0)
+			(at 63.5 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7291,7 +7317,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 30.48 171.704 0)
+			(at 63.5 141.224 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7301,7 +7327,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 30.48 175.26 0)
+			(at 63.5 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7312,7 +7338,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 175.26 0)
+			(at 63.5 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7323,7 +7349,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 30.48 175.26 0)
+			(at 63.5 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7614,7 +7640,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 182.88 205.74 0)
+		(at 172.72 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7624,7 +7650,7 @@
 		(dnp no)
 		(uuid "48f0bb07-617f-5964-bbbe-61244c5cd697")
 		(property "Reference" "#PWRmcu029"
-			(at 182.88 209.55 0)
+			(at 172.72 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7635,7 +7661,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 182.88 202.184 0)
+			(at 172.72 202.184 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7645,7 +7671,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 182.88 205.74 0)
+			(at 172.72 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7656,7 +7682,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 182.88 205.74 0)
+			(at 172.72 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7667,7 +7693,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 182.88 205.74 0)
+			(at 172.72 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7993,7 +8019,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 172.72 205.74 0)
+		(at 162.56 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8003,7 +8029,7 @@
 		(dnp no)
 		(uuid "5a8d0100-f44e-5f4a-bbab-c5d683903d40")
 		(property "Reference" "#PWRmcu028"
-			(at 172.72 209.55 0)
+			(at 162.56 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8014,7 +8040,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 172.72 202.184 0)
+			(at 162.56 202.184 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8024,7 +8050,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 172.72 205.74 0)
+			(at 162.56 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8035,7 +8061,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 172.72 205.74 0)
+			(at 162.56 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8046,7 +8072,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 172.72 205.74 0)
+			(at 162.56 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8160,7 +8186,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 193.04 205.74 0)
+		(at 182.88 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -8170,7 +8196,7 @@
 		(dnp no)
 		(uuid "60bbe7b9-6e4d-502c-8a05-832ffa275771")
 		(property "Reference" "#PWRmcu030"
-			(at 193.04 209.55 0)
+			(at 182.88 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8181,7 +8207,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 193.04 202.184 0)
+			(at 182.88 202.184 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -8191,7 +8217,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 193.04 205.74 0)
+			(at 182.88 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8202,7 +8228,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 193.04 205.74 0)
+			(at 182.88 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8213,7 +8239,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 193.04 205.74 0)
+			(at 182.88 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8627,83 +8653,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:PWR_FLAG")
-		(at 271.78 86.36 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "62542cd5-3daa-5983-ad6e-72d720b78f57")
-		(property "Reference" "#FLGmcu016"
-			(at 271.78 84.455 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "PWR_FLAG"
-			(at 271.78 82.55 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 271.78 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 271.78 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 271.78 86.36 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "d2f803b5-1efa-5a86-a0c7-fb336ed74913")
-		)
-		(instances
-			(project "PowerBoard_rev3"
-				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/0f4c8e4d-36f6-5e6f-a801-0296a18d8e21"
-					(reference "#FLGmcu016")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:LED")
 		(at 242.57 213.36 180)
 		(unit 1)
@@ -9080,8 +9029,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 30.48 144.78 0)
+		(lib_id "power:GND")
+		(at 55.88 129.54 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9091,7 +9040,7 @@
 		(dnp no)
 		(uuid "7119234f-83f5-5e23-8a42-6a78e475f95e")
 		(property "Reference" "#PWRmcu010"
-			(at 30.48 148.59 0)
+			(at 55.88 135.89 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9101,8 +9050,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 30.48 141.224 0)
+		(property "Value" "GND"
+			(at 55.88 133.35 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9112,7 +9061,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 30.48 144.78 0)
+			(at 55.88 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9123,7 +9072,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 144.78 0)
+			(at 55.88 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9134,7 +9083,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 30.48 144.78 0)
+			(at 55.88 129.54 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9151,83 +9100,6 @@
 			(project "PowerBoard_rev3"
 				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/0f4c8e4d-36f6-5e6f-a801-0296a18d8e21"
 					(reference "#PWRmcu010")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 241.3 124.46 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "779ca3bc-0d47-58e2-b752-6dcb622b5ec3")
-		(property "Reference" "#PWRmcu017"
-			(at 241.3 130.81 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 241.3 128.27 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 241.3 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 241.3 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 241.3 124.46 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "464231d1-f58b-54c1-928c-bc2fa76241f8")
-		)
-		(instances
-			(project "PowerBoard_rev3"
-				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/0f4c8e4d-36f6-5e6f-a801-0296a18d8e21"
-					(reference "#PWRmcu017")
 					(unit 1)
 				)
 			)
@@ -9327,7 +9199,7 @@
 	)
 	(symbol
 		(lib_id "power:+3V3")
-		(at 63.5 144.78 0)
+		(at 30.48 144.78 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9337,7 +9209,7 @@
 		(dnp no)
 		(uuid "89dd1d7e-874e-581b-b486-f163ebae70b5")
 		(property "Reference" "#PWRmcu011"
-			(at 63.5 148.59 0)
+			(at 30.48 148.59 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9348,7 +9220,7 @@
 			)
 		)
 		(property "Value" "+3V3"
-			(at 63.5 141.224 0)
+			(at 30.48 141.224 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9358,7 +9230,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 63.5 144.78 0)
+			(at 30.48 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9369,7 +9241,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 63.5 144.78 0)
+			(at 30.48 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9380,7 +9252,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 63.5 144.78 0)
+			(at 30.48 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9850,8 +9722,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 243.84 160.02 0)
+		(lib_id "power:+3V3")
+		(at 243.84 147.32 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -9861,7 +9733,7 @@
 		(dnp no)
 		(uuid "9ae84a4f-4862-59bc-91e1-e742494d4f0c")
 		(property "Reference" "#PWRmcu023"
-			(at 243.84 166.37 0)
+			(at 243.84 151.13 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9871,8 +9743,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 243.84 163.83 0)
+		(property "Value" "+3V3"
+			(at 243.84 143.764 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -9882,7 +9754,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 243.84 160.02 0)
+			(at 243.84 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9893,7 +9765,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 243.84 160.02 0)
+			(at 243.84 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9904,7 +9776,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 243.84 160.02 0)
+			(at 243.84 147.32 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10005,7 +9877,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 248.92 193.04 0)
+		(at 127 246.38 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10015,7 +9887,7 @@
 		(dnp no)
 		(uuid "a199092f-c528-5080-9d5b-704dd94beeb5")
 		(property "Reference" "#PWRmcu032"
-			(at 248.92 199.39 0)
+			(at 127 252.73 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10026,7 +9898,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 248.92 196.85 0)
+			(at 127 250.19 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10036,7 +9908,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 248.92 193.04 0)
+			(at 127 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10047,7 +9919,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 248.92 193.04 0)
+			(at 127 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10058,7 +9930,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 248.92 193.04 0)
+			(at 127 246.38 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10353,8 +10225,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 35.56 109.22 0)
+		(lib_id "power:GND")
+		(at 55.88 96.52 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10364,7 +10236,7 @@
 		(dnp no)
 		(uuid "acbe82ff-20d9-5ef4-afa1-ee8d5e713c6f")
 		(property "Reference" "#PWRmcu008"
-			(at 35.56 113.03 0)
+			(at 55.88 102.87 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10374,8 +10246,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 35.56 105.664 0)
+		(property "Value" "GND"
+			(at 55.88 100.33 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10385,7 +10257,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 35.56 109.22 0)
+			(at 55.88 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10396,7 +10268,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 35.56 109.22 0)
+			(at 55.88 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10407,7 +10279,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 35.56 109.22 0)
+			(at 55.88 96.52 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10521,7 +10393,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 233.68 124.46 0)
+		(at 241.3 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -10531,7 +10403,7 @@
 		(dnp no)
 		(uuid "adba40dc-51d2-5534-bfab-002516301458")
 		(property "Reference" "#PWRmcu018"
-			(at 233.68 130.81 0)
+			(at 241.3 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10542,7 +10414,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 233.68 128.27 0)
+			(at 241.3 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -10552,7 +10424,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 233.68 124.46 0)
+			(at 241.3 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10563,7 +10435,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 233.68 124.46 0)
+			(at 241.3 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10574,7 +10446,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 233.68 124.46 0)
+			(at 241.3 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -10770,6 +10642,83 @@
 			(project "PowerBoard_rev3"
 				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/0f4c8e4d-36f6-5e6f-a801-0296a18d8e21"
 					(reference "SW1")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 83.82 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "bce79d3d-a590-5713-a49c-889134643075")
+		(property "Reference" "#PWRmcu016"
+			(at 83.82 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 83.82 199.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 83.82 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 83.82 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 83.82 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "7d8d4802-2433-5eed-92a4-62da62f36d09")
+		)
+		(instances
+			(project "PowerBoard_rev3"
+				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/0f4c8e4d-36f6-5e6f-a801-0296a18d8e21"
+					(reference "#PWRmcu016")
 					(unit 1)
 				)
 			)
@@ -11034,7 +10983,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 281.94 109.22 0)
+		(at 233.68 124.46 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11044,7 +10993,7 @@
 		(dnp no)
 		(uuid "c9aaf3ec-8535-5d10-9d40-e911a4b028d7")
 		(property "Reference" "#PWRmcu019"
-			(at 281.94 115.57 0)
+			(at 233.68 130.81 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11055,7 +11004,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 281.94 113.03 0)
+			(at 233.68 128.27 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11065,7 +11014,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 281.94 109.22 0)
+			(at 233.68 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11076,7 +11025,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 281.94 109.22 0)
+			(at 233.68 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11087,7 +11036,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 281.94 109.22 0)
+			(at 233.68 124.46 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11104,6 +11053,98 @@
 			(project "PowerBoard_rev3"
 				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/0f4c8e4d-36f6-5e6f-a801-0296a18d8e21"
 					(reference "#PWRmcu019")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:C")
+		(at 50.8 90.17 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "d2e74fb5-330f-5725-af8f-230a02907dad")
+		(property "Reference" "C136"
+			(at 51.435 87.63 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "100nF"
+			(at 51.435 92.71 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder"
+			(at 50.8 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 50.8 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 50.8 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "C0603C104K5RACTU"
+			(at 50.8 90.17 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "232cb42e-8a2e-55f4-8580-2671726a1f4d")
+		)
+		(pin "2"
+			(uuid "1a79942b-d6d2-5547-afb3-973f480d9d64")
+		)
+		(instances
+			(project "PowerBoard_rev3"
+				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/0f4c8e4d-36f6-5e6f-a801-0296a18d8e21"
+					(reference "C136")
 					(unit 1)
 				)
 			)
@@ -11479,8 +11520,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 55.88 129.54 0)
+		(lib_id "power:+3V3")
+		(at 35.56 109.22 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11490,7 +11531,7 @@
 		(dnp no)
 		(uuid "d975bdd7-afa1-5dee-be89-9c279e23b5d8")
 		(property "Reference" "#PWRmcu009"
-			(at 55.88 135.89 0)
+			(at 35.56 113.03 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11500,8 +11541,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 55.88 133.35 0)
+		(property "Value" "+3V3"
+			(at 35.56 105.664 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11511,7 +11552,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 55.88 129.54 0)
+			(at 35.56 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11522,7 +11563,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 55.88 129.54 0)
+			(at 35.56 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11533,7 +11574,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 55.88 129.54 0)
+			(at 35.56 109.22 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11556,8 +11597,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 142.24 205.74 0)
+		(lib_id "power:GND")
+		(at 266.7 167.64 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11567,7 +11608,7 @@
 		(dnp no)
 		(uuid "da81c2e6-4858-5ed7-90f0-18cc36263c1c")
 		(property "Reference" "#PWRmcu025"
-			(at 142.24 209.55 0)
+			(at 266.7 173.99 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11577,8 +11618,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 142.24 202.184 0)
+		(property "Value" "GND"
+			(at 266.7 171.45 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11588,7 +11629,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 142.24 205.74 0)
+			(at 266.7 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11599,7 +11640,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 142.24 205.74 0)
+			(at 266.7 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11610,7 +11651,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 142.24 205.74 0)
+			(at 266.7 167.64 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11633,8 +11674,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 40.64 195.58 0)
+		(lib_id "power:PWR_FLAG")
+		(at 271.78 86.36 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11642,9 +11683,9 @@
 		(on_board no)
 		(in_pos_files yes)
 		(dnp no)
-		(uuid "dc9f5809-8592-5073-bb43-e68d37409ea3")
-		(property "Reference" "#PWRmcu014"
-			(at 40.64 201.93 0)
+		(uuid "daacb922-aac8-54ec-826f-472cdc57e5d9")
+		(property "Reference" "#FLGmcu017"
+			(at 271.78 84.455 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11654,8 +11695,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 40.64 199.39 0)
+		(property "Value" "PWR_FLAG"
+			(at 271.78 82.55 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11665,7 +11706,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 40.64 195.58 0)
+			(at 271.78 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11676,7 +11717,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 40.64 195.58 0)
+			(at 271.78 86.36 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11687,7 +11728,84 @@
 			)
 		)
 		(property "Description" ""
-			(at 40.64 195.58 0)
+			(at 271.78 86.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "e78e8eaa-f159-55cb-8468-c952d6fad026")
+		)
+		(instances
+			(project "PowerBoard_rev3"
+				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/0f4c8e4d-36f6-5e6f-a801-0296a18d8e21"
+					(reference "#FLGmcu017")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "power:GND")
+		(at 30.48 195.58 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dc9f5809-8592-5073-bb43-e68d37409ea3")
+		(property "Reference" "#PWRmcu014"
+			(at 30.48 201.93 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 30.48 199.39 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 30.48 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 30.48 195.58 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 30.48 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11801,7 +11919,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 266.7 167.64 0)
+		(at 243.84 160.02 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -11811,7 +11929,7 @@
 		(dnp no)
 		(uuid "e41d650f-5858-5a73-840b-b63ccba00a16")
 		(property "Reference" "#PWRmcu024"
-			(at 266.7 173.99 0)
+			(at 243.84 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11822,7 +11940,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 266.7 171.45 0)
+			(at 243.84 163.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -11832,7 +11950,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 266.7 167.64 0)
+			(at 243.84 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11843,7 +11961,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 266.7 167.64 0)
+			(at 243.84 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11854,7 +11972,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 266.7 167.64 0)
+			(at 243.84 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12054,6 +12172,83 @@
 		)
 	)
 	(symbol
+		(lib_id "power:GND")
+		(at 248.92 213.36 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom no)
+		(on_board no)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "ea46f026-a383-52fa-af58-f810d53f611a")
+		(property "Reference" "#PWRmcu035"
+			(at 248.92 219.71 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "GND"
+			(at 248.92 217.17 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" ""
+			(at 248.92 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 248.92 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 248.92 213.36 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "b12d4b89-2d9a-5c2f-a364-ed76ee5df519")
+		)
+		(instances
+			(project "PowerBoard_rev3"
+				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/0f4c8e4d-36f6-5e6f-a801-0296a18d8e21"
+					(reference "#PWRmcu035")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
 		(lib_id "Device:R")
 		(at 229.87 154.94 270)
 		(unit 1)
@@ -12147,7 +12342,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 55.88 96.52 0)
+		(at 50.8 93.98 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12157,7 +12352,7 @@
 		(dnp no)
 		(uuid "ec33c04d-04a5-56e0-a317-eb540a51254c")
 		(property "Reference" "#PWRmcu007"
-			(at 55.88 102.87 0)
+			(at 50.8 100.33 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12168,7 +12363,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 55.88 100.33 0)
+			(at 50.8 97.79 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12178,7 +12373,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 55.88 96.52 0)
+			(at 50.8 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12189,7 +12384,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 55.88 96.52 0)
+			(at 50.8 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12200,7 +12395,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 55.88 96.52 0)
+			(at 50.8 93.98 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12313,8 +12508,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 243.84 147.32 0)
+		(lib_id "power:GND")
+		(at 292.1 134.62 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12324,7 +12519,7 @@
 		(dnp no)
 		(uuid "ef566c45-dedb-570f-8998-dccc9e443d2b")
 		(property "Reference" "#PWRmcu022"
-			(at 243.84 151.13 0)
+			(at 292.1 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12334,8 +12529,8 @@
 				)
 			)
 		)
-		(property "Value" "+3V3"
-			(at 243.84 143.764 0)
+		(property "Value" "GND"
+			(at 292.1 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12345,7 +12540,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 243.84 147.32 0)
+			(at 292.1 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12356,7 +12551,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 243.84 147.32 0)
+			(at 292.1 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12367,7 +12562,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 243.84 147.32 0)
+			(at 292.1 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12390,8 +12585,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 30.48 195.58 0)
+		(lib_id "power:+3V3")
+		(at 30.48 175.26 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12401,7 +12596,7 @@
 		(dnp no)
 		(uuid "f065c96a-c999-5fec-8653-b4a9e038bc76")
 		(property "Reference" "#PWRmcu013"
-			(at 30.48 201.93 0)
+			(at 30.48 179.07 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12411,8 +12606,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 30.48 199.39 0)
+		(property "Value" "+3V3"
+			(at 30.48 171.704 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12422,7 +12617,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 30.48 195.58 0)
+			(at 30.48 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12433,7 +12628,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 30.48 195.58 0)
+			(at 30.48 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12444,7 +12639,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 30.48 195.58 0)
+			(at 30.48 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12468,7 +12663,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 83.82 195.58 0)
+		(at 40.64 195.58 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12478,7 +12673,7 @@
 		(dnp no)
 		(uuid "f0a8614c-d4e3-5db3-8da0-a5c49e00e35d")
 		(property "Reference" "#PWRmcu015"
-			(at 83.82 201.93 0)
+			(at 40.64 201.93 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12489,7 +12684,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 83.82 199.39 0)
+			(at 40.64 199.39 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12499,7 +12694,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 83.82 195.58 0)
+			(at 40.64 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12510,7 +12705,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 83.82 195.58 0)
+			(at 40.64 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12521,7 +12716,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 83.82 195.58 0)
+			(at 40.64 195.58 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12544,8 +12739,8 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 127 246.38 0)
+		(lib_id "power:+3V3")
+		(at 193.04 205.74 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -12555,7 +12750,7 @@
 		(dnp no)
 		(uuid "f8a6c4f8-bd83-5f0b-af1e-63bdaf16c1ee")
 		(property "Reference" "#PWRmcu031"
-			(at 127 252.73 0)
+			(at 193.04 209.55 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12565,8 +12760,8 @@
 				)
 			)
 		)
-		(property "Value" "GND"
-			(at 127 250.19 0)
+		(property "Value" "+3V3"
+			(at 193.04 202.184 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -12576,7 +12771,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 127 246.38 0)
+			(at 193.04 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12587,7 +12782,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 127 246.38 0)
+			(at 193.04 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12598,7 +12793,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 127 246.38 0)
+			(at 193.04 205.74 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)

@@ -3365,6 +3365,16 @@
 	)
 	(wire
 		(pts
+			(xy 144.78 96.52) (xy 147.32 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "29a67833-2a0a-5854-b673-c3d4d6d3dcd7")
+	)
+	(wire
+		(pts
 			(xy 172.72 86.36) (xy 177.8 86.36)
 		)
 		(stroke
@@ -3935,6 +3945,16 @@
 	)
 	(wire
 		(pts
+			(xy 144.78 96.52) (xy 142.24 96.52)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "aedd7b0f-a0fc-5cf0-b783-e00d97510700")
+	)
+	(wire
+		(pts
 			(xy 152.4 124.46) (xy 154.94 124.46)
 		)
 		(stroke
@@ -4225,16 +4245,6 @@
 	)
 	(wire
 		(pts
-			(xy 137.16 96.52) (xy 144.78 96.52)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f21450b5-1c79-546b-8b77-eeeb569198c5")
-	)
-	(wire
-		(pts
 			(xy 111.76 106.68) (xy 111.76 116.84)
 		)
 		(stroke
@@ -4292,6 +4302,26 @@
 			(justify left bottom)
 		)
 		(uuid "506a62f3-7925-58de-8e5c-c27842a1fa6b")
+	)
+	(label "LOG"
+		(at 147.32 96.52 0)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left bottom)
+		)
+		(uuid "564051ce-92e4-504a-b979-450bde678fec")
+	)
+	(label "LOG"
+		(at 142.24 96.52 180)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right bottom)
+		)
+		(uuid "5a5ccda9-049a-5f3d-a8f7-80f2579bf1c6")
 	)
 	(label "LIN"
 		(at 130.81 86.36 0)
@@ -10615,6 +10645,96 @@
 			(project "PowerBoard_rev3"
 				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/94cf5cf1-594f-5283-9734-ae337d60eb5f"
 					(reference "#PWRboost54008")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 140.97 96.52 90)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "dc92f4c6-b2ce-566a-96ba-44ab52352349")
+		(property "Reference" "R185"
+			(at 140.97 93.98 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Value" "0"
+			(at 140.97 99.06 90)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+			(at 140.97 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 140.97 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 140.97 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603JR-070RL"
+			(at 140.97 96.52 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "a854e9fd-6cd4-51b9-903b-b49bf5699a02")
+		)
+		(pin "2"
+			(uuid "fc473fa5-1691-59c9-bbee-e9f2859aeda2")
+		)
+		(instances
+			(project "PowerBoard_rev3"
+				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/94cf5cf1-594f-5283-9734-ae337d60eb5f"
+					(reference "R185")
 					(unit 1)
 				)
 			)

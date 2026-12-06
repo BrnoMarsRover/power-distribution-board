@@ -1029,6 +1029,9 @@ def sheet_switch(r):
         gnd(PIN(qe, 2))
         W(PIN(qe, 1), (43.18, 144.78))
         lab(gate_net, (43.18, 144.78), 180)
+    if r["name"] in ("42V-D", "42V-C"):     # routing review 2026-12-06: EN runs 30 mm over the switched output
+        W((73.66, 142.24), (78.74, 142.24))
+        fixed(hang(sh, C(sh, 10e-9, en, "GND", rot=0), (78.74, 142.24)), {"42V-D": "C127", "42V-C": "C128"}[r["name"]])
     if new and r["name"] != "42V-D":
         dz = fixed(DS(sh, "PMEG2005EB", f"INPG_{n}", en, fp="SOD523", MPN="PMEG2005EB,115"), ENR_REF[r["name"]])
         at_pin(dz, 2, (60.96, 139.7))
@@ -1227,6 +1230,9 @@ def sheet_brake():
     y0, yv = 81.28, 104.14                       # OUT42D rail, 12 V local supply line
 
     lab("OUT42D", (25.4, y0), 180)
+    # routing review 2026-12-06: OUT42D had no capacitor to GND; the chopper's 10 A edges now close locally
+    for x, ref in ((33.02, "C129"), (40.64, "C130"), (48.26, "C131")):
+        fixed(hang(sh, C(sh, 2.2e-6, "OUT42D", "GND", fp="C1206", volt=100, rot=0, MPN="GRM31CR72A225KA73L"), (x, y0)), ref)
     # 12 V supply for the comparator, from the drive output itself
     r1 = hang(sh, R(sh, 4.7e3, "OUT42D", "L:VBR_A", fp="R1206", rot=0), (129.54, y0), gnd=False)
     r2 = hang(sh, R(sh, 4.7e3, "L:VBR_A", "L:VBR", fp="R1206", rot=0), PIN(r1, 2), gnd=False)
@@ -1258,6 +1264,7 @@ def sheet_brake():
     W((66.04, y0), PIN(rt, 1))
     W(PIN(rt, 2), (66.04, P(4)[1]), P(4))
     hang(sh, R(sh, 10e3, "L:SNS", "GND", rot=0), (66.04, P(4)[1]))
+    fixed(hang(sh, C(sh, 1e-9, "L:SNS", "GND", rot=0), (78.74, P(4)[1])), "C132")   # IN+ sits over OUT42D on L3
     yh = 152.4
     rh = R(sh, 845e3, "L:BR_G", "L:SNS", rot=270)
     at_pin(rh, 2, (88.9, yh))
@@ -1277,6 +1284,8 @@ def sheet_brake():
     W(PIN(rs1, 2), (132.08, ys), (137.16, ys))
     hang(sh, R(sh, 36e3, "BRAKE_ACT", "GND", rot=0), (132.08, ys))
     lab("BRAKE_ACT", (137.16, ys), 0)
+    W((137.16, ys), (144.78, ys))           # BRAKE_ACT runs 18 mm beside the boost SW node: filter at the source
+    fixed(hang(sh, C(sh, 4.7e-9, "BRAKE_ACT", "GND", volt=50, rot=0), (144.78, ys)), "C138")
 
     # resistor connector with the freewheel diode across it
     ysw = 96.52
@@ -1352,9 +1361,17 @@ def sheet_outputs():
     W((xz - 5.08, yz - 5.08), (xz, yz - 5.08), (xz, yz))
     lab("OUT54", (xz - 5.08, yz - 5.08), 180)
     xm = (xz + 13.97, yz)
-    W(xm, (xz + 27.94, yz))
     lab("L:O54_1", xm, 0)
-    conn("B2B-XH-A(LF)(SN) (54 V to Zyxel)", "XH2", "L:O54_1", (xz + 27.94, yz))
+    conn("B2B-XH-A(LF)(SN) (54 V to Zyxel)", "XH2", "L:O54_2", (xz + 38.1, yz))
+    # LC post-filter on the Zyxel cable (routing review 2026-12-06): 1 uH + 2.2 uF + 10 nF, about 23 dB at 409 kHz
+    lf = fixed(sh.add("Device:L", "L", "1uH 8.7A", "Inductor_SMD:L_Coilcraft_XAL4020-XXX", {1: "L:O54_1", 2: "L:O54_2"},
+                      rot=90, fields={"MPN": "XAL4020-102MEC"}), "L3")
+    at_pin(lf, 1, (xz + 17.78, yz))
+    W(xm, PIN(lf, 1))
+    W(PIN(lf, 2), (xz + 38.1, yz))
+    fixed(hang(sh, C(sh, 2.2e-6, "L:O54_2", "GND", fp="C1206", volt=100, rot=0, MPN="GRM31CR72A225KA73L"),
+               (xz + 27.94, yz)), "C133")
+    fixed(hang(sh, C(sh, 10e-9, "L:O54_2", "GND", volt=100, rot=0, MPN="C0603C103K1RACTU"), (xz + 33.02, yz)), "C134")
     column("OUT24", 45.72, 137.16, [("Deans T female", "DEANS")] * n["24V"], ("SMD2920B300TF/30", "PTC2920"))
     column("OUT12", 134.62, 137.16, [("XT60PT-F", "XT60F")] * n["12V"], ("MF-LSMF300/16X-2", "PTC2920"))
     column("OUT5", 223.52, 137.16, [("XT30UPB-F", "XT30F")] * n["5V"], ("MF-LSMF300X-2", "PTC2920"))
@@ -1415,7 +1432,7 @@ def sheet_boost():
                  {1: "L:LIN", 2: "L:SW"}, rot=90, fields={"MPN": "MSS1583-223MED"})
     at_pin(ind, 1, (119.38, yi))
     W(PIN(rs, 2), PIN(ind, 1))
-    ql = FET(sh, b["fet"], "L:LO", "L:SW", "GND")
+    ql = FET(sh, b["fet"], "L:LOG", "L:SW", "GND")
     at_pin(ql, 2, (134.62, 91.44))
     qh = FET(sh, b["fet"], "L:HO", "OUT54", "L:SW", rot=90, mirror="y")
     at_pin(qh, 3, (144.78, yi))
@@ -1425,7 +1442,11 @@ def sheet_boost():
     lab("L:SW", (128.27, yi), 0)
     W((134.62, yi), PIN(ql, 2))
     gnd(PIN(ql, 3))
-    W(P(16), (P(16)[0], PIN(ql, 1)[1]), PIN(ql, 1))
+    # 0R at the low-side gate (fit 2.2-3.3R if the switch node rings), routing review 2026-12-06
+    rlo = fixed(R(sh, "0", "L:LO", "L:LOG", MPN="RC0603JR-070RL"), "R185")
+    at_pin(rlo, 2, PIN(ql, 1))
+    W(P(16), (P(16)[0], PIN(ql, 1)[1]), PIN(rlo, 1))
+    # (an RC snubber footprint was considered: no room at Q23 without moving the power stage; R185 slows the edge)
 
     # gate drive: SW back to the node, bootstrap cap and diode, VCC, HO up to the high-side gate
     W(P(18), (139.7, P(18)[1]), (139.7, yi))
@@ -1615,6 +1636,7 @@ def sheet_aux():
     sh.mark("flag", (241.3, yo))
     hang(sh, C(sh, 22e-6, "+5V_LOGIC", "GND", fp="C1206", volt=25, rot=0, MPN="CL31A226KAHNNNE"), (248.92, yo))
     TP(sh, "+5V_LOGIC", at=(256.54, yo))
+
     W((264.16, yo), (264.16, 93.98), (269.24, 93.98))
     lab("+5V_LOGIC", (269.24, 93.98), 0)
     x3 = 325.12
@@ -1680,6 +1702,8 @@ def sheet_mcu():
         v33(PIN(r, 1))
         if cap:
             hang(sh, C(sh, 1e-6, net, "GND", rot=0), (45.72, y))
+            # 100 nF at the module's EN pin (the RC sits at the button, 30 mm away), routing review 2026-12-06
+            fixed(hang(sh, C(sh, 100e-9, net, "GND", rot=0), (50.8, y)), "C136")
         sw = sh.add("Switch:SW_Push", "SW", "RESET" if cap else "BOOT", FP["BTN"], {1: net, 2: "GND"}, rot=270,
                     fields={"MPN": "TL3342F160QG"})
         hang(sh, sw, (55.88, y))
