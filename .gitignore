@@ -12,3 +12,9 @@ __pycache__/
 /ros2/**/build/
 /ros2/**/install/
 /ros2/**/log/
+
+# rev3 schematic generator scratch output (netlist, ERC report, review PDF)
+/kicad/gen/out/
+
+# KiCad 9+ local history (its own git repo, per machine)
+.history/

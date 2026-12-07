@@ -1,0 +1,93 @@
+(version 1)
+# JLCPCB standard 4-layer process: limits KiCad's board setup has no field for.
+# Sources: jlcpcb.com/capabilities/pcb-capabilities, checked 2026-11-19.
+
+(rule "JLC: plated pad annular ring >= 0.25 mm (2 oz outer)"
+  (constraint annular_width (min 0.25mm))
+  (condition "A.Type == 'Pad' && A.isPlated()"))
+
+(rule "JLC: plated pad hole to copper >= 0.28 mm"
+  (constraint hole_clearance (min 0.28mm))
+  (condition "A.Type == 'Pad' && A.isPlated()"))
+
+(rule "JLC: pad hole to pad hole >= 0.45 mm"
+  (constraint hole_to_hole (min 0.45mm))
+  (condition "A.Type == 'Pad' && B.Type == 'Pad'"))
+
+(rule "JLC: NPTH >= 0.5 mm"
+  (constraint hole_size (min 0.5mm))
+  (condition "A.Type == 'Pad' && !A.isPlated()"))
+
+(rule "JLC: NPTH to copper >= 0.2 mm"
+  (constraint hole_clearance (min 0.2mm))
+  (condition "A.Type == 'Pad' && !A.isPlated()"))
+
+(rule "JLC: silkscreen text >= 1.0 mm, lines >= 0.15 mm"
+  (layer "?.Silkscreen")
+  (constraint text_height (min 1.0mm))
+  (constraint text_thickness (min 0.15mm)))
+
+# ---- fine-pitch footprints ----------------------------------------------------------
+# Their own pads sit 0.15 mm apart, under the 0.2 mm class clearance and exactly at JLC's 0.15 mm for 2 oz.
+(rule "Fine pitch: pad to pad inside VSSOP-8 at JLC minimum"
+  (constraint clearance (min 0.15mm))
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.Library_Link == 'Package_SO:VSSOP-8_2.3x2mm_P0.5mm' && A.Library_Link == B.Library_Link"))
+
+# ---- hand soldering ---------------------------------------------------------------
+# Rules later in the file win, so the general pad rule comes first.
+(rule "Hand soldering: 0.5 mm between courtyards (room for the iron)"
+  (constraint courtyard_clearance (min 0.5mm)))
+
+(rule "Hand soldering: pads in pours get thermal reliefs"
+  (constraint zone_connection thermal_reliefs)
+  (constraint thermal_relief_gap (opt 0.5mm))
+  (constraint thermal_spoke_width (opt 0.5mm))
+  (constraint min_resolved_spokes 1)
+  (condition "A.Type == 'Pad'"))
+
+(rule "Hand soldering: power pads connect solid"
+  (constraint zone_connection solid)
+  (condition "A.Type == 'Pad' && (A.Library_Link == 'Connector_AMASS:*' || A.Library_Link == 'PowerBoard_rev3:XT90*' || A.Library_Link == 'PowerBoard_rev3:DEANS*' || A.Library_Link == 'Package_TO_SOT_SMD:TO-263*' || A.Library_Link == 'Package_TO_SOT_SMD:TO-252*' || A.Library_Link == 'Fuse:*' || A.Library_Link == 'Resistor_SMD:R_2512*' || A.Library_Link == 'PowerBoard_rev3:R_Bourns_CSS2H*' || A.Library_Link == 'PowerBoard_rev3:WireBridge*' || A.Library_Link == 'PowerBoard_rev3:Fuse_*' || A.Library_Link == 'Inductor_SMD:*')"))
+
+(rule "JLC: no blind, buried or micro vias"
+  (constraint disallow buried_via micro_via))
+
+# 42 V and 54 V copper: IPC-2221B asks 0.6 mm for bare conductors at 31-150 V (B2) and
+# 0.13 mm under solder mask (B4). Pours and wide tracks get 0.5 mm from other nets; pins of
+# fine-pitch parts keep the 0.2 mm default (they are masked and the part sets the pitch).
+# Pours on every layer, both ways round (2026-11-23: the rule had been outer-only and one-sided, so on L3 the
+# +3V3 fill came within 0.3 mm of the 42 / 54 V outputs).
+(rule "HV: 0.5 mm around 42 / 54 V pours"
+  (constraint clearance (min 0.5mm))
+  (condition "((A.Type == 'Zone' && (A.hasNetclass('HV_Bus') || A.hasNetclass('HV_Power'))) || (B.Type == 'Zone' && (B.hasNetclass('HV_Bus') || B.hasNetclass('HV_Power')))) && A.Net != B.Net"))
+
+(rule "HV: 0.5 mm around wide 42 / 54 V tracks"
+  (layer outer)
+  (constraint clearance (min 0.5mm))
+  (condition "A.Type == 'Track' && A.Width >= 1mm && (A.hasNetclass('HV_Bus') || A.hasNetclass('HV_Power')) && A.Net != B.Net"))
+
+# The big power connectors' pins on the inner layers: their rings stand alone in other nets' copper where the
+# layer has no pour of their own net (they anchor the plated barrel under plug forces and soldering heat; kept,
+# 2026-11-23). 1 mm between them and other nets' pours instead of the 0.3 mm pour clearance.
+(rule "Power connector pins: 1 mm on the inner layers"
+  (layer inner)
+  (constraint clearance (min 1.0mm))
+  (condition "A.Net != B.Net && ((A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && (A.Library_Link == 'PowerBoard_rev3:XT90*' || A.Library_Link == 'PowerBoard_rev3:DEANS*' || A.Library_Link == 'Connector_AMASS:*') && B.Type == 'Zone') || (B.Type == 'Pad' && B.Pad_Type == 'Through-hole' && (B.Library_Link == 'PowerBoard_rev3:XT90*' || B.Library_Link == 'PowerBoard_rev3:DEANS*' || B.Library_Link == 'Connector_AMASS:*') && A.Type == 'Zone'))"))
+
+# Current-carrying nets: no track thinner than the class default once it leaves a pad area.
+(rule "Power: tracks >= 0.5 mm"
+  (constraint track_width (min 0.5mm))
+  (condition "A.Type == 'Track' && (A.hasNetclass('HV_Bus') || A.hasNetclass('HV_Power') || A.hasNetclass('Power'))"))
+
+# ...except where a power net meets a fine-pitch IC pin (the TPS48111's SRC pin, 0.3 mm at 0.5 mm pitch): the
+# track leaves the pin at its width and widens once clear of the row, inside the IC's "Pin escape" rule area
+# (route_plan.py: the pin rows plus 1.2 mm, the router's neck). Later rules win.
+(rule "Power: fine-pitch pin escapes"
+  (constraint track_width (min 0.25mm))
+  (condition "A.Type == 'Track' && (A.hasNetclass('HV_Bus') || A.hasNetclass('HV_Power') || A.hasNetclass('Power')) && A.intersectsArea('Pin escape*')"))
+
+# ...and sense taps: a Kelvin line or a controller's supply feed on a power net carries no current (or milliamps);
+# they run at signal width inside the plans' "Sense*" rule areas (boost_plan.py: the LM5122's sense pair and feed).
+(rule "Power: sense taps"
+  (constraint track_width (min 0.25mm))
+  (condition "A.Type == 'Track' && (A.hasNetclass('HV_Bus') || A.hasNetclass('HV_Power') || A.hasNetclass('Power')) && A.intersectsArea('Sense*')"))

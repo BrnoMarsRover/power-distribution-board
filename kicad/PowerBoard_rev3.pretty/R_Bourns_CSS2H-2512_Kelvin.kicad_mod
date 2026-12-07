@@ -1,0 +1,147 @@
+(footprint "R_Bourns_CSS2H-2512_Kelvin"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Bourns CSS2H-2512 current sense resistor on the recommended 4-terminal (Kelvin) pad layout. Pads 1/4 current, 2/3 sense. https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf")
+	(tags "shunt kelvin 2512 CSS2H")
+	(property "Reference" "REF**"
+		(at 0 3 0)
+		(layer "F.SilkS")
+		(uuid "8fcc3b4f-4288-4911-bf37-43bc2f84f718")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "CSS2H-2512"
+		(at 0 4.5 0)
+		(layer "F.Fab")
+		(uuid "3feb1893-bc53-4e40-91ae-8a61b696b36c")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" "https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "16474b7d-5a4f-40aa-bcc7-bc8742438c96")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" "Bourns CSS2H-2512 Kelvin"
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "e4e3671e-2485-4a6b-baea-0b51adcb4fad")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr smd)
+	(net_tie_pad_groups "1, 2" "3, 4")
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_poly
+		(pts
+			(xy -1.7 -0.19) (xy -0.71 -0.19) (xy -0.71 -3.24) (xy -0.31 -3.24) (xy -0.31 0.19) (xy -1.7 0.19)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Cu")
+		(uuid "03c65c44-ab7b-44e4-91fb-583f2a091717")
+	)
+	(fp_poly
+		(pts
+			(xy 1.7 -0.19) (xy 0.71 -0.19) (xy 0.71 -3.24) (xy 0.31 -3.24) (xy 0.31 0.19) (xy 1.7 0.19)
+		)
+		(stroke
+			(width 0)
+			(type solid)
+		)
+		(fill yes)
+		(layer "F.Cu")
+		(uuid "cc85bf9f-0406-4391-a8fa-9b586e73eace")
+	)
+	(fp_line
+		(start -1.5 1.95)
+		(end 1.5 1.95)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "ba15a1fc-a263-4e61-948f-04fbc78db7f9")
+	)
+	(fp_rect
+		(start -3.75 -3.5)
+		(end 3.75 1.95)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "79837a87-ffbc-4998-b429-b9fdb478f3da")
+	)
+	(fp_rect
+		(start -3.175 -1.525)
+		(end 3.175 1.525)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "9086ecd4-accb-44e3-8e98-fea87df8abd0")
+	)
+	(pad "1" smd rect
+		(at -2.6 0)
+		(size 1.8 3.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "06deabbc-22a7-48d8-8bfd-245357bbacbc")
+	)
+	(pad "2" smd rect
+		(at -0.51 -2.94)
+		(size 0.4 0.6)
+		(layers "F.Cu")
+		(uuid "72c1040e-5d9a-4948-b2c3-63f564a6c52c")
+	)
+	(pad "3" smd rect
+		(at 0.51 -2.94)
+		(size 0.4 0.6)
+		(layers "F.Cu")
+		(uuid "1d4670fe-510e-42af-bd13-91629bf5b677")
+	)
+	(pad "4" smd rect
+		(at 2.6 0)
+		(size 1.8 3.4)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+		(uuid "4612eaa9-e211-42d1-835b-071f98d3c005")
+	)
+	(embedded_fonts no)
+	(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

@@ -1,0 +1,189 @@
+(footprint "DEANS-T"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(property "Reference" "REF**"
+		(at 0 -10.7 0)
+		(unlocked yes)
+		(layer "F.SilkS")
+		(uuid "6e5204a4-998a-49a6-8ddf-380f63bda4c7")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "DEANS-T"
+		(at 0 -9.2 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "a6d29eac-d637-4875-813b-903e5641d876")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 -10.2 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "a882fd0d-8f1e-4fd5-9b77-7e67e2470703")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 -10.2 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "f7d88d58-3790-4c1f-a713-f74b394accfd")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_line
+		(start -6.750185 -3.25)
+		(end 0 -3.25)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "d6627d0d-b0ab-463a-9025-1e55df889c47")
+	)
+	(fp_line
+		(start -6.750185 3.25)
+		(end 0 3.25)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "87f149d7-3b17-4599-9432-e65cd117b256")
+	)
+	(fp_line
+		(start -6.75 -3.25)
+		(end -6.75 3.25)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "91b58cc6-abf4-4cc3-863a-b6afe2834c6b")
+	)
+	(fp_line
+		(start 0 -3.25)
+		(end 0 -3.825)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "2ad90c08-ec07-49fa-ac7c-9e53c4694f6f")
+	)
+	(fp_line
+		(start 0 3.825)
+		(end 0 3.25)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "3cdf00cc-ea41-4233-9134-bdf470d6bbf9")
+	)
+	(fp_line
+		(start 0 3.825)
+		(end 6.75 3.825)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "f3695885-728d-49c9-9708-6ee93b943fbe")
+	)
+	(fp_line
+		(start 6.75 -3.825)
+		(end 0 -3.825)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "f718a8b7-5cdf-43f6-98d4-cc93df4ebeb3")
+	)
+	(fp_line
+		(start 6.75 -3.825)
+		(end 6.75 3.825)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(layer "F.SilkS")
+		(uuid "fe902071-c425-41e6-b800-332bd82e889c")
+	)
+	(fp_rect
+		(start -7.3 -4.38)
+		(end 7.3 4.38)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "225fc4cf-9ece-4518-8251-7594fb887a50")
+	)
+	(fp_text user "${REFERENCE}"
+		(at 0 -7.7 0)
+		(unlocked yes)
+		(layer "F.Fab")
+		(uuid "cb93f23f-3e83-4a43-b449-57febf480585")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(pad "1" thru_hole circle
+		(at -3.3 0)
+		(size 6 6)
+		(drill 4.5)
+		(layers "*.Cu" "*.Mask" "F.Adhes")
+		(remove_unused_layers no)
+		(uuid "b7361054-f204-4c90-9659-aab31c1b7281")
+	)
+	(pad "2" thru_hole circle
+		(at 3.4 0)
+		(size 6 6)
+		(drill 4.5)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b449378a-65b5-48dc-9e7f-fe50bdff3aad")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/ext/SamacSys_Parts.3dshapes/T-Plug female - W.S Deans Co. Est. 1957.step"
+		(offset
+			(xyz -0.7 0 11)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 90 180 90)
+		)
+	)
+)
