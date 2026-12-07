@@ -625,6 +625,9 @@ guidelines, digital interfaces + general quality, EMI) found nothing broken. Wha
   top and bottom edges of the logic half over the +3V3 pour (the right edge is left: the pour there joins two +3V3
   areas).
 - **Six fiducials** (three per side, three corners).
+- **VSNS_OUT_54 re-routed (2026-12-07):** the 54 V divider line ran 116 mm diagonally across the bottom GND
+  plane under the 24 V / 12 V outputs, across the return current (34 mW of GND loss). It now runs along the bottom
+  edge and north between the 12 V and 5 V columns, parallel to the current: 147 mm, 2.9 mW.
 - Copper loss after all of it: 9.20 W at 0.5 oz inner (was 9.33 W; OUT42C 189 -> 154 mW, OUT42D 314 -> 293 mW, GND
   5.44 -> 5.37 W), 6.34 W at 1 oz inner.
 
