@@ -2208,22 +2208,24 @@ the three lines reach the transceiver side by side in its pin order, without cro
 | D20 | ~~I²C pull-ups for 400 kHz~~ | **Decided:** 2.2 kΩ (R144 / R145, Yageo RC0603FR-072K2L). The routed bus is about 85 pF: about 160 ns rise time, against 340 ns with 4.7 kΩ (Fast mode allows 300 ns) |
 | D19 | ~~CAN connector~~ | **Decided:** Molex CLIK-Mate 4p, the same as the EPOS4 50/5's X11 / X12 (1 CAN_H, 2 CAN_L, 3 GND, 4 shield). Board header 502585-0470, so maxon's CAN-CAN cable 520858 fits directly. |
 | —   | ~~Architecture~~ | **Decided:** an eFuse per rail plus a PTC per output (section 12) |
-| —   | ~~Stackup~~ | **Decided:** 4 layers, 2 oz outer / 0.5 oz inner copper (section 8) |
+| —   | Stackup | **Decided:** 4 layers, 2 oz outer. **Inner copper OPEN:** 0.5 oz in the JLC files, 1 oz recommended (PCBWay files) |
 | —   | ~~Host link~~ | **Decided:** direct UART; USB-C kept for flashing and debug |
 
 ---
 
 ## 11. Next steps
 
-1. ~~Schematic~~: generated in KiCad 10 at `kicad/` (13 sheets, 435 parts). Review PDF:
-   `pdf/PowerBoard_rev3_schematic.pdf`.
-2. Work through the review checklist in `kicad/README.md`.
-   - The biggest items are the LM5122 compensation (TI calculator) and the pre-charge FET
-     SOA check.
-   - The rest: inductor and electrolytic footprints, and connector polarity.
-3. Settle D12 (real load capacitance), which feeds the pre-charge values in `rails.py`.
-4. Lay out the board (4 layers, hand-solder rules in 8.1), then write the bring-up plan
-   and the ESP32 firmware.
+1. ~~Schematic~~ (2026-11-18), ~~layout~~ (hand-routed, 2026-11-26), ~~schematic review~~ (4.8),
+   ~~routing review~~ (4.9). Review PDF: `pdf/PowerBoard_rev3_schematic.pdf`.
+2. Before ordering:
+   - Decide U10's exposed-pad vias (4.9, OPEN).
+   - Decide the inner copper: the JLC files say 0.5 oz, the PCBWay files 1 oz (1 oz halves
+     the GND plane's loss).
+   - Re-check stock and regenerate the order files (`kicad/gen/jlc_export.py`,
+     `kicad/gen/pcbway_export.py`).
+3. Still open: D3 / D4 (CAN ownership), D12 (real load capacitance), D15 (PTC sizes; PTCs are
+   not fitted at assembly).
+4. Bring-up plan and the ESP32-S3 firmware (section 9).
 
 ---
 
