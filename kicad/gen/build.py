@@ -1652,7 +1652,7 @@ ESP_PINS = {"1": "GND", "2": "+3V3", "3": "ESP_EN", "4": "I2C_SDA", "5": "I2C_SC
             "7": "FLT_42C", "8": "UART_SP", "9": "FLT_5", "10": "UART_RX", "11": "FLT_24", "12": "UART_TX",
             "13": "USB_DN", "14": "USB_DP", "15": None, "16": None, "17": "FLT_12", "18": "INA_ALERT",
             "19": "CAN_STB", "20": "CAN_TXD", "21": "CAN_RXD", "22": None, "23": "LED_1",
-            "24": "LED_2", "25": "LED_3", "26": None, "27": "ESP_IO0", "28": None, "29": None, "30": None,
+            "24": "LED_2", "25": "LED_3", "26": None, "27": "ESP_IO0", "28": "FAN_PWM", "29": None, "30": None,
             "31": "SPARE_IO38", "32": "BRAKE_ACT", "33": "PWR_HOLD", "34": "PWR_BTN", "35": "MOTOR_OK", "36": "L:RXD0",
             "37": "L:TXD0", "38": "AUX5_SNS", "39": "NTC_SNS"}
 
@@ -1840,6 +1840,41 @@ def sheet_mcu():
         W(PIN(rl, 2), PIN(led, 2))
         W(PIN(led, 1), (x0 + 27.94, y))
         gnd((x0 + 27.94, y))
+
+    # --- cooling fans (added 2026-12-08): one standard 4-pin PWM fan header; the two Noctua NF-P14s redux-1500 PWM
+    # share it through a Y-cable (0.2 A max each). 12 V from OUT12 (after the 12 V eFuse) through a 0.75 A PTC.
+    # PWM is open-drain (Intel 4-wire fan spec; the fan pulls the line up to its own <= 5.25 V, so it never reaches
+    # the ESP32): GPIO35 drives a 2N7002, 25 kHz, inverted in firmware. The 100k gate pull-down keeps the FET off
+    # while the ESP32 is in reset or booting, so the fans run at full speed until firmware takes over.
+    # The tach pin is left open (speed not monitored, decided 2026-12-08).
+    xf, yf = 269.24, 233.68
+    lab("FAN_PWM", (xf, yf), 180)
+    qf = fixed(sh.add("Transistor_FET:2N7002", "Q", "2N7002", FP["SOT23"], {1: "FAN_PWM", 2: "GND", 3: "L:FAN_PWM_O"}),
+               "Q26")
+    at_pin(qf, 1, (xf + 15.24, yf))
+    W((xf, yf), PIN(qf, 1))
+    fixed(hang(sh, R(sh, 100e3, "FAN_PWM", "GND", rot=0), (xf + 7.62, yf)), "R186")
+    gnd(PIN(qf, 2))
+    lab("L:FAN_PWM_O", PIN(qf, 3), 90)
+    jf = fixed(sh.add("Connector_Generic:Conn_01x04", "J", "47053-1000 (fan, 4-pin PWM)",
+                      "Connector:FanPinHeader_1x04_P2.54mm_Vertical",
+                      {1: "GND", 2: "L:FAN12", 3: None, 4: "L:FAN_PWM_O"}, fields={"MPN": "47053-1000"}), "J39")
+    xj = 335.28
+    at_pin(jf, 1, (xj, 210.82))
+    jf.label_at = {"Reference": (3.81, -5.08), "Value": (3.81, -2.54)}
+    W(PIN(jf, 1), (xj - 7.62, 210.82))
+    gnd((xj - 7.62, 210.82))
+    lab("L:FAN12", PIN(jf, 2), 180)
+    lab("L:FAN_PWM_O", PIN(jf, 4), 180)
+    lab("OUT12", (xf, 203.2), 180)
+    ff = fixed(sh.add("Device:Polyfuse", "F", "MF-MSMF075/24X-2", FP["PTC1812"], {1: "OUT12", 2: "L:FAN12"}, rot=90,
+                      fields={"MPN": "MF-MSMF075/24X-2"}), "F20")
+    at_pin(ff, 1, (xf + 7.62, 203.2))
+    ff.label_at = {"Reference": (0, -5.08), "Value": (0, -2.54)}
+    W((xf, 203.2), PIN(ff, 1))
+    W(PIN(ff, 2), (xf + 33.02, 203.2))
+    fixed(hang(sh, C(sh, 10e-6, "L:FAN12", "GND", fp="C1206", volt=25, rot=0), (xf + 27.94, 203.2)), "C139")
+    lab("L:FAN12", (xf + 33.02, 203.2), 0)
     return sh
 
 

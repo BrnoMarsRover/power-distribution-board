@@ -53,6 +53,8 @@ SUBSTITUTE = {
     "CRCW251215R0FKEG": ("C3009010", "Vishay CRCW251215R0JNEG", "same series, 5 % (pre-charge current limit)"),
     "RC2512FK-0722RL": ("C137007", "Yageo RC2512JK-0722RL", "same series, 5 % (pre-charge current limit)"),
     "C0603C224K3RACTU": ("C106857", "Yageo CC0603KRX7R8BB224", "220 nF 25 V X7R 0603"),
+    # added 2026-12-08 (fan header): LCSC lists the earlier revision of the same Bourns part
+    "MF-MSMF075/24X-2": ("C208467", "Bourns MF-MSMF075/24-2", "same part, earlier revision: 0.75 A hold / 1.5 A trip, 24 V, 1812 (fan supply)"),
 }
 # fitted by hand, not by JLC (2026-11-26): the through-hole connectors (power and JST headers). The fine-pitch SMD
 # ones stay with JLC: USB-C J32 (0.5 mm pins), the CAN CLIK-Mates J34 / J35

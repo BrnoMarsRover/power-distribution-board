@@ -939,7 +939,39 @@ the three lines reach the transceiver side by side in its pin order, without cro
 | Brake chopper active (BRAKE_ACT) | 39 |
 | Soft-power hold (PWR_HOLD, AQY282S) | 40 |
 | Power button sense (PWR_BTN, low = on) | 41 |
+| Cooling-fan PWM (FAN_PWM, through Q26 to J39; added 2026-12-08) | 35 |
 | Spare | 14 |
+
+
+### 6.7 Cooling fans (added 2026-12-08)
+
+- **Fans:** two Noctua NF-P14s redux-1500 PWM (140 mm, 12 V, 2.4 W max each), mounted at the board's right edge,
+  pulling outside air in and blowing it across the board from right to left. They share one header through a
+  Y-cable (for example Noctua NA-SYC1).
+- **Header J39:** a standard 4-pin PWM fan header (Molex 47053-1000, through hole, fitted by hand), in the bottom-right
+  corner under the CAN connectors. Pins: 1 GND, 2 +12 V, 3 tach (not connected: fan speed is not monitored, decided
+  2026-12-08), 4 PWM.
+- **Supply:** OUT12, after the 12 V rail's eFuse, through F20 (Bourns MF-MSMF075/24X-2, 0.75 A hold, 1.5 A trip,
+  1812) and C139 (10 µF / 25 V). Two fans draw at most 0.4 A. A 0.5 A PTC would hold only about 0.4 A at
+  45–50 °C, so it is 0.75 A. The fans stop when the 12 V rail is switched off or its eFuse trips.
+- **PWM:** open drain, as the Intel 4-wire fan specification asks: the fan pulls the line up itself (to at most
+  5.25 V), so it never reaches the ESP32. GPIO35 drives a 2N7002 (Q26), so the duty is inverted in firmware. Use
+  LEDC at 25 kHz. R186 (100 k) holds the gate low while the ESP32 is in reset or booting: the line then floats
+  high and the fans run at full speed. That is the safe default. At 0 % duty these fans stop.
+- **Layout:** FAN_PWM escapes from module pin 28 through a via under the module (like the other escape vias), runs
+  down L3 at x 184.8, then on the bottom side to the corner. FAN12 runs on the top side along the bottom edge
+  (y 195) from the 12 V band, clear of the output strips. DRC 0 / 0.
+- **Thermal check** (KiTherm quick estimate, 2 oz / 0.5 oz, 45 °C air, close to Hanksville's 46 °C record; copper
+  I²R added at hot-copper resistance):
+
+  | Case | Still air | Fan, 1 m/s | Fan, 2 m/s |
+  |---|---|---|---|
+  | 400 W, electronics-heavy: hottest part (U10) | 62 °C | 59 °C | 57 °C |
+  | Full rated load: R1 (battery shunt) | 146 °C | 126 °C | 119 °C |
+
+  The fan's free-air rating (78.7 CFM) is about 2.8 m/s across its face; 1 m/s stands for a clogged dust filter.
+  The quick method uses a laminar flat-plate h, so it reads cool behind tall parts and is conservative where the
+  jet hits the board directly.
 
 ---
 
