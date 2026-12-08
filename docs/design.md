@@ -646,6 +646,12 @@ Looked at and left, with the reason:
   a neck of B.Cu fill and one via 7 mm away, and the pad cannot get vias round its edge (pins on two sides, COMP / SLOPE /
   RES traces on the third, CSP / CSN / LIN on the top side over the fourth). OPEN: 6 vias in the pad would fix both its
   grounding and its heat path.
+  - Heat path checked 2026-12-08 with a 4-layer conduction model of the 42 x 44 mm corner (real copper of all four
+    layers, the 72 vias there, Q23 / Q24 / L1 as sources): 10 vias in the pad (2 x 5, 0.4 mm drill) cut U10's pad
+    rise by about 20 %; 4 vias beside the pad's open ends by under 3 % (the pin traces fence the pad in on B.Cu).
+    On the whole board that is about 2-3 °C off U10's 57-62 °C (400 W, 45 °C air, fan), against its 125 °C
+    operating limit. So heat alone does not justify vias in the pad; the grounding argument above still stands.
+    If they go in, order them filled and capped (open vias wick solder from the pad).
 - **Emergency bypass links JP1 / JP2** reach their output only through L3: treat bypass as an emergency mode, about 15 A.
 
 ## 5. Control and telemetry
@@ -2253,7 +2259,7 @@ the three lines reach the transceiver side by side in its pin order, without cro
 1. ~~Schematic~~ (2026-11-18), ~~layout~~ (hand-routed, 2026-11-26), ~~schematic review~~ (4.8),
    ~~routing review~~ (4.9). Review PDF: `pdf/PowerBoard_rev3_schematic.pdf`.
 2. Before ordering:
-   - Decide U10's exposed-pad vias (4.9, OPEN).
+   - Decide U10's exposed-pad vias (4.9, OPEN: thermally only 2-3 °C, so it is a grounding decision).
    - Decide the inner copper: the JLC files say 0.5 oz, the PCBWay files 1 oz (1 oz halves
      the GND plane's loss).
    - Re-check stock and regenerate the order files (`kicad/gen/jlc_export.py`,
