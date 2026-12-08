@@ -874,9 +874,9 @@ def sheet_power_in():
         hang(sh, C(sh, 2.2e-6, "VBAT", "GND", fp="C1210", volt=100, rot=0, MPN="GRM32ER72A225KA35L"), (x, Y))
 
     # 4-terminal shunt (Kelvin land pattern) with the INA228 input filter straight below its sense fingers
-    rs = sh.add("Device:R_Shunt", "R", "2m 5W", FP["SHUNT2512K"],
+    rs = sh.add("Device:R_Shunt", "R", "1m 5W", FP["SHUNT2512K"],
                 {1: "VBAT", 2: "L:SNS_P", 3: "L:SNS_N", 4: "BUS42"}, rot=90, mirror="x",
-                fields={"MPN": "CSS2H-2512K-2L00F"})
+                fields={"MPN": "CSS2H-2512R-1L00F"})
     at_pin(rs, 1, (171.45, Y))
     rs.label_at = {"Reference": (-3.81, -5.08), "Value": (-3.81, -2.54)}
     W(PIN(jb, 1), PIN(rs, 1))

@@ -131,7 +131,7 @@ Design rules for rev3, one per lesson:
 ```
  BATTERY 10S 30-42 V  (pack fuse + BMS live in the harness)
    |
-   XT90 in -> TVS -> bulk C -> 2 mOhm Kelvin shunt -> INA228 (V, I, P, Ah, Wh)
+   XT90 in -> TVS -> bulk C -> 1 mOhm Kelvin shunt -> INA228 (V, I, P, Ah, Wh)
                                    |
                          42 V BUS (always live)
    +-------------+-------------------+-------------------+-------------+
@@ -170,20 +170,26 @@ All values per rail are in [`rails.md`](rails.md).
   through-hole for hand assembly) and 4 × 2.2 µF / 100 V X7R 1210.
 - **Load (decided 2026-11-19):** about 300 W average from the battery, so about 8 A. The
   board's ratings (30 A per 42 V group) are for peaks and faults.
-- **Battery monitor (decided 2026-11-19):** **INA228** with a 2 mΩ Bourns
-  CSS2H-2512K-2L00F.
+- **Battery monitor (decided 2026-11-19):** **INA228** with a 1 mΩ Bourns
+  CSS2H-2512R-1L00F (was 2 mΩ until 2026-12-08, see "Shunt" below).
   - **INA228 over the INA238:** it accumulates charge and energy on chip, so nothing is
     lost between ESP32 reads or across an ESP32 reset while +3V3 stays up. Its 20-bit ADC
-    gives 0.16 mA steps at this shunt. Same pinout and address (0x40) as the INA238.
-  - **Shunt:** the CSS2H-2512K-2L00F is a 5 W, ±1 % part, with 5× overload for 5 s.
-    - 2 mΩ gives 16 mV at the 8 A average. 0.5 mΩ would give 4 mV, and its solder joints
-      would add comparable resistance.
-    - Losses are 0.13 W at 8 A and 3.2 W at 40 A. A drive-group fault trip (about 83 A
-      total for 0.5 s) is about 14 W, inside the 25 W / 5 s overload rating.
+    gives 0.31 mA steps at this shunt. Same pinout and address (0x40) as the INA238.
+  - **Shunt:** the CSS2H-2512R-1L00F is a 5 W, ±1 % part (5 W at 70 °C terminals, 3 W at 130 °C), with 5×
+    overload for 5 s. The same part as R23 / R77.
+    - 1 mΩ gives 8 mV at the 8 A average; the INA228's ±1 µV maximum offset is ±1 mA. 0.5 mΩ would put the pad
+      copper and solder at a comparable share of the reading.
+    - Losses are 0.06 W at 8 A and 1.6 W at 40 A. A drive-group fault trip (about 83 A total for 0.5 s) is about
+      7 W, inside the 25 W / 5 s overload rating.
+    - **Changed from 2 mΩ (2026-12-08).** At full rated load (about 40 A) the 2 mΩ part dissipated 3.1 W and
+      reached 126 °C with the fan at 1 m/s (146 °C in still air, 45 °C air), where it may dissipate only about
+      3.1 W (2.5 W): at or over its derating. At 1 mΩ it is 102 °C (120 °C still air) with about 2.5× margin.
+      Some 18-26 K of that comes from the 40 A battery copper around it, whatever the shunt.
   - **Kelvin connection:** Bourns' recommended 4-terminal land pattern, drawn as a net-tie
     footprint (`R_Bourns_CSS2H-2512_Kelvin`). The sense fingers meet the current pads
     exactly where the resistive element starts.
-  - **ADCRANGE = 0** (±163.84 mV): ±82 A full scale, enough for any fault.
+  - **ADCRANGE = 0** (±163.84 mV): ±164 A at the shunt. CURRENT_LSB 312.5 µA so the CURRENT register reaches
+    ±164 A too (156.25 µA would clip it at 82 A, just under a fault trip).
   - **Rev2 replaced a 3 mΩ shunt and INA238 on the 42 V group branch only.** Rev3 sees
     the whole battery, including charging.
 - **Sourcing:** every part comes from TME or Mouser (decided 2026-11-19). Schematic
@@ -196,7 +202,7 @@ All values per rail are in [`rails.md`](rails.md).
   - Charger − (CHG_N) is not board GND. It runs straight to the charge port's − (C−), so
     a split-port BMS keeps its charge FET in the path. On a common-port pack, C− and P−
     are the same node anyway.
-  - A swapped plug is harmless: the two charge connectors differ only by the 2 mΩ
+  - A swapped plug is harmless: the two charge connectors differ only by the 1 mΩ
     shunt, so swapping them only skips the measurement.
   - Assumes the BMS switches the − side (common +), which is the usual 10S layout. A pack
     with separate C+ and P+ must not have them joined on the board.
@@ -588,8 +594,8 @@ fill in the 42 V blocks, so more of the return runs on L2.
 
 Kept, with a note:
 
-- **Battery shunt R1 (2 mΩ, 5 W at 70 °C terminals):** 52 A would be 5.4 W. Sustained battery current stays at or
-  below about 42 A (drive 20 A + converters 22 A, firmware limits): 3.5 W.
+- **Battery shunt R1 (1 mΩ since 2026-12-08, was 2 mΩ; 5 W at 70 °C terminals):** 52 A would be 2.7 W. Sustained
+  battery current stays at or below about 42 A (drive 20 A + converters 22 A, firmware limits): 1.8 W.
 - **5 V trip tolerance:** 16.6 A nominal, 14.8–18.4 A with V(SNS_WRN) interpolated between its 10 and 30 mV specs.
   A nuisance trip is possible above about 15 A; the XT30 input caps the rail there anyway.
 - **Aux buck:** with the LM5017's 0.7 A minimum current limit and 0.4 A ripple, it guarantees about 0.5 A, not 600 mA.
@@ -599,7 +605,7 @@ Kept, with a note:
 - **On USB power alone** +5V_LOGIC is 4.3–4.45 V, at or below the TCAN1044's 4.4 V VCC undervoltage threshold: CAN may
   stay off on the bench.
 
-Firmware notes from the review: INA228 SHUNT_CAL = 4096 (CURRENT_LSB 156.25 uA, ADCRANGE 0); MOTOR_OK is GPIO42;
+Firmware notes from the review: INA228 SHUNT_CAL = 4096 (CURRENT_LSB 312.5 uA, ADCRANGE 0, R1 = 1 mΩ since 2026-12-08); MOTOR_OK is GPIO42;
 FLT_24 is IO18; turn GPIO39's internal pull-up off (BRAKE_ACT); unused expander pins P05 / P13 / P16 / P17 are
 outputs driven low; P14 (MOTOR_ARM) gets its level written before it becomes an output.
 
@@ -973,7 +979,8 @@ the three lines reach the transceiver side by side in its pin order, without cro
   | Case | Still air | Fan, 1 m/s | Fan, 2 m/s |
   |---|---|---|---|
   | 400 W, electronics-heavy: hottest part (U10) | 62 °C | 59 °C | 57 °C |
-  | Full rated load: R1 (battery shunt) | 146 °C | 126 °C | 119 °C |
+  | Full rated load: R1 (battery shunt), 2 mΩ as it was | 146 °C | 126 °C | 119 °C |
+  | Full rated load: R1 at 1 mΩ (since 2026-12-08) | 120 °C | 102 °C | 96 °C |
 
   The fan's free-air rating (78.7 CFM) is about 2.8 m/s across its face; 1 m/s stands for a clogged dust filter.
   The quick method uses a laminar flat-plate h, so it reads cool behind tall parts and is conservative where the
