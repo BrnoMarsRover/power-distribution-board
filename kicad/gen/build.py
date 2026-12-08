@@ -243,6 +243,14 @@ CUSTOM = {
         footprint="Package_TO_SOT_SMD:SOT-23-6",
         datasheet="https://www.ti.com/lit/ds/symlink/tlv1805.pdf",
         desc="40 V push-pull comparator, 100 mA output (drives a MOSFET gate), SOT-23-6 (DBV)"),
+    "TPS2553": pinned_symbol(
+        "TPS2553", 10.16, 7.62, [
+            ("1", "IN", "power_in", -12.7, 2.54, 0), ("3", "EN", "input", -12.7, -2.54, 0),
+            ("6", "OUT", "power_out", 12.7, 2.54, 180), ("5", "~{FAULT}", "open_collector", 12.7, -2.54, 180),
+            ("2", "GND", "power_in", -5.08, -10.16, 90), ("4", "ILIM", "passive", 5.08, -10.16, 90)],
+        footprint="Package_TO_SOT_SMD:SOT-23-6",
+        datasheet="https://www.ti.com/lit/ds/symlink/tps2553.pdf",
+        desc="Current-limited load switch, 75 mA-1.7 A set by ILIM, EN active high, SOT-23-6 (DBV)"),
     "Q_NMOS_GDS": mosfet_symbol(),
     "Conn_01x02_MinusPin1": conn_minus1_symbol(),
 }
@@ -691,6 +699,7 @@ FP = dict(
     XH2="Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
     XH3="Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
     XH4="Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+    XH6="Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical",
     GH4="Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical",
     CLIK4="Connector_Molex:Molex_CLIK-Mate_502585-0470_1x04-1MP_P1.50mm_Horizontal",
     USBC="PowerBoard_rev3:USB_C_Receptacle_GCT_USB4105-GF-A_2oz",
@@ -1662,10 +1671,10 @@ def sheet_aux():
 
 
 ESP_PINS = {"1": "GND", "2": "+3V3", "3": "ESP_EN", "4": "I2C_SDA", "5": "I2C_SCL", "6": "FLT_42D",
-            "7": "FLT_42C", "8": None, "9": "FLT_5", "10": "UART_RX", "11": "FLT_24", "12": "UART_TX",
-            "13": "USB_DN", "14": "USB_DP", "15": None, "16": None, "17": "FLT_12", "18": "INA_ALERT",
-            "19": "CAN_STB", "20": "CAN_TXD", "21": "CAN_RXD", "22": None, "23": "LED_1",
-            "24": "LED_2", "25": "LED_3", "26": None, "27": "ESP_IO0", "28": "FAN_PWM", "29": None, "30": None,
+            "7": "FLT_42C", "8": "BTN_LED", "9": "FLT_5", "10": "UART_RX", "11": "FLT_24", "12": "UART_TX",
+            "13": "USB_DN", "14": "USB_DP", "15": "DISP_MOSI", "16": None, "17": "FLT_12", "18": "INA_ALERT",
+            "19": "CAN_STB", "20": "CAN_TXD", "21": "CAN_RXD", "22": "DISP_SCK", "23": "LED_1",
+            "24": "LED_2", "25": "LED_3", "26": None, "27": "ESP_IO0", "28": "FAN_PWM", "29": None, "30": "DISP_CS",
             "31": "SPARE_IO38", "32": "BRAKE_ACT", "33": "PWR_HOLD", "34": "PWR_BTN", "35": "MOTOR_OK", "36": "L:RXD0",
             "37": "L:TXD0", "38": "AUX5_SNS", "39": "NTC_SNS"}
 
@@ -1886,6 +1895,55 @@ def sheet_mcu():
     W(PIN(ff, 2), (xf + 33.02, 203.2))
     fixed(hang(sh, C(sh, 10e-6, "L:FAN12", "GND", fp="C1206", volt=25, rot=0), (xf + 27.94, 203.2)), "C139")
     lab("L:FAN12", (xf + 33.02, 203.2), 0)
+
+    # --- front-panel display (added 2026-12-08): Sharp Memory LCD 2.7" (Adafruit 4694 breakout) on SPI, and the
+    # power button's ring LED. Both run from 5V_EXT, +5V_LOGIC through a TPS2553 current-limited switch (~180 mA
+    # with 150k on ILIM), so a short in either cable cannot pull down the ESP32's supply.
+    xs, ys = 304.8, 142.24
+    lab("+5V_LOGIC", (xs, ys), 180)
+    us = fixed(sh.add("PowerBoard_rev3:TPS2553", "U", "TPS2553DBVR", "Package_TO_SOT_SMD:SOT-23-6",
+                      {1: "+5V_LOGIC", 3: "+5V_LOGIC", 6: "5V_EXT", 5: None, 2: "GND", 4: "L:ILIM_EXT"},
+                      fields={"MPN": "TPS2553DBVR"}), "U23")
+    at_pin(us, "1", (xs + 15.24, ys))
+    W((xs, ys), PIN(us, "1"))
+    W(PIN(us, "3"), (xs + 10.16, PIN(us, "3")[1]), (xs + 10.16, ys))
+    fixed(hang(sh, C(sh, 100e-9, "+5V_LOGIC", "GND", volt=16, rot=0), (xs + 5.08, ys)), "C140")
+    gnd(PIN(us, "2"))
+    ri = fixed(R(sh, 150e3, "L:ILIM_EXT", "GND", rot=0), "R188")
+    at_pin(ri, 1, (PIN(us, "4")[0], PIN(us, "4")[1] + 5.08))
+    W(PIN(us, "4"), PIN(ri, 1))
+    gnd(PIN(ri, 2))
+    xo = PIN(us, "6")[0]
+    W(PIN(us, "6"), (xo + 17.78, ys))
+    lab("5V_EXT", (xo + 17.78, ys), 0)
+    fixed(hang(sh, C(sh, 1e-6, "5V_EXT", "GND", volt=16, rot=0), (xo + 10.16, ys)), "C141")
+    # display header: 5V_EXT, SCK, MOSI, NC, CS, GND. The Adafruit library needs only SCK / MOSI / CS (VCOM in software;
+    # DISP and EXTMODE are strapped on the breakout). Pin 4 was an AUX line from GPIO36 until 2026-12-08: GPIO36 cannot
+    # leave the module edge past FAN_PWM and the module's inner-layer lanes, so it was dropped (R191 / R193 retired).
+    jd = fixed(sh.add("Connector_Generic:Conn_01x06", "J", "B6B-XH-A(LF)(SN) (front-panel display)", FP["XH6"],
+                      {1: "5V_EXT", 2: "L:DSCK_C", 3: "L:DMOSI_C", 4: None, 5: "L:DCS_C", 6: "GND"},
+                      fields={"MPN": "B6B-XH-A(LF)(SN)"}), "J40")
+    xd, yd = 391.16, 160.02
+    at_pin(jd, 1, (xd, yd))
+    jd.label_at = {"Reference": (3.81, -5.08), "Value": (3.81, -2.54)}
+    lab("5V_EXT", PIN(jd, 1), 180)
+    W(PIN(jd, 6), (xd - 2.54, PIN(jd, 6)[1]), (xd - 2.54, PIN(jd, 6)[1] + 2.54))
+    gnd((xd - 2.54, PIN(jd, 6)[1] + 2.54))
+    # series resistors fanned out below the header, 5.08 mm apart, so their texts stay readable
+    for k, net, ref, cn in ((0, "DISP_SCK", "R189", "DSCK_C"), (1, "DISP_MOSI", "R190", "DMOSI_C"), (3, "DISP_CS", "R192", "DCS_C")):
+        pin = PIN(jd, 2 + k)
+        yr, xb = 180.34 + 5.08 * k, xd - 12.7 + 2.54 * k
+        rr = fixed(R(sh, 100, net, "L:" + cn), ref)
+        at_pin(rr, 2, (xd - 20.32, yr))
+        W(PIN(rr, 2), (xb, yr), (xb, pin[1]), pin)
+        W(PIN(rr, 1), (PIN(rr, 1)[0] - 5.08, yr))
+        lab(net, (PIN(rr, 1)[0] - 5.08, yr), 180)
+    # CS (active high, GPIO37: N8 module, no PSRAM on 35-37) held low until the firmware drives it
+    for k, (net, ref) in ((1, ("DISP_CS", "R194")),):
+        pt = (xs + 2.54 + k * 25.4, 182.88)
+        lab(net, pt, 180)
+        W(pt, (pt[0] + 5.08, pt[1]))
+        fixed(hang(sh, R(sh, 100e3, net, "GND", rot=0), (pt[0] + 5.08, pt[1])), ref)
     return sh
 
 
@@ -2118,14 +2176,27 @@ def sheet_io():
 
     # --- soft power: BMS soft-start loop (through the E-STOP) closed by the 2-pole latching button
     #     (pole 1) or by the AQY282S PhotoMOS that the ESP32 holds (PWR_HOLD); pole 2 is a dry sense contact
-    jb = sh.add("Connector_Generic:Conn_01x04", "J", "B4B-XH-A(LF)(SN) (power button, 2-pole)", FP["XH4"],
-                {1: "L:SS_A", 2: "L:SS_B", 3: "L:BTN_SNS", 4: "GND"}, mirror=True)
-    at_pin(jb, 1, (40.64, 228.6))
-    for n_, net in ((1, "L:SS_A"), (2, "L:SS_B"), (3, "L:BTN_SNS")):
+    # 6-pin since 2026-12-08: pins 1 / 2 feed the button's ring LED (5V_EXT, switched low by Q27 from BTN_LED)
+    jb = sh.add("Connector_Generic:Conn_01x06", "J", "B6B-XH-A(LF)(SN) (power button, 2-pole, ring LED)", FP["XH6"],
+                {1: "5V_EXT", 2: "L:BTN_LED_K", 3: "L:SS_A", 4: "L:SS_B", 5: "L:BTN_SNS", 6: "GND"}, mirror=True,
+                fields={"MPN": "B6B-XH-A(LF)(SN)"})
+    at_pin(jb, 3, (40.64, 228.6))
+    for n_, net in ((1, "5V_EXT"), (2, "L:BTN_LED_K"), (3, "L:SS_A"), (4, "L:SS_B"), (5, "L:BTN_SNS")):
         W(PIN(jb, n_), (50.8, PIN(jb, n_)[1]))
         lab(net, (50.8, PIN(jb, n_)[1]), 0)
-    W(PIN(jb, 4), (45.72, PIN(jb, 4)[1]), (45.72, PIN(jb, 4)[1] + 2.54))
-    gnd((45.72, PIN(jb, 4)[1] + 2.54))
+    W(PIN(jb, 6), (45.72, PIN(jb, 6)[1]), (45.72, PIN(jb, 6)[1] + 2.54))
+    gnd((45.72, PIN(jb, 6)[1] + 2.54))
+    # ring-LED driver: GPIO15 (BTN_LED, PWM for blinking) -> 2N7002 low side; 100k keeps it off during boot.
+    # The LED's own series resistor sets its current: buy the 5-6 V LED version for full brightness at 5 V.
+    xl, yl = 200.66, 236.22
+    lab("BTN_LED", (xl, yl), 180)
+    ql = fixed(sh.add("Transistor_FET:2N7002", "Q", "2N7002", FP["SOT23"], {1: "BTN_LED", 2: "GND", 3: "L:BTN_LED_K"}),
+               "Q27")
+    at_pin(ql, 1, (xl + 15.24, yl))
+    W((xl, yl), PIN(ql, 1))
+    fixed(hang(sh, R(sh, 100e3, "BTN_LED", "GND", rot=0), (xl + 7.62, yl)), "R187")
+    gnd(PIN(ql, 2))
+    lab("L:BTN_LED_K", PIN(ql, 3), 90)
     js = CONN2(sh, "B2B-XH-A(LF)(SN) (BMS soft-start via E-STOP)", "XH2", "L:SS_A", "L:SS_B", mirror=True)
     at_pin(js, 1, (40.64, 248.92))
     for n_, net in ((1, "L:SS_A"), (2, "L:SS_B")):

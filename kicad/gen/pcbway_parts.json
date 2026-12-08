@@ -71,12 +71,6 @@
   "description": "-25℃~+85℃ 1 1x2P 2 2.5mm 250V 2P 3A 5.75mm 7.4mm 7mm Brass K Pin PA66 Through Hole Tin UL94V-0 White XH 插件,P=2.5mm Wire To Board Connector ROHS",
   "lcsc": "C158012"
  },
- "B4B-XH-A(LF)(SN)": {
-  "manufacturer": "JST",
-  "mpn": "B4B-XH-A(LF)(SN)",
-  "description": "-25℃~+85℃ 1 12.4mm 1x4P 2.5mm 250V 3A 4 4P 5.75mm 7mm Brass Kinked Pin PA66 Through Hole Tin UL94V-0 White XH Plugin,P=2.5mm Wire To Board Connector ROHS",
-  "lcsc": "C144395"
- },
  "BAS21-7-F": {
   "manufacturer": "Diodes Incorporated",
   "mpn": "BAS21-7-F",
@@ -982,5 +976,17 @@
   "mpn": "B3B-XH-A(LF)(SN)",
   "description": "1x3P 2.5mm XH vertical through-hole wire-to-board header, 3 A 250 V",
   "lcsc": "C144394"
+ },
+ "B6B-XH-A(LF)(SN)": {
+  "manufacturer": "JST",
+  "mpn": "B6B-XH-A(LF)(SN)",
+  "description": "1x6P 2.5mm XH vertical through-hole wire-to-board header, 3 A 250 V",
+  "lcsc": "C144397"
+ },
+ "TPS2553DBVR": {
+  "manufacturer": "Texas Instruments",
+  "mpn": "TPS2553DBVR",
+  "description": "Current-limited USB power switch, adjustable limit 75 mA-1.7 A, active-high EN, SOT-23-6",
+  "lcsc": "C55266"
  }
 }

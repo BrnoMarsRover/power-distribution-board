@@ -168,19 +168,6 @@
   "pkg": "Plugin,P=2.5mm"
  },
  {
-  "MPN": "B4B-XH-A(LF)(SN)",
-  "Value": "B4B-XH-A(LF)(SN) (power button, 2-pole)",
-  "Footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-  "Qty": 1,
-  "Refs": "J37",
-  "match": "exact",
-  "LCSC": "C144395",
-  "model": "B4B-XH-A(LF)(SN)",
-  "type": "extended",
-  "stock": 490440,
-  "pkg": "Plugin,P=2.5mm"
- },
- {
   "MPN": "BAS21-7-F",
   "Value": "BAS21",
   "Footprint": "Package_TO_SOT_SMD:SOT-23",
@@ -1817,5 +1804,29 @@
   "type": "extended",
   "stock": null,
   "pkg": "Plugin,P=2.54mm"
+ },
+ {
+  "MPN": "B6B-XH-A(LF)(SN)",
+  "Value": "B6B-XH-A(LF)(SN) (power button, 2-pole, ring LED),B6B-XH-A(LF)(SN) (front-panel display)",
+  "Footprint": "Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical",
+  "Qty": 2,
+  "Refs": "J37,J40",
+  "match": "exact",
+  "LCSC": "C144397",
+  "model": "B6B-XH-A(LF)(SN)",
+  "type": "extended",
+  "pkg": "Plugin,P=2.5mm"
+ },
+ {
+  "MPN": "TPS2553DBVR",
+  "Value": "TPS2553DBVR",
+  "Footprint": "Package_TO_SOT_SMD:SOT-23-6",
+  "Qty": 1,
+  "Refs": "U23",
+  "match": "exact",
+  "LCSC": "C55266",
+  "model": "TPS2553DBVR",
+  "type": "extended",
+  "pkg": "SOT-23-6"
  }
 ]
