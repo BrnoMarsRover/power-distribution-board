@@ -847,6 +847,193 @@
 			)
 			(embedded_fonts no)
 		)
+		(symbol "Connector_Generic:Conn_01x03"
+			(pin_names
+				(offset 1.016)
+				(hide yes)
+			)
+			(exclude_from_sim no)
+			(in_bom yes)
+			(on_board yes)
+			(in_pos_files yes)
+			(duplicate_pin_numbers_are_jumpers no)
+			(property "Reference" "J"
+				(at 0 5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Value" "Conn_01x03"
+				(at 0 -5.08 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Footprint" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Datasheet" ""
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "Description" "Generic connector, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_keywords" "connector"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
+				(at 0 0 0)
+				(show_name no)
+				(do_not_autoplace no)
+				(hide yes)
+				(effects
+					(font
+						(size 1.27 1.27)
+					)
+				)
+			)
+			(symbol "Conn_01x03_1_1"
+				(rectangle
+					(start -1.27 3.81)
+					(end 1.27 -3.81)
+					(stroke
+						(width 0.254)
+						(type default)
+					)
+					(fill
+						(type background)
+					)
+				)
+				(rectangle
+					(start -1.27 2.667)
+					(end 0 2.413)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 0.127)
+					(end 0 -0.127)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(rectangle
+					(start -1.27 -2.413)
+					(end 0 -2.667)
+					(stroke
+						(width 0.1524)
+						(type default)
+					)
+					(fill
+						(type none)
+					)
+				)
+				(pin passive line
+					(at -5.08 2.54 0)
+					(length 3.81)
+					(name "Pin_1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "1"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 0 0)
+					(length 3.81)
+					(name "Pin_2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "2"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+				(pin passive line
+					(at -5.08 -2.54 0)
+					(length 3.81)
+					(name "Pin_3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "3"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+				)
+			)
+			(embedded_fonts no)
+		)
 		(symbol "Connector_Generic:Conn_01x04"
 			(pin_names
 				(offset 1.016)
@@ -4364,6 +4551,10 @@
 		(uuid "76917629-f5dd-583d-8637-aca054445f2c")
 	)
 	(no_connect
+		(at 149.86 172.72)
+		(uuid "855ed849-325b-5ef5-ad34-a360fb985cf4")
+	)
+	(no_connect
 		(at 149.86 142.24)
 		(uuid "b626f217-65e8-564b-a419-d5fcd3e097f6")
 	)
@@ -4414,16 +4605,6 @@
 			(type default)
 		)
 		(uuid "093b014b-02c8-53b4-9188-c0766ce41393")
-	)
-	(wire
-		(pts
-			(xy 269.24 160.02) (xy 271.78 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "09e939c5-afa0-5a49-a732-7f5e7ec33e6b")
 	)
 	(wire
 		(pts
@@ -5167,16 +5348,6 @@
 	)
 	(wire
 		(pts
-			(xy 269.24 175.26) (xy 259.08 175.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9e1ed97e-0688-51aa-bbeb-41514fe6b143")
-	)
-	(wire
-		(pts
 			(xy 40.64 185.42) (xy 40.64 187.96)
 		)
 		(stroke
@@ -5214,16 +5385,6 @@
 			(type default)
 		)
 		(uuid "a1aa3b6f-bd3c-500f-aede-2cadeccb8536")
-	)
-	(wire
-		(pts
-			(xy 149.86 172.72) (xy 144.78 172.72)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "a24f23da-8073-52d3-b75f-8b3b5a15a335")
 	)
 	(wire
 		(pts
@@ -5364,16 +5525,6 @@
 			(type default)
 		)
 		(uuid "c3c2fb6e-533a-55b3-80a7-a725eebae0ec")
-	)
-	(wire
-		(pts
-			(xy 269.24 162.56) (xy 269.24 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c499814d-f1f3-5747-a080-3d84ca0fec8f")
 	)
 	(wire
 		(pts
@@ -5524,16 +5675,6 @@
 			(type default)
 		)
 		(uuid "f17f1ffe-5b36-5be1-ae98-e8e6bc986699")
-	)
-	(wire
-		(pts
-			(xy 269.24 170.18) (xy 269.24 175.26)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "f4e650c8-3c54-52a4-8c01-8402a8ae43ac")
 	)
 	(wire
 		(pts
@@ -5928,30 +6069,6 @@
 		(uuid "30ea4fd7-5f69-5bdb-965d-1eff0bbe44b0")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 144.78 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "UART_SP"
-		(shape passive)
-		(at 259.08 175.26 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "32db4b5e-9f64-5c62-bab9-0f8d7f17065a")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 259.08 175.26 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6656,30 +6773,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "UART_SP"
-		(shape passive)
-		(at 144.78 172.72 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "afce01bc-124c-54ab-8e14-f50aae039925")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 144.78 172.72 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -9817,96 +9910,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 269.24 166.37 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "6ee8119a-81aa-57e8-867b-d005bdfd58fa")
-		(property "Reference" "R153"
-			(at 271.272 166.37 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "1k"
-			(at 269.24 166.37 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 269.24 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 269.24 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 269.24 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RC0603FR-071KL"
-			(at 269.24 166.37 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "307c67ca-5c84-5254-8d5c-bacd12324ce4")
-		)
-		(pin "2"
-			(uuid "0e51a8f5-2559-5bc2-93bf-2c6055a1f2ea")
-		)
-		(instances
-			(project "PowerBoard_rev3"
-				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/0f4c8e4d-36f6-5e6f-a801-0296a18d8e21"
-					(reference "R153")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "power:GND")
 		(at 55.88 129.54 0)
 		(unit 1)
@@ -12531,7 +12534,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic:Conn_01x04")
+		(lib_id "Connector_Generic:Conn_01x03")
 		(at 276.86 154.94 0)
 		(unit 1)
 		(body_style 1)
@@ -12552,7 +12555,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "B4B-XH-A(LF)(SN) (host UART to Orin)"
+		(property "Value" "B3B-XH-A(LF)(SN) (host UART to Orin)"
 			(at 280.67 152.4 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12563,7 +12566,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
+		(property "Footprint" "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical"
 			(at 276.86 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -12596,7 +12599,7 @@
 				)
 			)
 		)
-		(property "MPN" "B4B-XH-A(LF)(SN)"
+		(property "MPN" "B3B-XH-A(LF)(SN)"
 			(at 276.86 154.94 0)
 			(hide yes)
 			(show_name no)
@@ -12615,9 +12618,6 @@
 		)
 		(pin "3"
 			(uuid "8e6dba7e-4c47-5de7-ae95-61988969cab7")
-		)
-		(pin "4"
-			(uuid "088c5023-2d7b-58d9-9a51-6b691180f6da")
 		)
 		(instances
 			(project "PowerBoard_rev3"

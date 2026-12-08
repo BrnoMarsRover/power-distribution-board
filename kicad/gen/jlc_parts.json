@@ -156,11 +156,23 @@
   "pkg": "Plugin,P=2.5mm"
  },
  {
+  "MPN": "B3B-XH-A(LF)(SN)",
+  "Value": "B3B-XH-A(LF)(SN) (host UART to Orin)",
+  "Footprint": "Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
+  "Qty": 1,
+  "Refs": "J33",
+  "match": "exact",
+  "LCSC": "C144394",
+  "model": "B3B-XH-A(LF)(SN)",
+  "type": "extended",
+  "pkg": "Plugin,P=2.5mm"
+ },
+ {
   "MPN": "B4B-XH-A(LF)(SN)",
-  "Value": "B4B-XH-A(LF)(SN) (host UART to Orin),B4B-XH-A(LF)(SN) (power button, 2-pole)",
+  "Value": "B4B-XH-A(LF)(SN) (power button, 2-pole)",
   "Footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
-  "Qty": 2,
-  "Refs": "J33,J37",
+  "Qty": 1,
+  "Refs": "J37",
   "match": "exact",
   "LCSC": "C144395",
   "model": "B4B-XH-A(LF)(SN)",

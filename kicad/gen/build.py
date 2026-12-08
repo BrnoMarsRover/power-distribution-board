@@ -575,6 +575,8 @@ class Emitter:
         s = self.s
         pins = set()
         for p, X, Y, *_ in s.placed:
+            if getattr(p, "retired", False):
+                continue
             for a in p.geom():
                 pins.add(rnd((X + a["sx"], Y + a["sy"])))
         marks = {pt for _, pt, _, _ in s.marks}
@@ -632,6 +634,9 @@ class Emitter:
                       f'(effects (font (size {size} {size}){" (bold yes)" if i == 0 else ""}) (justify left bottom)) '
                       f'(uuid {q(uid(s.name, "note", i))}))')
         for p, X, Y, *_ in s.placed:
+            if getattr(p, "retired", False):
+                PREFIX_COUNT[p.prefix] += 1
+                continue
             self.part(p, X, Y)
         for i, net in enumerate(s.flags):
             self.pwr_flag(net, snap(25 + (i % 10) * 25), snap(s.flag_y + (i // 10) * 15))
@@ -684,6 +689,7 @@ FP = dict(
     PTCR300="PowerBoard_rev3:Fuse_Bourns_MF-R300_P5.08mm",
     DEANS="PowerBoard_rev3:DEANS-T",
     XH2="Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical",
+    XH3="Connector_JST:JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical",
     XH4="Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
     GH4="Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical",
     CLIK4="Connector_Molex:Molex_CLIK-Mate_502585-0470_1x04-1MP_P1.50mm_Horizontal",
@@ -702,6 +708,13 @@ FP = dict(
 
 def fmt_r(v):
     return rails.fmt_r(v).replace("R", "")
+
+
+def retire(sh, prefix):
+    """A removed part's placeholder: it uses up its reference number (in sheet order) but emits nothing."""
+    p = sh.add("Device:R", prefix, "retired", FP["R0603"], {1: None, 2: None}, at=(0.0, 0.0))
+    p.retired = True
+    return p
 
 
 def R(sh, value, a, b, fp="R0603", at=None, rot=90, **f):
@@ -1649,7 +1662,7 @@ def sheet_aux():
 
 
 ESP_PINS = {"1": "GND", "2": "+3V3", "3": "ESP_EN", "4": "I2C_SDA", "5": "I2C_SCL", "6": "FLT_42D",
-            "7": "FLT_42C", "8": "UART_SP", "9": "FLT_5", "10": "UART_RX", "11": "FLT_24", "12": "UART_TX",
+            "7": "FLT_42C", "8": None, "9": "FLT_5", "10": "UART_RX", "11": "FLT_24", "12": "UART_TX",
             "13": "USB_DN", "14": "USB_DP", "15": None, "16": None, "17": "FLT_12", "18": "INA_ALERT",
             "19": "CAN_STB", "20": "CAN_TXD", "21": "CAN_RXD", "22": None, "23": "LED_1",
             "24": "LED_2", "25": "LED_3", "26": None, "27": "ESP_IO0", "28": "FAN_PWM", "29": None, "30": None,
@@ -1794,9 +1807,9 @@ def sheet_mcu():
     W(PIN(rtx, 1), PIN(e2, 3))
     v33(PIN(e2, 5))
     gnd(PIN(e2, 2))
-    gh = sh.add("Connector_Generic:Conn_01x04", "J", "B4B-XH-A(LF)(SN) (host UART to Orin)",
-                FP["XH4"], {1: "L:TX_C", 2: "L:RX_C", 3: "GND", 4: "L:SP_C"},
-                fields={"MPN": "B4B-XH-A(LF)(SN)"})
+    gh = sh.add("Connector_Generic:Conn_01x03", "J", "B3B-XH-A(LF)(SN) (host UART to Orin)",
+                FP["XH3"], {1: "L:TX_C", 2: "L:RX_C", 3: "GND"},
+                fields={"MPN": "B3B-XH-A(LF)(SN)"})
     xg = x0 + 50.8
     at_pin(gh, 1, (xg, yt))
     gh.label_at = {"Reference": (3.81, -5.08), "Value": (3.81, -2.54)}
@@ -1806,11 +1819,9 @@ def sheet_mcu():
     lab("L:RX_C", PIN(gh, 2), 180)
     W(PIN(gh, 3), (xg - 5.08, yt + 5.08), (xg - 5.08, yt + 15.24))
     gnd((xg - 5.08, yt + 15.24))
-    rsp = R(sh, 1e3, "L:SP_C", "UART_SP", rot=0)
-    at_pin(rsp, 1, (xg - 2.54, yt + 10.16))
-    W(PIN(rsp, 1), (xg - 2.54, yt + 7.62), PIN(gh, 4))
-    W(PIN(rsp, 2), (xg - 2.54, yt + 22.86), (xg - 12.7, yt + 22.86))
-    lab("UART_SP", (xg - 12.7, yt + 22.86), 180)
+    # The spare 4th line (GPIO15 through 1k R153, "RTS or reset") was removed 2026-12-08 and J33 became a 3-pin
+    # header. R153 is retired: it still takes its number, so later references keep theirs on the hand PCB.
+    retire(sh, "R")
 
     # --- pull-ups for the five eFuse fault lines (open-drain FLT_I + FLT_T on each eFuse sheet); the sixth,
     # FLT_54 until its eFuse was dropped, stays as a pulled-up spare input on GPIO38
@@ -2419,7 +2430,7 @@ if __name__ == "__main__":
     for s in sheets:
         run(["sch", "upgrade", "--force", str(PROJ / s.file)])
     run(["fp", "upgrade", "--force", str(PROJ / "PowerBoard_rev3.pretty")])
-    parts = sum(len(s.parts) for s in sheets)
+    parts = sum(not getattr(p, "retired", False) for s in sheets for p in s.parts)
     print(f"wrote {len(sheets)} sheets, {parts} parts")
     missing = check_footprints()
     if missing:

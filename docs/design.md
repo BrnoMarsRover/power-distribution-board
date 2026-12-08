@@ -624,7 +624,7 @@ guidelines, digital interfaces + general quality, EMI) found nothing broken. Wha
 - **Boost low-side gate resistor R185 (0 R fitted; 2.2-3.3 R if the switch node rings)**, on the top side above Q23.
 - **EN filter caps C127 / C128 (10 nF)** on the 42 V groups' 30 mm EN lines over the switched outputs; **C132 1 nF** on
   the brake comparator's IN+, **C138 4.7 nF** on BRAKE_ACT, **C136 100 nF** at the ESP32's EN pin.
-- **Lines moved off switch nodes:** the three J33-side UART lines (L3) from under R139's SW pad; BRAKE_ACT / BOOST_DIS
+- **Lines moved off switch nodes:** the J33-side UART lines (L3) from under R139's SW pad; BRAKE_ACT / BOOST_DIS
   (L3) 1.7-2.4 mm from the boost SW pour (were 0.8-1.4 mm).
 - **GND stitching:** 69 vias (27 along the edges, 42 infill in sparse B.Cu GND areas, 3 beside lone vias that carried
   > 2 A), each only where B.Cu is GND fill and F.Cu is GND or bare (no vias in power pours); L3 GND strips along the
@@ -836,9 +836,10 @@ Looked at and left, with the reason:
 - ESP32-S3 UART1 runs straight to the Orin at 3.3 V logic, with no converter in between.
 - UART0 is not used, because the ESP32 ROM prints its boot log there. Its pins
   (GPIO43/44) go to test pads as a debug console.
-- **Connector:** a 4-pin JST-XH, B4B-XH-A(LF)(SN), the same family as the power-button header,
-  carrying TX, RX, GND and
-  one spare for RTS or a board-reset line.
+- **Connector:** a 3-pin JST-XH, B3B-XH-A(LF)(SN) (J33), the same family as the power-button header,
+  carrying TX (pin 1), RX (pin 2) and GND (pin 3). Until 2026-12-08 it was 4-pin with a spare
+  (GPIO15 through 1 kΩ R153, for RTS or a reset line); nothing used it, so it was removed. R153's
+  number stays retired so the later references keep theirs.
   - Rev2's 2-pin screw terminal had no ground, so the link had to borrow its return path
     from the power wiring.
 - **Protection:** 1 kΩ series resistors and a low-capacitance ESD array (USBLC6-2SC6,
@@ -944,7 +945,7 @@ the three lines reach the transceiver side by side in its pin order, without cro
 | CAN transceiver standby | 11 |
 | Motor switch sense (MOTOR_OK) | 42 |
 | Host UART1 TX / RX | 8 / 17 |
-| Host UART1 spare (RTS or reset) | 15 |
+| (free since 2026-12-08, was the host UART spare) | 15 |
 | USB D− / D+ | 19 / 20 |
 | Status LEDs | 21, 47, 48 |
 | Debug console UART0 TX / RX (test pads) | 43 / 44 |
@@ -1794,8 +1795,8 @@ the three lines reach the transceiver side by side in its pin order, without cro
        - **Host UART:** the ESD array U15 sits at J33 (see placement). The 1 kΩ series resistors sit on the top
          side just north of their module pins; the top side is empty there, the bottom is the aux supply's.
          Each line runs pin → top track → resistor → nested top track east → a via right of the aux inductor
-         L2 → L3 north, at least 5 mm from the buck's switch node → TX / RX into U15's pin vias, SP into J33's
-         pin 4. U15's connector-side pins go straight up to J33 at 0.4 mm. The module's pins were reassigned so
+         L2 → L3 north, at least 5 mm from the buck's switch node → TX / RX into U15's pin vias (the spare, SP, into
+         J33's pin 4 until 2026-12-08). U15's connector-side pins go straight up to J33 at 0.4 mm. The module's pins were reassigned so
          that nothing crosses: TX on pin 12, RX on pin 10, FLT_24 on pin 11 (section 6.6). U15's vias sit left
          of and under it, so the aux network keeps its pocket. Even so, its placement needs seed set 1:
          the other seed sets no longer fit all eight of its parts.
