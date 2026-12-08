@@ -1092,7 +1092,10 @@ the three lines reach the transceiver side by side in its pin order, without cro
     - Courtyards keep ≥ 0.5 mm apart, so the iron fits between parts.
     - Pads in pours get thermal reliefs (0.5 mm gap, 0.5 mm spokes).
     - Power connectors, D2PAK/DPAK tabs, PTCs, 2512 shunts and inductors connect solid.
-    - Teardrops are on for pads and vias.
+    - Teardrops on every via and through-hole pad (added 2026-12-08: 699 of them; before that the setting
+      existed but none had been generated). Not on SMD pads (fine-pitch pins, mask openings) or on pads
+      inside their own pour. KiCad's defaults: up to 1 mm long and as wide as the via / pad. Moving a
+      track in the GUI regenerates them on the next zone refill.
   - **Zone checks:** KiCad's "minimum connection width" check is off (its default). It
     flags every pour-to-pad-corner neck; the 0.25 mm track minimum still covers tracks.
     Small pads may resolve with a single thermal spoke (`min_resolved_spokes 1`).
