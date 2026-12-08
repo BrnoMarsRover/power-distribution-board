@@ -202,8 +202,13 @@ All values per rail are in [`rails.md`](rails.md).
   - Charger − (CHG_N) is not board GND. It runs straight to the charge port's − (C−), so
     a split-port BMS keeps its charge FET in the path. On a common-port pack, C− and P−
     are the same node anyway.
-  - A swapped plug is harmless: the two charge connectors differ only by the 1 mΩ
-    shunt, so swapping them only skips the measurement.
+  - The pack charge port J3 is an XT60 **female** (since 2026-12-08; it was male like the charger input J2). Its
+    pins are VBAT, live whenever the battery is plugged into J1, so they are now shrouded; the pack's charge lead
+    needs a male XT60. The charger lead and the pack lead can no longer be swapped. (Swapped, they would only
+    have skipped the 1 mΩ shunt.)
+  - **Mix-up to label:** J3 is now the same XT60 female as the 12 V outputs (J20-J25) and the brake resistor J4.
+    The pack's male charge lead fits those: on a 12 V output it would push the 42 V battery into the 12 V rail.
+    Keep the "42V PACK" lead and housing a distinct colour.
   - Assumes the BMS switches the − side (common +), which is the usual 10S layout. A pack
     with separate C+ and P+ must not have them joined on the board.
 - **Before the 42 V group switches:** the aux supply and the battery monitor sit upstream
@@ -584,8 +589,8 @@ ESP32 + expander + ADCs + motor latch + CAN) found nothing wired wrong. What cha
 - **D21 1N5819HW → 1N4148W.** The Schottky's 10–50 uA reverse leakage (mA hot) beat R169's 3 uA and cut the motor
   latch's 100 ms power-up hold-off to milliseconds.
 - **U19 decoupled (C126, 100 nF, on the top side over it).**
-- **Connector labels:** "42V CHG", "42V PACK", "BRAKE RES 42V" and "12V ONLY". J2 / J3 (XT60 male) are the same family
-  as the 12 V input J6, and J4 (XT60 female) as the 12 V outputs: use coloured housings as well.
+- **Connector labels:** "42V CHG", "42V PACK", "BRAKE RES 42V" and "12V ONLY". J2 (XT60 male) is the same family
+  as the 12 V input J6, and J3 / J4 (XT60 female) as the 12 V outputs: use coloured housings as well.
 
 Copper loss after these changes (copper_sim, all 16 power nets at design current, 2 oz outer): 9.33 W with 0.5 oz
 inner (was 9.18 W), 6.38 W with 1 oz inner (was 6.34 W). Every power net is within 2 mW of before (the four OUT42C vias

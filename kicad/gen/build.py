@@ -932,9 +932,9 @@ def sheet_power_in():
     jc.label_at = {"Reference": (2.54, 0), "Value": (2.54, 2.54)}
     W((238.76, Y), (238.76, 114.3), PIN(jc, 1))
 
-    # pack charge port: + on the battery side of the shunt, - back to the charger only
+    # pack charge port: + on the battery side of the shunt, - back to the charger only (female, unlike the charger input)
     yc = 170.18
-    jbc = CONN2(sh, "XT60PT-M (pack charge port)", "XT60M", "VBAT", "L:CHG_N", mirror=True)
+    jbc = CONN2(sh, "XT60PT-F (pack charge port)", "XT60F", "VBAT", "L:CHG_N", mirror=True)   # female since 2026-12-08: its pins are live (VBAT)
     at_pin(jbc, 1, (30.48, 132.08))
     W(PIN(jbc, 1), (50.8, 132.08), (50.8, Y))
     W(PIN(jbc, 2), (45.72, PIN(jbc, 2)[1]), (45.72, yc), (241.3, yc), (241.3, PIN(jc, 2)[1]), PIN(jc, 2))

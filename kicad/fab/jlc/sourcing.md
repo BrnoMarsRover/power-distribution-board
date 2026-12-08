@@ -46,8 +46,8 @@
 | B4B-XH-A(LF)(SN) (power button, 2-pole) | B4B-XH-A(LF)(SN) | J37 |
 | XT30UPB-F | XT30UPB-F | J26,J27,J28,J29,J30,J31 |
 | XT30UPB-M (5 V in) | XT30UPB-M | J7 |
-| XT60PT-F,XT60PT-F (brake resistor) | XT60PT-F | J4,J20,J21,J22,J23,J24,J25 |
-| XT60PT-M (12 V in),XT60PT-M (charger in),XT60PT-M (pack charge port) | XT60PT-M | J2,J3,J6 |
+| XT60PT-F,XT60PT-F (brake resistor),XT60PT-F (pack charge port) | XT60PT-F | J3,J4,J20,J21,J22,J23,J24,J25 |
+| XT60PT-M (12 V in),XT60PT-M (charger in) | XT60PT-M | J2,J6 |
 | XT90PB-F | XT90PB-F | J8,J9,J10,J11,J12 |
 | XT90PB-M (battery in) | XT90PB-M | J1 |
 
