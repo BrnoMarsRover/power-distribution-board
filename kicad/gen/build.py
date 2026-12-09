@@ -1065,13 +1065,17 @@ def sheet_switch(r):
         lab(f"INPG_{n}", (45.72, 139.7), 180)
 
     # --- control inputs from the left. Every eFuse powers up OFF (pull-downs); the ESP32 sequences
-    # the boot rails through the expander.
+    # the boot rails through the expander. Where the EN diode ties INP_G to the EN divider, INP_G's pull-down is
+    # 4.7 k (2026-12-09; 100 k before): with the expander pins still inputs, 100 k let the divider lift INP_G to
+    # 1.2-1.6 V (inside the undefined 0.8-2 V band) and EN above V(UVLOR); 4.7 k holds INP_G <= 0.63 V and
+    # EN <= 0.78 V (below V(UVLOF) 1.1 V) at the highest input voltages. Driven high it costs the expander 0.7 mA.
     inp, inpg, flti, fltt = P(3), P(2), P(5), P(4)
     for pin_, net in ((inp, f"INP_{n}"), (inpg, f"INPG_{n}")):
         y = pin_[1]
         W(pin_, (45.72, y))
         lab(net, (45.72, y), 180)
-        rd = R(sh, 100e3, net, "GND", at=(60.96, y + 3.81), rot=0)
+        rpd = 4.7e3 if pin_ is inpg and new and r["name"] != "42V-D" else 100e3
+        rd = R(sh, rpd, net, "GND", at=(60.96, y + 3.81), rot=0)
         gnd(PIN(rd, 2))
     # FLT_I / FLT_T are open-drain, wire-ORed; their pull-up sits on the mcu sheet by the ESP32 input
     W(flti, (73.66, flti[1]))
