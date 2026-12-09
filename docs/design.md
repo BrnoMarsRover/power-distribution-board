@@ -457,9 +457,21 @@ rail and the 42 V groups. Every switch FET is the same part: **IPB042N10N3G** (1
 - **Boost FETs need low gate charge,** not the switch D2PAKs. The LM5122 powers both gate
   drivers from an internal regulator fed from its input. With the FDD86102 that costs
   about 0.5 W in the controller; a 117 nC D2PAK would cost about 3 W.
-- **No hardware over-voltage protection** in the LM5122. Firmware watches the 54 V output
-  on the ADC and sets BOOST_DIS above 57 V, which drops the output to the input voltage;
-  the TVS covers fast spikes.
+- **Over-voltage trip (U24 / Q28, added 2026-12-09, review D3).** The LM5122 has no over-voltage input, and one
+  open feedback resistor (R130, 0603) would send it to maximum duty. D14 only clamps from 64.4 V. So an
+  independent trip pulls UVLO low next to Q_BEN (Q25):
+  - **Sense:** an ATL431AIDBZR (U24) on OUT54 through R196 100 k / R197 4.3 k, with C142 100 nF on REF
+    (0.4 ms). It trips at 2.5 V × (1 + 100 / 4.3) = 60.6 V nominal, 58.4–62.8 V worst case (Vref ±1 % plus
+    temperature drift, 1 % resistors). That is above the 54.35 V set point and the PoE ports' 57 V, and below
+    D14's 64.4 V.
+  - **Switch:** U24's cathode drives the PNP half of a pre-biased MUN5311DW1T1G (Q28, 10 k / 10 k). The PNP's
+    collector drives the NPN half, which pulls UVLO under 0.4 V (shutdown).
+  - **Supply:** the PNP's emitter is on the LM5122's own VCC (about 7.5 V), because there is no +3V3 in that
+    corner of the board. In shutdown, VCC collapses, so the trip lets go. The boost then soft-starts again,
+    trips again and so on (a hiccup), while the output falls towards the input voltage in between.
+  - **Firmware:** watch VSNS_OUT_54 as before. Above 57 V, or on a 54 V output that keeps restarting, set
+    BOOST_DIS (latched off) and report it. The hardware trip only covers the time until firmware acts.
+  - D14 still covers fast spikes.
 - **Defaults ON:** the Zyxel is the rover's main network switch (decided).
 - **Output connector (decided): JST-XH 2-pin,** used nowhere else on the board, so 54 V can
   never be plugged into a 5 / 12 / 24 V device.
@@ -890,6 +902,10 @@ Looked at and left, with the reason:
 
 **USB-C (kept):**
 - USB 2.0 full speed, USBLC6-2SC6 ESD array (flow-through), 5.1 kΩ CC pull-downs.
+- **The ESD array's VBUS pin is on +5V_LOGIC, not VBUS_USB** (2026-12-09, review D5). On VBUS_USB, the ESP32's
+  D+ pull-up and D17's reverse leakage lifted the unplugged VBUS to about 3 V through U14's steering diode. A
+  laptop's USB-C port may then refuse to source power. R195 (4.7 kΩ, VBUS_USB to GND) bleeds D17's leakage
+  away.
 - **Receptacle: GCT USB4105-GF-A** (Mouser, LCSC), a USB 2.0 Type-C part with SMD signal
   pads and through-hole shell legs.
   - It replaced the through-hole USB4085-GF-A when the board went to 2 oz outer copper:
@@ -1437,8 +1453,9 @@ the three lines reach the transceiver side by side in its pin order, without cro
        at the bottom-left) and moved 2 mm up. L2 stays.
        - **Gate drive:** the bootstrap cap lies flat right under pins 8 / 7 (SW pad under SW). SW runs
          from pin 8 through that pad onto L2's switch pad: a 1.3 mm-wide pour, nothing else.
-       - **VCC:** the VCC cap lies past the bottom-right corner. VCC runs down from pin 6 and east under
-         pin 5.
+       - **VCC:** the VCC cap C96 lies right under pin 6 (moved 2026-12-09, review D12; it used to sit about 6 mm
+         away past the bottom-right corner). Its GND pad runs east to a GND via. Test point TP31 moved 1.3 mm
+         to make room for its via.
        - **VIN loop:** the VIN cap stands upright west of pins 1 / 2. VIN runs up from pin 2 and west over
          pin 1 into its BUS42 pad; RTN runs from pin 1 down-west into its GND pad, with two GND vias below
          and the exposed pad's vias.
@@ -1923,8 +1940,11 @@ the three lines reach the transceiver side by side in its pin order, without cro
            D+, D−, CC1, VBUS.
          - On the bottom side, CC1 / CC2 go east to their 5.1 kΩ resistors under the pads. D+ runs through
            the ESD array U14's channel (between its pin rows) into pin 3, and D− round it into pin 1.
-         - The two VBUS pads are joined on L3 under the pad column. U14's VBUS pin reaches the north VBUS via
-           on L3, from a via between the DP / DN exits. U14's GND pin has its own via south of it.
+         - The two VBUS pads are joined on L3 under the pad column. U14's VBUS pin (pin 5, on +5V_LOGIC since
+           2026-12-09) has a via between the DP / DN exits and an L3 line south to the bottom-side +5V_LOGIC
+           track at (140.3, 96.4). U14's GND pin has its own via south of it.
+         - R195 (VBUS bleed) stands on the bottom side west of the VBUS line to D17. Its GND end goes to U14's
+           GND via.
          - J32's GND pads run into the shield tabs, which are plated through to the GND plane.
          - The module's USB pins have top-side stubs to vias under its corner. From there USB_DP / USB_DN run
            as a planned pair on the bottom side, 0.5 mm apart, to U14's pins 4 / 6. They pass between the
@@ -2048,6 +2068,15 @@ the three lines reach the transceiver side by side in its pin order, without cro
        - **Remaining parts.** RT's resistor sits right above pin 8 and SS's cap beside pin 7. The UVLO
          pull-down R126 sits on UVLO's line, and Q25 in the strip north-west of the network. The router
          joins those two to the UVLO via.
+       - **Over-voltage trip (by hand, 2026-12-09).** It is all on the bottom side in the strip under the brake
+         FET's top-side tab, where no via may go, so it is routed on one layer. Q28 is next to Q23, with U24
+         below it. R197 and R196 are under D11, and C142 sits beside C79's GND via.
+         - UVLO runs west above the divider and down past R114, then along y 133.1 to Q25.
+         - OUT54 comes from the via at (6.6, 133.9) along y 133.75 (0.5 mm).
+         - VCC runs down Q23's side into C79's pad.
+         - The divider's GND passes between R196's pads into C81's GND pad.
+         - Those two long lines walled off two bottom-side GND fill pockets: U9's GND pad and R131's. Each got a
+           GND via into the top-side brake-GND pour, at (10.6, 131.5) and (7.71, 135.1).
        - **Brake FET Q22.** It is a TO-263 on the top side, and its tab pad covers x 11.8 ... 21.2,
          y 129.6 ... 140.4, so no via goes there. C79's GND via sits just east of it. U10's exposed-pad
          vias moved in to +-1.5 mm, so the top one keeps 0.5 mm from the tab.

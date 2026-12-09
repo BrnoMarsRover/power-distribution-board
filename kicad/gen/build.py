@@ -801,7 +801,8 @@ def CONN2(sh, value, fp, p1, p2, at=None, rot=0, mirror=False):
 # Part numbers for parts created without one. Passives come from mpn_passives.json, picked by
 # scratchpad tooling from Yageo RC (1 %) and Samsung / KEMET MLCC series, each checked in stock at Mouser.
 PASSIVE_MPN = json.loads((Path(__file__).parent / "mpn_passives.json").read_text())
-FIXED_MPN = {"MMBT3904": "MMBT3904LT1G", "2N7002": "2N7002LT1G", "AO3400A": "AO3400A"}
+FIXED_MPN = {"MMBT3904": "MMBT3904LT1G", "2N7002": "2N7002LT1G", "AO3400A": "AO3400A",
+             "ATL431AIDBZR": "ATL431AIDBZR", "MUN5311DW1": "MUN5311DW1T1G"}
 
 
 def auto_mpn(p):
@@ -1417,6 +1418,8 @@ def sheet_boost():
         "(crossover about 8-11 kHz); confirm with a load-step test.",
         "Q_BEN holds UVLO low until firmware clears BOOST_DIS (expander P15), after the converter group's main FETs "
         "are on. Until then OUT54 sits about 0.7 V below OUT42C (inductor + high-side body diode).",
+        "U24 / Q28: independent over-voltage trip at 60.6 V (58.4-62.8 V), powered from VCC, pulls UVLO low next to Q25; "
+        "the boost hiccups until firmware holds BOOST_DIS (review D3).",
         "Keep the SW node, Q_LS, Q_HS and the output ceramics in one tight loop. EP must be soldered (hand-solder hole)."],
         drawn=True)
     W, gnd, v33, lab = marks(sh)
@@ -1483,6 +1486,7 @@ def sheet_boost():
     db.label_at = {"Reference": (2.54, -1.27), "Value": (2.54, 1.27)}
     W(P(17), (144.78, P(17)[1]))
     hang(sh, C(sh, 4.7e-6, "L:VCC", "GND", fp="C0805", volt=16, rot=0), (144.78, P(17)[1]))
+    lab("L:VCC", (P(17)[0] + 5.08, P(17)[1]), 0)        # named since 2026-12-09: the 54 V trip (U24 / Q28) runs from it
     sh.add("Connector:TestPoint", "TP", "VCC", FP["TP"], {1: "L:VCC"}, rot=180, at=(132.08, P(17)[1]))
     W(P(19), (PIN(qh, 1)[0], P(19)[1]), PIN(qh, 1))
 
@@ -1556,12 +1560,59 @@ def sheet_boost():
     q_en = sh.add("Transistor_FET:2N7002", "Q", "2N7002", FP["SOT23"], {1: "BOOST_DIS", 2: "GND", 3: "L:UVLO"})
     at_pin(q_en, 3, (22.86, P(6)[1] + 5.08))
     W(PIN(rut, 2), (22.86, P(6)[1]), PIN(q_en, 3))
+    lab("L:UVLO", (P(6)[0] - 12.7, P(6)[1]), 0)       # named since 2026-12-09: Q29 (54 V trip) joins it by label
     gnd(PIN(q_en, 2))
     W(PIN(q_en, 1), (5.08, PIN(q_en, 1)[1]))
     lab("BOOST_DIS", (5.08, PIN(q_en, 1)[1]), 180)
     rpu = R(sh, 100e3, "+3V3", "BOOST_DIS", rot=0)
     at_pin(rpu, 2, (10.16, PIN(q_en, 1)[1]))
     v33(PIN(rpu, 1))
+
+    # 54 V over-voltage trip (review D3, 2026-12-09), independent of the LM5122's FB divider: if R130 (FB top) opens,
+    # nothing else limits OUT54 below D14's 64.4 V. R196 / R197 (100k / 4.3k, own tap on the OUT54 pour) into an
+    # ATL431 (2.5 V; 2.46-2.54 V over temperature, Iref <= 150 nA): trips at 60.6 V nominal, 58.4-62.8 V worst case
+    # (boost max ~55.4 V). C142 (100 nF, 0.4 ms) rides out load steps. Runs from the LM5122's own VCC (7.5 V), which
+    # exists exactly while the boost can switch (no +3V3 reaches this corner of the board). On a trip the ATL431 sinks
+    # ~0.4 mA through Q28B's input (PNP, pre-biased 10k/10k), which drives Q28A (NPN) to pull UVLO low next to Q25:
+    # the LM5122 shuts down, VCC decays, the trip lets go and the boost restarts with soft-start. It hiccups until
+    # firmware sees VSNS_OUT_54 high and holds BOOST_DIS.
+    # MUN5311DW1 pinout (onsemi DTC114EP/D pin connection): NPN E1 = 1, B1 = 2, C1 = 6; PNP E2 = 4, B2 = 5, C2 = 3.
+    xd, yo = 119.38, 203.2
+    lab("OUT54", (xd + 7.62, yo), 0)
+    W((xd, yo), (xd + 7.62, yo))
+    rt = fixed(hang(sh, R(sh, 100e3, "OUT54", "L:OVP_REF", rot=0), (xd, yo), gnd=False), "R196")
+    yr = PIN(rt, 2)[1] + 2.54
+    W(PIN(rt, 2), (xd, yr), (xd + 5.08, yr))
+    fixed(hang(sh, R(sh, 4.3e3, "L:OVP_REF", "GND", rot=0), (xd, yr)), "R197")
+    fixed(hang(sh, C(sh, 100e-9, "L:OVP_REF", "GND", volt=16, rot=0), (xd + 5.08, yr)), "C142")
+    xt = xd - 10.16
+    ut = fixed(sh.add("Reference_Voltage:TL431DBZ", "U", "ATL431AIDBZR", "Package_TO_SOT_SMD:SOT-23",
+                      {1: "L:OVP_K", 2: "L:OVP_REF", 3: "GND"}, mirror=True, fields={"MPN": "ATL431AIDBZR"}), "U24")
+    at_pin(ut, 2, (xt, yr + 5.08))
+    W((xd, yr), (xt, yr), PIN(ut, 2))
+    gnd(PIN(ut, 3))
+    ya = PIN(ut, 1)[1]
+    xk = PIN(ut, 1)[0] - 15.24
+    ut.label_at = {"Reference": (-15.24, 2.54), "Value": (-15.24, 5.08)}
+    qp = fixed(sh.add("Transistor_BJT:MUN5311DW1", "Q", "MUN5311DW1", "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+                      {5: "L:OVP_K", 4: "L:VCC", 3: "L:OVP_N"}, unit=2, rot=180), "Q28")
+    qp.label_at = {"Reference": (1.27, -5.08), "Value": (1.27, -2.54)}
+    at_pin(qp, 5, (xk, ya))
+    W(PIN(ut, 1), PIN(qp, 5))
+    pe = PIN(qp, 4)
+    W(pe, (pe[0], pe[1] - 2.54))
+    lab("L:VCC", (pe[0], pe[1] - 2.54), 90)
+    pc = PIN(qp, 3)
+    yn = pc[1] + 2.54
+    qn = fixed(sh.add("Transistor_BJT:MUN5311DW1", "Q", "MUN5311DW1", "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+                      {2: "L:OVP_N", 1: "GND", 6: "L:UVLO"}, unit=1, mirror=True), "Q28")
+    qn.label_at = {"Reference": (-15.24, 0), "Value": (-15.24, 2.54)}
+    at_pin(qn, 2, (pc[0] - 5.08, yn))
+    W(pc, (pc[0], yn), PIN(qn, 2))
+    gnd(PIN(qn, 1))
+    nc = PIN(qn, 6)
+    W(nc, (nc[0], nc[1] - 2.54))
+    lab("L:UVLO", (nc[0], nc[1] - 2.54), 90)
     sh.shift(17.78, 0)
     return sh
 
@@ -1778,13 +1829,19 @@ def sheet_mcu():
     gnd(Pj("A1"))
     gnd(Pj("SH"))
     esd = sh.add("Power_Protection:USBLC6-2SC6", "U", "USBLC6-2SC6", sot236,
-                 {1: "L:DN_C", 6: "USB_DN", 3: "L:DP_C", 4: "USB_DP", 5: "VBUS_USB", 2: "GND"},
+                 {1: "L:DN_C", 6: "USB_DN", 3: "L:DP_C", 4: "USB_DP", 5: "+5V_LOGIC", 2: "GND"},
                  fields={"MPN": "USBLC6-2SC6"})
     at_pin(esd, 1, (276.86, Pj("B7")[1]))
     esd.label_at = {"Reference": (7.62, -7.62), "Value": (7.62, -5.08)}
     W(Pj("B7"), PIN(esd, 1))
     W((xu + 2.54, Pj("A6")[1]), PIN(esd, 3))
-    W(PIN(esd, 5), (PIN(esd, 5)[0], Pj("A4")[1]))
+    # VBUS pin on +5V_LOGIC, not VBUS_USB (review D5, 2026-12-09): on VBUS_USB the ESP32's D+ pull-up leaked through
+    # the array's steering diode and lifted an unplugged VBUS to ~3 V, so a USB-C host (which wants vSafe0V before it
+    # sources) could refuse to enumerate. R195 bleeds D17's reverse leakage off VBUS_USB.
+    p5 = PIN(esd, 5)
+    W(p5, (p5[0], p5[1] - 5.08), (p5[0] - 2.54, p5[1] - 5.08))
+    lab("+5V_LOGIC", (p5[0] - 2.54, p5[1] - 5.08), 180)
+    fixed(hang(sh, R(sh, 4.7e3, "VBUS_USB", "GND", rot=0), (312.42, Pj("A4")[1])), "R195")
     gnd(PIN(esd, 2))
     for n, net in ((6, "USB_DN"), (4, "USB_DP")):
         W(PIN(esd, n), (299.72, PIN(esd, n)[1]))

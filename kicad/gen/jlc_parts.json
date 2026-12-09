@@ -1840,5 +1840,29 @@
   "model": "AO3400A",
   "type": "basic",
   "pkg": "SOT-23"
+ },
+ {
+  "MPN": "ATL431AIDBZR",
+  "Value": "ATL431AIDBZR",
+  "Footprint": "Package_TO_SOT_SMD:SOT-23",
+  "Qty": 1,
+  "Refs": "U24",
+  "match": "exact",
+  "LCSC": "C134067",
+  "model": "ATL431AIDBZR",
+  "type": "extended",
+  "pkg": "SOT-23"
+ },
+ {
+  "MPN": "MUN5311DW1T1G",
+  "Value": "MUN5311DW1",
+  "Footprint": "Package_TO_SOT_SMD:SOT-363_SC-70-6",
+  "Qty": 1,
+  "Refs": "Q28",
+  "match": "exact",
+  "LCSC": "C152542",
+  "model": "MUN5311DW1T1G",
+  "type": "extended",
+  "pkg": "SOT-363"
  }
 ]
