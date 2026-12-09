@@ -54,8 +54,11 @@ SUBSTITUTE = {
     "RC0603FR-0762KL": ("C23221", "UniOhm 0603WAF6202T5E", "62 k 1 % 0603"),
     "ERJ-6ENF60R4V": ("C72998", "UniOhm 0805W8F604JT5E", "60.4 Ohm 1 % 0805"),
     # added 2026-11-29 (schematic review): the stocked code of the same series, or an equivalent
-    "CRCW251215R0FKEG": ("C3009010", "Vishay CRCW251215R0JNEG", "same series, 5 % (pre-charge current limit)"),
-    "RC2512FK-0722RL": ("C137007", "Yageo RC2512JK-0722RL", "same series, 5 % (pre-charge current limit)"),
+    # the pulse-proof CRCW-HP (2026-12-09) is not stocked at LCSC: the plain 2512 is at its pulse-load limit (datasheet
+    # pass), so on a JLC order fit the HP parts by hand or accept the derating
+    "CRCW251215R0FKEGHP": ("C3009010", "Vishay CRCW251215R0JNEG", "plain 2512, 5 %: NOT pulse-rated like the HP part"),
+    "CRCW251222R0FKEGHP": ("C137007", "Yageo RC2512JK-0722RL", "plain 2512, 5 %: NOT pulse-rated like the HP part"),
+    "B340A-13-F": ("C8678", "MDD SS34 (SMA)", "40 V 3 A Schottky in SMA (DO-214AC), the B340A's package"),
     "C0603C224K3RACTU": ("C106857", "Yageo CC0603KRX7R8BB224", "220 nF 25 V X7R 0603"),
     # added 2026-12-08 (fan header): LCSC lists the earlier revision of the same Bourns part
     "MF-MSMF075/24X-2": ("C208467", "Bourns MF-MSMF075/24-2", "same part, earlier revision: 0.75 A hold / 1.5 A trip, 24 V, 1812 (fan supply)"),

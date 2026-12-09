@@ -235,15 +235,15 @@
  },
  "EEU-FC1V470": {
   "manufacturer": "PANASONIC",
-  "mpn": "EEU-FC1V470B",
-  "description": "-55℃~+105℃ 1000hrs@105℃ 14.7mm 188.5mA@120Hz 35V 47uF 5mm 6.3mm ±20% 插件,D6.3xL14.7mm Aluminum Electrolytic Capacitors - Leaded ROHS",
-  "lcsc": "C4155684"
+  "mpn": "EEU-FC1V470",
+  "description": "47 uF 35 V 105 C low-impedance radial, 6.3 x 11.2 mm, 2.5 mm lead pitch (straight leads, not the -B formed-lead variant)",
+  "lcsc": ""
  },
  "EEU-FC2A101": {
   "manufacturer": "PANASONIC",
-  "mpn": "EEU-FC2A101B",
-  "description": "-55℃~+105℃ 100V 100uF 12.5mm 180mΩ 20mm 436.2mA@120Hz 5000hrs@105℃ 5mm Polarized ±20% Plugin,D12.5xL20mm Aluminum Electrolytic Capacitors - Leaded ROHS",
-  "lcsc": "C1585137"
+  "mpn": "EEU-FC2A101",
+  "description": "100 uF 100 V 105 C low-impedance radial, 12.5 x 20 mm, 5 mm lead pitch (straight leads)",
+  "lcsc": "C178683"
  },
  "ERJ-3RQF3R0V": {
   "manufacturer": "PANASONIC",
@@ -653,12 +653,6 @@
   "description": "2.8A 33uH 3A 60mΩ ±20% SMD,12.5x12.5mm Power Inductors ROHS",
   "lcsc": "C840528"
  },
- "SS34-E3/57T": {
-  "manufacturer": "Vishay Intertech",
-  "mpn": "SS34-E3/57T",
-  "description": "-55℃~+125℃ 1 Independent 100A 3A 40V 500mV@3A 500uA@40V SMC(DO-214AB) Schottky Diodes ROHS",
-  "lcsc": "C13354"
- },
  "STPS3H100U": {
   "manufacturer": "STMicroelectronics",
   "mpn": "STPS3H100U",
@@ -893,30 +887,6 @@
   "description": "220 nF 25 V X7R 10 % 0603",
   "lcsc": "C106857"
  },
- "CRCW251215R0FKEG": {
-  "manufacturer": "Vishay Dale",
-  "mpn": "CRCW251215R0FKEG",
-  "description": "15 Ohm 1 % 1 W thick film 2512",
-  "lcsc": "C2077727"
- },
- "CRCW251215R0FKEG#sub": {
-  "manufacturer": "Vishay Dale",
-  "mpn": "CRCW251215R0JNEG",
-  "description": "15 Ohm 5 % 1 W thick film 2512",
-  "lcsc": "C3009010"
- },
- "RC2512FK-0722RL": {
-  "manufacturer": "YAGEO",
-  "mpn": "RC2512FK-0722RL",
-  "description": "22 Ohm 1 % 1 W thick film 2512",
-  "lcsc": ""
- },
- "RC2512FK-0722RL#sub": {
-  "manufacturer": "YAGEO",
-  "mpn": "RC2512JK-0722RL",
-  "description": "22 Ohm 5 % 1 W thick film 2512",
-  "lcsc": "C137007"
- },
  "GRM31CR72A225KA73L": {
   "manufacturer": "Murata Electronics",
   "mpn": "GRM31CR72A225KA73L",
@@ -1012,5 +982,29 @@
   "mpn": "MF-USMF005-2",
   "description": "PTC resettable fuse, 1210, 0.05 A hold / 0.15 A trip, 30 V, 10 A max, AEC-Q200",
   "lcsc": "C118758"
+ },
+ "B340A-13-F": {
+  "manufacturer": "Diodes Incorporated",
+  "mpn": "B340A-13-F",
+  "description": "Schottky rectifier 40 V 3 A, SMA (DO-214AC)",
+  "lcsc": ""
+ },
+ "CRCW251215R0FKEGHP": {
+  "manufacturer": "Vishay Dale",
+  "mpn": "CRCW251215R0FKEGHP",
+  "description": "15 Ohm 1 % 1.5 W pulse-proof thick film 2512 (CRCW-HP; pre-charge resistor, pulse rating needed: no plain-2512 alternative)",
+  "lcsc": ""
+ },
+ "CRCW251222R0FKEGHP": {
+  "manufacturer": "Vishay Dale",
+  "mpn": "CRCW251222R0FKEGHP",
+  "description": "22 Ohm 1 % 1.5 W pulse-proof thick film 2512 (CRCW-HP; pre-charge resistor, pulse rating needed: no plain-2512 alternative)",
+  "lcsc": ""
+ },
+ "GRM188R61E225KA12D": {
+  "manufacturer": "Murata Electronics",
+  "mpn": "GRM188R61E225KA12D",
+  "description": "2.2 uF 25 V X5R 10 % 0603",
+  "lcsc": "C77047"
  }
 }

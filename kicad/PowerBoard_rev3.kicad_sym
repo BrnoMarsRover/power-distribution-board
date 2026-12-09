@@ -30,7 +30,7 @@
 (symbol "LM5122" (pin_names (offset 1.016)) (exclude_from_sim no) (in_bom yes) (on_board yes)
   (property "Reference" "U" (at 19.05 21.59 0) (effects (font (size 1.27 1.27)) (justify left)))
   (property "Value" "LM5122" (at 19.05 -21.59 0) (effects (font (size 1.27 1.27)) (justify left)))
-  (property "Footprint" "Package_SO:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask2.96x2.96mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
+  (property "Footprint" "PowerBoard_rev3:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask3.15x4.35mm" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Datasheet" "https://www.ti.com/lit/ds/symlink/lm5122.pdf" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (property "Description" "Synchronous boost controller, 65 V in, HTSSOP-20 (MH)" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes)))
   (symbol "LM5122_0_1" (rectangle (start -17.78 20.32) (end 17.78 -20.32) (stroke (width 0.254) (type default)) (fill (type background))))

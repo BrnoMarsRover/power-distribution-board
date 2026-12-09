@@ -1366,7 +1366,7 @@
 					(justify left)
 				)
 			)
-			(property "Footprint" "Package_SO:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask2.96x2.96mm"
+			(property "Footprint" "PowerBoard_rev3:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask3.15x4.35mm"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -7695,13 +7695,13 @@
 			(uuid "c35e20df-3cd6-5861-affa-6ffd273cd97d")
 		)
 		(pin "1"
-			(uuid "c11c444d-6619-4ebd-8e44-11fcbe0e957f")
+			(uuid "a9179a79-0de3-443c-8964-5a9f1afe1fe1")
 		)
 		(pin "2"
-			(uuid "8944cba7-0c72-456f-9658-70593b2c3570")
+			(uuid "ce9e3d8f-ba33-41d9-bfcd-44404df58ba8")
 		)
 		(pin "6"
-			(uuid "806f01e5-56e5-457e-8cbf-7d0e3ead1bcc")
+			(uuid "ecfdc03f-b9d3-4d14-8521-d27ab5b327cd")
 		)
 		(instances
 			(project "PowerBoard_rev3"
@@ -7800,13 +7800,13 @@
 			(uuid "73dd92f1-4a00-575b-a41e-06a7948b8c36")
 		)
 		(pin "3"
-			(uuid "3bb416e1-f7c7-4ac9-bf9d-0f1d0421cce2")
+			(uuid "5c09327e-7976-4bcb-9dff-afe049709991")
 		)
 		(pin "4"
-			(uuid "cae55f02-01d0-478e-bab3-2a0b140a45ce")
+			(uuid "a84d2910-c5d0-458b-a709-c9e8cac64ebb")
 		)
 		(pin "5"
-			(uuid "cc450a1e-7960-4260-bfef-8ed0d7fe1c55")
+			(uuid "0af2a09a-ee86-4882-8e87-7ccc7b21e593")
 		)
 		(instances
 			(project "PowerBoard_rev3"
@@ -8865,7 +8865,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "470nF"
+		(property "Value" "1uF"
 			(at 84.455 163.83 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -8909,7 +8909,7 @@
 				)
 			)
 		)
-		(property "MPN" "CL10B474KA8NNNC"
+		(property "MPN" "C0603C105K3RACTU"
 			(at 83.82 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -10589,7 +10589,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Package_SO:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask2.96x2.96mm"
+		(property "Footprint" "PowerBoard_rev3:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask3.15x4.35mm"
 			(at 127 139.7 0)
 			(hide yes)
 			(show_name no)

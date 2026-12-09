@@ -202,7 +202,7 @@ CUSTOM = {
             ("10", "FB", "input", -12.7, -22.86, 90), ("9", "AGND", "power_in", -7.62, -22.86, 90),
             ("15", "PGND", "power_in", -2.54, -22.86, 90), ("21", "EP", "passive", 2.54, -22.86, 90),
             ("13", "MODE", "input", 7.62, -22.86, 90), ("2", "OPT", "input", 12.7, -22.86, 90)],
-        footprint="Package_SO:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask2.96x2.96mm",
+        footprint="PowerBoard_rev3:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask3.15x4.35mm",
         datasheet=TI + "lm5122.pdf", desc="Synchronous boost controller, 65 V in, HTSSOP-20 (MH)"),
     # Input on the left with RON second (its resistor comes from VIN, above the UVLO divider);
     # BST 7.62 above SW so the bootstrap cap stands between them.
@@ -709,7 +709,7 @@ FP = dict(
     BTN="Button_Switch_SMD:SW_SPST_TL3342",
     ESP="PowerBoard_rev3:ESP32-S3-WROOM-1U_HandSolder",
     SSOP8="Package_SO:SSOP-8_2.95x2.8mm_P0.65mm",
-    TSSOP8="Package_SO:TSSOP-8_3x3mm_P0.65mm",
+    TSSOP8="PowerBoard_rev3:TSSOP-8_3x3mm_P0.65mm_SOT505-2",     # NXP SOT505-2 lands (fix_footprints.py)
     SOT23_5="Package_TO_SOT_SMD:SOT-23-5",
     L12="Inductor_SMD:L_12x12mm_H6mm",
     L6="Inductor_SMD:L_6.3x6.3_H3",
@@ -840,7 +840,7 @@ def fixed(p, ref):
 PRE_REF = {"42V-D": "R176", "42V-C": "R177", "24V": "R178", "12V": "R179", "5V": "R180"}
 ENR_REF = {"42V-C": "D24", "24V": "D25", "12V": "D26", "5V": "D27"}
 CDIODE_REF = {"42V-D": "C121", "42V-C": "C122", "24V": "C123", "12V": "C124", "5V": "C125"}
-CLAMP_REF = {"42V-D": "D22", "42V-C": "D23"}
+CLAMP_REF = {"42V-D": "D22", "42V-C": "D23", "24V": "D31", "12V": "D32", "5V": "D33"}   # rails since 2026-12-09
 
 
 def hang(sh, p, pt, gap=2.54, top=1, bot=2, gnd=True):
@@ -1118,7 +1118,9 @@ def sheet_switch(r):
     # 0.5-0.7 A with 15 R, even into a shorted output; firmware aborts a pre-charge that does not raise VSNS_OUT.
     # 42 V groups: 15 R keeps the 0.41 A C_g ramp (0.73 J in the resistor per start). Rails: 22 R, so their faster C_g
     # ramp is cut to 0.33-0.49 A (at most 0.73 J) and a short costs the FET at most 12 W.
-    r_pre, pre_mpn = (15, "CRCW251215R0FKEG") if r["v"] > 30 else (22, "RC2512FK-0722RL")
+    # Vishay's pulse-proof CRCW-HP since 2026-12-09: the plain CRCW2512 / RC2512 were at or over Vishay's pulse-load
+    # curve on every start (datasheet pass); the HP's continuous-pulse rating covers it.
+    r_pre, pre_mpn = (15, "CRCW251215R0FKEGHP") if r["v"] > 30 else (22, "CRCW251222R0FKEGHP")
     qp = FET(sh, r["fet"], "L:GPRE", "L:DRN", "L:PRE" if new else out, at=(xp, yQ))
     W(PIN(qp, 2), (PIN(qp, 2)[0], yR))
     if not new:
@@ -1178,8 +1180,9 @@ def sheet_switch(r):
     M("flag", (281.94, yO))
     TP(sh, out, at=(297.18, yO))
     if r["name"] in CLAMP_REF:     # SLUSEE5E 9.5: a diode from GND to the output takes the negative swing at cut-off
-        fixed(hang(sh, DS(sh, "STPS3H100U", out, "GND", fp="SMB", rot=270, MPN="STPS3H100U"), (284.48, yO), gap=3.81),
-              CLAMP_REF[r["name"]])
+        # right of the test point (at x 284.48 its text sat on R_LED's until 2026-12-09)
+        fixed(hang(sh, DS(sh, "STPS3H100U", out, "GND", fp="SMB", rot=270, MPN="STPS3H100U"), (299.72, yO),
+                   gap=3.81), CLAMP_REF[r["name"]])
 
     # --- settings below the driver
     gp, dp, ip, wp, tp_ = P(6), P(10), P(7), P(8), P(9)
@@ -1425,8 +1428,8 @@ def sheet_boost():
         drawn=True)
     W, gnd, v33, lab = marks(sh)
     yi = 86.36                                   # power path: input rail, SW node, output rail
-    U = sh.add("PowerBoard_rev3:LM5122", "U", "LM5122MH",
-               "Package_SO:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask2.96x2.96mm",
+    U = sh.add("PowerBoard_rev3:LM5122", "U", "LM5122MH",     # EP mask/paste per TI PWP0020A (fix_footprints.py)
+               "PowerBoard_rev3:HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask3.15x4.35mm",
                {5: "L:VIN_LM", 4: "L:CSP", 3: "L:CSN", 6: "L:UVLO", 10: "L:FB", 11: "L:COMP", 7: "L:SS",
                 8: "L:RT", 12: "L:SLOPE", 14: "L:RES", 13: "GND", 2: "GND",
                 20: "L:BST", 19: "L:HO", 18: "L:SW", 16: "L:LO", 17: "L:VCC", 1: None,
@@ -1501,7 +1504,7 @@ def sheet_boost():
     comb = [(7, 43.18, C(sh, 220e-9, "L:SS", "GND", rot=0)),     # eq. 12 with the Zyxel's ~600 uF input: >= 198 nF
             (8, 50.8, R(sh, rails.nearest(9e9 / b["fsw"], rails.E24), "L:RT", "GND", rot=0)),
             (12, 58.42, R(sh, bv["r_slope"], "L:SLOPE", "GND", rot=0)),
-            (14, 66.04, C(sh, 470e-9, "L:RES", "GND", rot=0))]
+            (14, 66.04, C(sh, 1e-6, "L:RES", "GND", rot=0))]   # 1 uF (2026-12-09): restart delay > soft-start, worst case
     for pin_, x, part in comb:
         W(P(pin_), (x, P(pin_)[1]))
         hang(sh, part, (x, P(pin_)[1]), gap=yt - P(pin_)[1])
@@ -1659,7 +1662,8 @@ def sheet_aux():
     W(PIN(cb, 2), PIN(ind, 1))
     yo = P(8)[1]
     W(P(6), (121.92, P(6)[1]))
-    hang(sh, C(sh, 1e-6, "L:VCC", "GND", volt=16, rot=0), (121.92, P(6)[1]), gap=0)
+    # 2.2 uF/25 V (2026-12-09): the 1 uF/25 V 0603 kept only ~0.6 uF at 8 V bias; TI recommends 1 uF
+    hang(sh, C(sh, 2.2e-6, "L:VCC", "GND", volt=25, rot=0), (121.92, P(6)[1]), gap=0)
     TP(sh, "L:VCC", at=(119.38, P(6)[1]))
     TP(sh, "L:SW", at=(127.0, P(8)[1]), rot=180)
     GTP(sh, (40.64, 127.0))
@@ -1691,10 +1695,12 @@ def sheet_aux():
     sh.mark("flag", (213.36, yo))
 
     # diode-OR with USB VBUS
-    d1 = DS(sh, "SS34", "+5V_LOGIC", "+5V3_AUX", rot=180, MPN="SS34-E3/57T")
+    # B340A (SMA, 40 V 3 A) since 2026-12-09: the SS34-E3/57T ordered until then is Vishay's SMC part, too big for
+    # the SMA footprint (datasheet pass)
+    d1 = DS(sh, "B340A", "+5V_LOGIC", "+5V3_AUX", rot=180, MPN="B340A-13-F")
     at_pin(d1, 2, (223.52, yo))
     W(PIN(ind, 2), PIN(d1, 2))
-    d2 = DS(sh, "SS34", "+5V_LOGIC", "VBUS_USB", rot=180, MPN="SS34-E3/57T")
+    d2 = DS(sh, "B340A", "+5V_LOGIC", "VBUS_USB", rot=180, MPN="B340A-13-F")
     at_pin(d2, 2, (223.52, 124.46))
     lab("VBUS_USB", (210.82, 124.46), 180)
     W((210.82, 124.46), PIN(d2, 2))
@@ -1834,6 +1840,10 @@ def sheet_mcu():
                  fields={"MPN": "USBLC6-2SC6"})
     at_pin(esd, 1, (276.86, Pj("B7")[1]))
     esd.label_at = {"Reference": (7.62, -7.62), "Value": (7.62, -5.08)}
+    # 100 nF at the array's VBUS pin (ST DS4260 2.3 / Fig 17; datasheet pass 2026-12-09)
+    cvb = fixed(C(sh, 100e-9, "+5V_LOGIC", "GND", rot=0, at=(276.86 + 33.02, Pj("B7")[1] + 17.78)), "C143")
+    lab("+5V_LOGIC", PIN(cvb, 1), 180)
+    gnd(PIN(cvb, 2))
     W(Pj("B7"), PIN(esd, 1))
     W((xu + 2.54, Pj("A6")[1]), PIN(esd, 3))
     # VBUS pin on +5V_LOGIC, not VBUS_USB (review D5, 2026-12-09): on VBUS_USB the ESP32's D+ pull-up leaked through
@@ -1871,6 +1881,9 @@ def sheet_mcu():
                 fields={"MPN": "USBLC6-2SC6"})
     at_pin(e2, 1, (x0 + 17.78, yt))
     e2.label_at = {"Reference": (7.62, -7.62), "Value": (7.62, -5.08)}
+    cvb2 = fixed(C(sh, 100e-9, "+3V3", "GND", rot=0, at=(x0 + 17.78 + 15.24, yt + 17.78)), "C144")   # at VBUS (ST DS4260 2.3)
+    v33(PIN(cvb2, 1))
+    gnd(PIN(cvb2, 2))
     W(PIN(rrx, 2), PIN(e2, 1))
     W(PIN(rtx, 1), PIN(e2, 3))
     v33(PIN(e2, 5))
@@ -2094,7 +2107,7 @@ def sheet_io():
         "TCA9535 at 0x20 holds INP / INP_G for all five switches, so they keep their state across an ESP32 reset.",
         "ADC128D818 at 0x1D (A1 = A0 = LOW) and 0x1E (A1 = LOW, A0 = MID). Internal 2.56 V reference (VREF pin open); "
         "firmware must select mode 1 (reg 0Bh) or IN7 is not converted. 12 ms per channel.",
-        "The motor-switch RC (1 M x 100 nF hold-off, diode for a fast clear) goes through a Schmitt buffer into /CLR.",
+        "The motor-switch RC (100 k x 1 uF hold-off, diode for a fast clear) goes through a Schmitt buffer into /CLR.",
         "Rear-panel motor switch (closed = motors allowed): opening it clears the latch (Q low, /Q high) -> MOTOR_KILL holds "
         "the drive group off.",
         "It stays off after the switch closes until the ESP32 clocks MOTOR_ARM, which it does only after dropping INP and "
@@ -2166,7 +2179,9 @@ def sheet_io():
     at_pin(re1, 1, (63.5, yl))
     W(PIN(j, 2), PIN(re1, 1))
     hang(sh, R(sh, 10e3, "L:ELOOP", "GND", rot=0), (55.88, yl))
-    r1m = R(sh, 1e6, "MOTOR_OK", "L:CLR_RC")
+    # 100 k / 1 uF (was 1 M / 100 nF, same 0.1 s; 2026-12-09): U19's +-5 uA datasheet input leakage through 1 M could
+    # hold the node under VT+, so the latch would never be released
+    r1m = R(sh, 100e3, "MOTOR_OK", "L:CLR_RC")
     at_pin(r1m, 1, (83.82, yl))
     W(PIN(re1, 2), PIN(r1m, 1))
     hang(sh, C(sh, 100e-9, "MOTOR_OK", "GND", rot=0), (76.2, yl))
@@ -2187,7 +2202,7 @@ def sheet_io():
     v33((PIN(sb, 5)[0], PIN(sb, 5)[1] - 5.08))
     W((PIN(sb, 5)[0], PIN(sb, 5)[1] - 2.54), (PIN(sb, 5)[0] + 12.7, PIN(sb, 5)[1] - 2.54))
     fixed(hang(sh, C(sh, 100e-9, "+3V3", "GND", rot=0), (PIN(sb, 5)[0] + 12.7, PIN(sb, 5)[1] - 2.54)), "C126")
-    hang(sh, C(sh, 100e-9, "L:CLR_RC", "GND", rot=0), (101.6, yl))
+    hang(sh, C(sh, 1e-6, "L:CLR_RC", "GND", rot=0), (101.6, yl))
     W((73.66, yl), (73.66, 182.88), (66.04, 182.88))
     lab("MOTOR_OK", (66.04, 182.88), 180)
 

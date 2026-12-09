@@ -1455,17 +1455,17 @@
   "pkg": "SMD,12.5x12.5mm"
  },
  {
-  "MPN": "SS34-E3/57T",
-  "Value": "SS34",
+  "MPN": "B340A-13-F",
+  "Value": "B340A",
   "Footprint": "Diode_SMD:D_SMA",
   "Qty": 2,
   "Refs": "D16,D17",
-  "match": "exact",
-  "LCSC": "C13354",
-  "model": "SS34-E3/57T",
+  "match": "close",
+  "LCSC": "C8678",
+  "model": "MDD SS34 (SMA)",
   "type": "extended",
-  "stock": 5752,
-  "pkg": "SMC(DO-214AB)"
+  "stock": null,
+  "pkg": "SMA(DO-214AC)"
  },
  {
   "MPN": "STPS3H100U",
@@ -1715,27 +1715,27 @@
   "pkg": ""
  },
  {
-  "MPN": "CRCW251215R0FKEG",
+  "MPN": "CRCW251215R0FKEGHP",
   "Value": "15",
   "Footprint": "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder",
   "Qty": 0,
   "Refs": "",
   "match": "exact",
   "LCSC": "C2077727",
-  "model": "CRCW251215R0FKEG",
+  "model": "CRCW251215R0FKEGHP",
   "type": "extended",
   "stock": null,
   "pkg": ""
  },
  {
-  "MPN": "RC2512FK-0722RL",
+  "MPN": "CRCW251222R0FKEGHP",
   "Value": "22",
   "Footprint": "Resistor_SMD:R_2512_6332Metric_Pad1.40x3.35mm_HandSolder",
   "Qty": 0,
   "Refs": "",
   "match": "series",
   "LCSC": "C137007",
-  "model": "RC2512JK-0722RL",
+  "model": "CRCW251222R0FKEGHP",
   "type": "extended",
   "stock": null,
   "pkg": ""
@@ -1877,5 +1877,18 @@
   "type": "extended",
   "stock": 0,
   "pkg": "1210"
+ },
+ {
+  "MPN": "GRM188R61E225KA12D",
+  "Value": "2.2uF/25V",
+  "Footprint": "Capacitor_SMD:C_0603_1608Metric_Pad1.08x0.95mm_HandSolder",
+  "Qty": 1,
+  "Refs": "C96",
+  "match": "exact",
+  "LCSC": "C77047",
+  "model": "GRM188R61E225KA12D",
+  "type": "extended",
+  "stock": null,
+  "pkg": "0603"
  }
 ]

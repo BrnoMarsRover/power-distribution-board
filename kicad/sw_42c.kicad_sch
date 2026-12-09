@@ -2455,12 +2455,6 @@
 		(uuid "13d0ca2a-a038-59c7-aba5-8affa04937c8")
 	)
 	(junction
-		(at 304.8 127)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "1946ce57-32b9-58a4-8169-f9bdfc899be1")
-	)
-	(junction
 		(at 172.72 167.64)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2587,6 +2581,12 @@
 		(uuid "9905a6de-e8c1-562a-9685-703c3b43d991")
 	)
 	(junction
+		(at 320.04 127)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9b2e6395-617c-53d5-ae70-84c64aeb08ee")
+	)
+	(junction
 		(at 172.72 175.26)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2696,16 +2696,6 @@
 	)
 	(wire
 		(pts
-			(xy 304.8 127) (xy 304.8 130.81)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "06c4fb27-1243-503a-aa0e-8378c71a4387")
-	)
-	(wire
-		(pts
 			(xy 116.84 208.28) (xy 116.84 220.98)
 		)
 		(stroke
@@ -2723,6 +2713,16 @@
 			(type default)
 		)
 		(uuid "086a761d-b125-5450-9475-7d79bbce0863")
+	)
+	(wire
+		(pts
+			(xy 320.04 127) (xy 320.04 130.81)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "091bf065-575f-54d2-9fca-2081a1069161")
 	)
 	(wire
 		(pts
@@ -2813,6 +2813,16 @@
 			(type default)
 		)
 		(uuid "10c6d40b-0627-529c-972c-6fb99d059b60")
+	)
+	(wire
+		(pts
+			(xy 320.04 127) (xy 322.58 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "1168821a-7876-5503-aa41-cd6ee8d3f0f7")
 	)
 	(wire
 		(pts
@@ -3136,6 +3146,16 @@
 	)
 	(wire
 		(pts
+			(xy 317.5 127) (xy 320.04 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "5c6586dc-6148-586c-9fa7-b6afffb29471")
+	)
+	(wire
+		(pts
 			(xy 93.98 142.24) (xy 99.06 142.24)
 		)
 		(stroke
@@ -3196,16 +3216,6 @@
 	)
 	(wire
 		(pts
-			(xy 317.5 127) (xy 322.58 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6905d89b-ef69-5f8a-a4e1-419e77913e6e")
-	)
-	(wire
-		(pts
 			(xy 187.96 121.92) (xy 220.98 121.92)
 		)
 		(stroke
@@ -3233,16 +3243,6 @@
 			(type default)
 		)
 		(uuid "6b85c9bd-a432-5077-83f5-5fe394b55481")
-	)
-	(wire
-		(pts
-			(xy 302.26 127) (xy 304.8 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "6d776fbf-913e-5504-8b1a-b4be3449faf9")
 	)
 	(wire
 		(pts
@@ -3383,6 +3383,16 @@
 			(type default)
 		)
 		(uuid "91bdcfcc-2075-537c-a95a-033eb99caab9")
+	)
+	(wire
+		(pts
+			(xy 302.26 127) (xy 309.88 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "93353d16-584b-5424-a8f7-c2cb2d8bfffe")
 	)
 	(wire
 		(pts
@@ -3743,16 +3753,6 @@
 			(type default)
 		)
 		(uuid "eaed3136-cfd5-5c2c-b11d-a2b6372a17c0")
-	)
-	(wire
-		(pts
-			(xy 304.8 127) (xy 309.88 127)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "ef5280bf-1e55-596a-bed0-e0e392168307")
 	)
 	(wire
 		(pts
@@ -4352,7 +4352,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 304.8 138.43 0)
+		(at 320.04 138.43 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -4362,7 +4362,7 @@
 		(dnp no)
 		(uuid "2c24bc8c-ef11-547d-bef1-c852502fd79d")
 		(property "Reference" "#PWRsw42c013"
-			(at 304.8 144.78 0)
+			(at 320.04 144.78 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4373,7 +4373,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 304.8 142.24 0)
+			(at 320.04 142.24 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -4383,7 +4383,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 304.8 138.43 0)
+			(at 320.04 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4394,7 +4394,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 304.8 138.43 0)
+			(at 320.04 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -4405,7 +4405,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 304.8 138.43 0)
+			(at 320.04 138.43 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7549,7 +7549,7 @@
 	)
 	(symbol
 		(lib_id "Device:D_Schottky")
-		(at 304.8 134.62 270)
+		(at 320.04 134.62 270)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -7559,7 +7559,7 @@
 		(dnp no)
 		(uuid "a8b20b67-19d4-53f4-b534-e5c733ac8853")
 		(property "Reference" "D23"
-			(at 307.34 133.35 90)
+			(at 322.58 133.35 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7570,7 +7570,7 @@
 			)
 		)
 		(property "Value" "STPS3H100U"
-			(at 307.34 135.89 90)
+			(at 322.58 135.89 90)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -7581,7 +7581,7 @@
 			)
 		)
 		(property "Footprint" "Diode_SMD:D_SMB"
-			(at 304.8 134.62 0)
+			(at 320.04 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7592,7 +7592,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 304.8 134.62 0)
+			(at 320.04 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7603,7 +7603,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 304.8 134.62 0)
+			(at 320.04 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7614,7 +7614,7 @@
 			)
 		)
 		(property "MPN" "STPS3H100U"
-			(at 304.8 134.62 0)
+			(at 320.04 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9113,7 +9113,7 @@
 				)
 			)
 		)
-		(property "MPN" "CRCW251215R0FKEG"
+		(property "MPN" "CRCW251215R0FKEGHP"
 			(at 271.78 123.19 0)
 			(hide yes)
 			(show_name no)
