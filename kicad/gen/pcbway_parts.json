@@ -59,12 +59,6 @@
   "description": "-40℃~+85℃@(Ta) 1 1A 3.3V 340mV@(1A) 60uA 6V 75dB@(1kHz) Fixed Over Current Protection、Over Temperature Protection、Enable、Short Circuit Protection Positive SOT-223R Voltage Regulators - Linear, Low Drop Out (LDO) Regulators ROHS",
   "lcsc": "C3743528"
  },
- "AQY282S": {
-  "manufacturer": "PANASONIC",
-  "mpn": "AQY282S",
-  "description": "-40℃~+85℃ 1.25V 1.5kV 1000MΩ 2.5Ω 350mW 500mA 500us 50mA 60V 900us AC,DC One normally open: 2A (SPST-NO) SOP-4-2.54mm Solid State Relays (MOS Output) ROHS",
-  "lcsc": "C129284"
- },
  "B2B-XH-A(LF)(SN)": {
   "manufacturer": "JST",
   "mpn": "B2B-XH-A(LF)(SN)",
@@ -779,12 +773,6 @@
   "description": "-、Aviation model plug 0.65mΩ 15A DC 500V Female Gold Plated PA Yellow - Power connector / plug connector ROHS",
   "lcsc": "C108769"
  },
- "AQY282S#sub": {
-  "manufacturer": "PANASONIC",
-  "mpn": "AQY282SX",
-  "description": "-40℃~+85℃ 1.25V 1.5kV 1000MΩ 350mW 500mA 500us 50mA 60V 850mΩ 900us AC,DC One set normally open: 2A (SPST - normally open) SOP-4-2.54mm Solid State Relays (MOS Output) ROHS",
-  "lcsc": "C250827"
- },
  "EEU-FC1V470#sub": {
   "manufacturer": "Rubycon",
   "mpn": "35YXF47MEFC6.3X11",
@@ -1006,5 +994,17 @@
   "mpn": "MUN5311DW1T1G",
   "description": "Complementary bias resistor transistors NPN + PNP, R1 = R2 = 10 kOhm, 50 V 100 mA, SOT-363",
   "lcsc": "C152542"
+ },
+ "AQY212S": {
+  "manufacturer": "PANASONIC",
+  "mpn": "AQY212S",
+  "description": "PhotoMOS GU SOP4 1 Form A, 60 V, 0.5 A, 0.83 ohm typ / 2.5 ohm max, 1.5 kV isolation, SOP-4-2.54mm",
+  "lcsc": "C1525231"
+ },
+ "AQY212S#sub": {
+  "manufacturer": "PANASONIC",
+  "mpn": "AQY212SX",
+  "description": "PhotoMOS GU SOP4 1 Form A, 60 V, 0.5 A, 0.83 ohm typ / 2.5 ohm max, 1.5 kV isolation, SOP-4-2.54mm, tape and reel",
+  "lcsc": "C719754"
  }
 }

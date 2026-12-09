@@ -820,7 +820,8 @@ Looked at and left, with the reason:
     on, because the board has no power while the rover is off.
   - **Pole 2** is a dry contact to the ESP32 (PWR_BTN, GPIO41: 10 k pull-up, 1 k / 100 nF
     filter, low = on).
-  - The ESP32's hold, a Panasonic **AQY282S** PhotoMOS (60 V, 0.5 A, 2.5 Ω, isolated), is
+  - The ESP32's hold, a Panasonic **AQY212S** PhotoMOS (60 V, 0.5 A, 0.83 Ω typical / 2.5 Ω maximum, isolated;
+    the AQY282S until 2026-12-09, which has dropped out of Panasonic's 2026-01 datasheet), is
     in parallel with pole 1. It is driven from GPIO40 (PWR_HOLD) through 330 Ω, about 6 mA,
     with a 100 k pull-down.
   - The E-STOP is in series ahead of both, so it always wins.
@@ -839,7 +840,7 @@ Looked at and left, with the reason:
   - A reset or a dead ESP32 releases PWR_HOLD: with the button off, the rover dies, and
     with it on, nothing changes. The ESP32 task watchdog covers a firmware hang.
 - **To check at bring-up:** measure the soft-start pins' open-circuit voltage and short
-  current. The AQY282S covers up to 60 V and 0.5 A.
+  current. The AQY212S covers 60 V (48 V recommended) and 0.5 A.
 
 ---
 
@@ -995,7 +996,7 @@ the three lines reach the transceiver side by side in its pin order, without cro
 | Status LEDs | 21, 47, 48 |
 | Debug console UART0 TX / RX (test pads) | 43 / 44 |
 | Brake chopper active (BRAKE_ACT) | 39 |
-| Soft-power hold (PWR_HOLD, AQY282S) | 40 |
+| Soft-power hold (PWR_HOLD, AQY212S) | 40 |
 | Power button sense (PWR_BTN, low = on) | 41 |
 | Cooling-fan PWM (FAN_PWM, through Q26 to J39; added 2026-12-08) | 35 |
 | Free (not routed out) | 36, 45, 46 |

@@ -3611,7 +3611,7 @@
 		)
 		(uuid "7955fec2-0710-51ed-8d59-2e58e6694180")
 	)
-	(text "Soft power: the BMS soft-start loop (through the E-STOP) is closed by button pole 1 or by the AQY282S that the ESP32 holds (PWR_HOLD, GPIO40). Pole 2 reads the button (PWR_BTN, GPIO41, low = on). Button off: the ESP32 asks the Jetson to stow and shut down, then releases PWR_HOLD. A reset or a dead ESP32 releases it too."
+	(text "Soft power: the BMS soft-start loop (through the E-STOP) is closed by button pole 1 or by the AQY212S that the ESP32 holds (PWR_HOLD, GPIO40). Pole 2 reads the button (PWR_BTN, GPIO41, low = on). Button off: the ESP32 asks the Jetson to stow and shut down, then releases PWR_HOLD. A reset or a dead ESP32 releases it too."
 		(exclude_from_sim no)
 		(at 20 54 0)
 		(effects
@@ -6868,7 +6868,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "AQY282S"
+		(property "Value" "AQY212S"
 			(at 99.06 238.76 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6912,7 +6912,7 @@
 				)
 			)
 		)
-		(property "MPN" "AQY282S"
+		(property "MPN" "AQY212S"
 			(at 99.06 243.84 0)
 			(hide yes)
 			(show_name no)

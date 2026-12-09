@@ -33,7 +33,7 @@ SUBSTITUTE = {
     "XT90PB-M": ("C3040688", "XT90PB-M.G.Y", "same connector, gold-plated (Amass)"),
     "XT90PB-F": ("C19268045", "XT90PB-F.G.Y", "same connector, gold-plated (Amass)"),
     "XT30UPB-F": ("C108769", "XT30UPB-F30.G.Y", "same connector, gold-plated female (Amass)"),
-    "AQY282S": ("C250827", "AQY282SX", "same part, tape and reel"),
+    "AQY212S": ("C719754", "AQY212SX", "same part, tape and reel (picked from the 1/2-pin side)"),
     "EEU-FC1V470": ("C88836", "Rubycon 35YXF47MEFC6.3X11", "47 uF 35 V low-impedance, same 6.3 x 11 mm, 2.5 mm pitch"),
     "EEU-FC2A101": ("C5110675", "Rubycon 100ZLJ100M12.5X16", "100 uF 100 V low-impedance (FC class), 12.5 mm, 5 mm pitch"),
     "SMD2920B300TF/30": ("C22446884", "2920L300/30GR (LUTE)", "2920, 3 A hold / 5 A trip, 30 V, 12-48 mOhm (24 V outputs)"),

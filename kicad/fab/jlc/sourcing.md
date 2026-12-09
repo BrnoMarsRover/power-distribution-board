@@ -6,7 +6,7 @@
 
 | Original MPN | Ordered | LCSC | Why | Parts |
 |---|---|---|---|---|
-| AQY282S | AQY282SX | C250827 | same part, tape and reel | U22 |
+| AQY212S | AQY212SX | C719754 | same part, tape and reel (picked from the 1/2-pin side) | U22 |
 | C0603C224K3RACTU | Yageo CC0603KRX7R8BB224 | C106857 | 220 nF 25 V X7R 0603 | C80 |
 | C0603C820J5GACTU | FH 0603CG820J500NT | C1683 | 82 pF 50 V C0G 5 % 0603 | C82 |
 | C1206C154K5RACTU | TCC1206X7R154K500DT | C282843 | 150 nF 50 V X7R 1206 | C43 |

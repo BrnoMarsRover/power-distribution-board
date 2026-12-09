@@ -2098,7 +2098,7 @@ def sheet_io():
         "the drive group off.",
         "It stays off after the switch closes until the ESP32 clocks MOTOR_ARM, which it does only after dropping INP and "
         "re-running pre-charge. Power-on also starts latched off. The battery E-STOP is separate (BMS soft-start).",
-        "Soft power: the BMS soft-start loop (through the E-STOP) is closed by button pole 1 or by the AQY282S that the ESP32 "
+        "Soft power: the BMS soft-start loop (through the E-STOP) is closed by button pole 1 or by the AQY212S that the ESP32 "
         "holds (PWR_HOLD, GPIO40). Pole 2 reads the button (PWR_BTN, GPIO41, low = on). Button off: the ESP32 asks the "
         "Jetson to stow and shut down, then releases PWR_HOLD. A reset or a dead ESP32 releases it too."],
         drawn=True)
@@ -2233,7 +2233,9 @@ def sheet_io():
             v33(PIN(rt, 1))
 
     # --- soft power: BMS soft-start loop (through the E-STOP) closed by the 2-pole latching button
-    #     (pole 1) or by the AQY282S PhotoMOS that the ESP32 holds (PWR_HOLD); pole 2 is a dry sense contact
+    #     (pole 1) or by the AQY212S PhotoMOS that the ESP32 holds (PWR_HOLD); pole 2 is a dry sense contact
+    # AQY212S since 2026-12-09 (review D10: the AQY282S is gone from Panasonic's 2026-01 GU SOP4 datasheet). Same SOP4
+    # pinout (1 LED+, 2 LED-, 3/4 output), 60 V / 0.5 A, 0.83 ohm typ; KiCad has no AQY212S symbol, so the AQY282S one is used.
     # 6-pin since 2026-12-08: pins 1 / 2 feed the button's ring LED (5V_EXT, switched low by Q27 from BTN_LED)
     jb = sh.add("Connector_Generic:Conn_01x06", "J", "B6B-XH-A(LF)(SN) (power button, 2-pole, ring LED)", FP["XH6"],
                 {1: "5V_EXT", 2: "L:BTN_LED_K", 3: "L:SS_A", 4: "L:SS_B", 5: "L:BTN_SNS", 6: "GND"}, mirror=True,
@@ -2263,8 +2265,8 @@ def sheet_io():
         W(PIN(js, n_), (50.8, PIN(js, n_)[1]))
         lab(net, (50.8, PIN(js, n_)[1]), 0)
 
-    k = sh.add("Relay_SolidState:AQY282S", "U", "AQY282S", "Package_SO:SO-4_4.4x4.3mm_P2.54mm",
-               {1: "L:SSR_A", 2: "GND", 3: "L:SS_A", 4: "L:SS_B"}, fields={"MPN": "AQY282S"})
+    k = sh.add("Relay_SolidState:AQY282S", "U", "AQY212S", "Package_SO:SO-4_4.4x4.3mm_P2.54mm",
+               {1: "L:SSR_A", 2: "GND", 3: "L:SS_A", 4: "L:SS_B"}, fields={"MPN": "AQY212S"})
     at_pin(k, 1, (91.44, 241.3))
     yk = PIN(k, 1)[1]
     rk = R(sh, 330, "PWR_HOLD", "L:SSR_A")
