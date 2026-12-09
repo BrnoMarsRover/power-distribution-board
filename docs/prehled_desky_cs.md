@@ -1,0 +1,88 @@
+# Napájecí deska rev3 (BrnoMarsRover): přehled funkcí
+
+**Stav:** navržená, nakreslená a zkontrolovaná (DRC bez chyb). Výrobní podklady jsou připravené, deska zatím
+není vyrobená. KiCad 10, 4 vrstvy, 150 × 150 mm.
+
+## Vstup z baterie
+- Baterie 10S (30–42 V) se připojuje přes XT90. Pojistka a BMS jsou v kabeláži, ne na desce.
+- Na vstupu je TVS dioda (SMCJ45A) a filtrační kondenzátory.
+- Baterii měří INA228 na bočníku 1 mΩ: napětí, proud, výkon a také náboj (Ah) a energii (Wh), které počítá přímo
+  čip.
+- Deska má konektor pro nabíječku.
+
+## Spínané větve (5× eFuse)
+- Každou větev tvoří řadič TPS48111-Q1, výkonové N-MOSFETy IPB042N10N3G a bočník.
+- Větve:
+  - 42 V pohony: 3× XT90 (EPOS4)
+  - 42 V napájení měničů: 2× XT90
+  - 24 V: 6× Deans T
+  - 12 V: 6× XT60
+  - 5 V: 6× XT30
+- Externí měniče (24 V 300 W, 12 V 150 W, 5 V 150 W) se vracejí zpět na desku a teprve odtud jdou přes eFuse na
+  výstupy.
+- Náběh výstupu (pre-charge) obstarává druhý MOSFET s omezovacím rezistorem, takže hlavní tranzistor nikdy nepracuje
+  v lineárním režimu.
+- Ochrany:
+  - nadproud s časovačem 0,5 s a zablokováním větve
+  - zkratová ochrana 1,2 µs u větví napájených přímo z baterie
+  - hlídání teploty MOSFETu
+- Každá větev měří proud (IMON) a napětí na vstupu i výstupu.
+- Po zapnutí jsou všechny větve vypnuté. Zapíná je postupně ESP32.
+- Každý 24/12/5 V výstup má svou PTC pojistku. Zatím nejsou osazené: dimenzují se, až budou známé zátěže.
+
+## 54 V pro switch Zyxel
+- Boost LM5122 z 42 V větve měničů dává 54 V / 100 W pro PoE switch Zyxel XMG-105HP. Výstup je jištěný tavnou
+  pojistkou 3 A.
+- Hardwarová přepěťová ochrana vypne boost nad zhruba 60 V.
+
+## Brzdný chopper
+- Při brzdění vracejí EPOS4 energii do 42 V větve pohonů. Když ji baterie nepřijme, chopper připne externí brzdný
+  rezistor (XT60). Spíná při 47,5 V a vypíná při 45 V.
+- Je čistě hardwarový (komparátor TLV1805). Svůj stav hlásí do ESP32.
+
+## Bezpečnost a vypínání
+- **E-STOP** vypíná celou baterii přes soft-start BMS, nezávisle na desce.
+- **Vypínač motorů** na zadním panelu hardwarově vypne větev pohonů (klopný obvod 74LVC1G74). Jetson a zbytek roveru
+  běží dál. Po opětovném sepnutí se motory samy nerozjedou, musí je povolit firmware.
+- **Měkké vypnutí:** dvoupólové aretační tlačítko s podsvíceným kroužkem.
+  - Po vypnutí tlačítka požádá ESP32 Jetson o složení manipulátoru a vypnutí.
+  - Teprve potom uvolní PhotoMOS (AQY212S), který drží BMS zapnutý. Nejpozději to udělá po 120 s.
+- **Podsvícení tlačítka:** LED na 6, 12 nebo 24 V se volí osazením jedné diody (D28 / D29 / D30). Obvod je jištěný
+  PTC pojistkou.
+
+## Řízení a komunikace
+- ESP32-S3-WROOM-1U s externí anténou (u.FL).
+- Na sběrnici I²C:
+  - expandér TCA9535, který drží stav spínačů i během resetu ESP32
+  - 2× ADC128D818 pro proudy a napětí větví
+  - INA228 pro baterii
+- UART 3,3 V přímo do Jetsonu AGX Orin (JST-XH 3pin, s ESD ochranou).
+- CAN (TCAN1044AV) pro EPOS4: 2× Molex CLIK-Mate, zakončovací rezistor na pájecích propojkách.
+- USB-C pro programování a ladění.
+- Bluetooth LE pro ovladač Xbox (Bluepad32).
+
+## Panel a chlazení
+- Displej Sharp Memory LCD 2,7" (SPI) nahrazuje panelový voltampérmetr.
+- Konektor pro dva 12 V PWM ventilátory (Noctua), napájený z 12 V větve přes PTC.
+- Displej a LED tlačítka napájí 5 V s proudovým omezením (TPS2553, asi 180 mA). Zkrat v kabelu panelu tak neshodí
+  ESP32.
+
+## Pomocné napájení
+- Buck LM5017 z 42 V na 5,3 V a LDO na 3,3 V napájejí logiku. Běží vždy, nezávisle na spínaných větvích.
+
+## Vrstvy ochran (od baterie k výstupu)
+1. Pojistka a BMS v kabeláži.
+2. TVS diody na sběrnici a na vstupech větví.
+3. Zkratová ochrana 42 V větví (1,2 µs).
+4. Proudové omezení externích měničů.
+5. Nadproud eFuse jednotlivých větví (0,5 s, zablokování).
+6. PTC pojistka na každém výstupu.
+7. Hlídání teploty MOSFETů.
+8. Firmware: opakované pokusy, hlášení událostí, telemetrie.
+
+## Kde co najít (v repozitáři)
+- Schéma: `pdf/PowerBoard_rev3_schematic.pdf`
+- Deska: `kicad/PowerBoard_rev3.kicad_pcb` (KiCad 10)
+- Návrh a zdůvodnění rozhodnutí: `docs/design.md` (anglicky)
+- Poslední review: `docs/review_2026-12-09.md`
+- Výrobní podklady: `kicad/fab/jlc`, `kicad/fab/pcbway`
