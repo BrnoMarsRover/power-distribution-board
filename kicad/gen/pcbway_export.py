@@ -20,6 +20,7 @@ import csv, json, re, subprocess, zipfile
 from pathlib import Path
 
 import jlc_export as je
+from fab_guard import check_saved_fill
 
 REV = je.REV
 OUT = REV / "fab" / "pcbway"
@@ -65,6 +66,7 @@ def footprint_types():
 
 
 def main():
+    check_saved_fill(je.BOARD)
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = OUT / "tmp"
     tmp.mkdir(exist_ok=True)

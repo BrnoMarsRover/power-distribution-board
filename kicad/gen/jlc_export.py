@@ -19,6 +19,7 @@ KiCad's footprint orientation: check polarized parts in JLC's placement preview 
     python3 kicad/gen/jlc_export.py
 """
 import csv, json, re, subprocess, sys, zipfile
+from fab_guard import check_saved_fill
 from pathlib import Path
 
 REV = Path(__file__).resolve().parent.parent
@@ -95,6 +96,7 @@ def pad_centres():
 
 
 def main():
+    check_saved_fill(BOARD)
     OUT.mkdir(parents=True, exist_ok=True)
     tmp = OUT / "tmp"
     tmp.mkdir(exist_ok=True)
