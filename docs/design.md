@@ -725,6 +725,16 @@ Looked at and left, with the reason:
   in shutdown, which clears the latch. Retry with a full pre-charge, never by toggling INP alone: a few attempts with
   back-off, then the rail is reported as faulted. At boot, read the FLT lines first and keep any rail with FLT low
   off.
+- **An ESP32 hang during a fault (2026-12-09 review, D9 / F16).** Nothing in hardware drops INP_G on a trip, so a
+  hung ESP32 would leave the pre-charge FET feeding the fault. The time is bounded in firmware instead:
+  - The RTC watchdog is enabled from the bootloader, about 1 s, beside the task watchdog.
+  - First thing in `app_main` (within about 100 ms, before Wi-Fi, BLE or the display): read the FLT lines and the
+    expander, and drop INP and INP_G on every rail with FLT low.
+  - The FLT interrupt handler writes the expander itself rather than queueing the job.
+  - Worst case about 1.1 s of up to 30 W in Q8 and 7.8 W in R177; the over-temperature sensor is the backstop.
+  - Not done in hardware: a diode from INP_G to FLT would park EN at 0.3-0.6 V, inside V(ENF), so the eFuse could
+    clear its latch and pre-charge into the short again on its own; a reset line on the expander would drop every
+    rail on an MCU hang, against R4.
 - **Over-temperature (FLT_T)** latches until EN goes below V(ENF) (SLUSEE5E 8.3.6). On the 42 V converter, 24, 12
   and 5 V eFuses, firmware clears it by dropping INP and INP_G (EN follows INP_G through the Schottky, 4.8) and
   re-running pre-charge. The drive group's is cleared by the motor switch (MOTOR_KILL on EN).
@@ -838,7 +848,7 @@ Looked at and left, with the reason:
   - Timeout: release anyway 120 s after the button goes off, even without the Jetson's
     reply (for a crashed Jetson).
   - A reset or a dead ESP32 releases PWR_HOLD: with the button off, the rover dies, and
-    with it on, nothing changes. The ESP32 task watchdog covers a firmware hang.
+    with it on, nothing changes. The ESP32 task and RTC watchdogs cover a firmware hang (5.2).
 - **To check at bring-up:** measure the soft-start pins' open-circuit voltage and short
   current. The AQY212S covers 60 V (48 V recommended) and 0.5 A.
 
