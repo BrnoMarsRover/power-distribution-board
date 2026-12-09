@@ -689,6 +689,7 @@ FP = dict(
     TPLOOP="TestPoint:TestPoint_Keystone_5015_Micro_Mini",     # SMD GND clip point: no leads through the board
     PTC2920="Fuse:Fuse_2920_7451Metric_Pad2.10x5.45mm_HandSolder",
     PTC1812="Fuse:Fuse_1812_4532Metric_Pad1.30x3.40mm_HandSolder",
+    PTC1210="Fuse:Fuse_1210_3225Metric_Pad1.42x2.65mm_HandSolder",
     XT90M="PowerBoard_rev3:XT90PB-M", XT90F="PowerBoard_rev3:XT90PB-F",
     XT60M="Connector_AMASS:AMASS_XT60-M_1x02_P7.20mm_Vertical",
     XT60F="Connector_AMASS:AMASS_XT60-F_1x02_P7.20mm_Vertical",
@@ -2236,12 +2237,13 @@ def sheet_io():
     #     (pole 1) or by the AQY212S PhotoMOS that the ESP32 holds (PWR_HOLD); pole 2 is a dry sense contact
     # AQY212S since 2026-12-09 (review D10: the AQY282S is gone from Panasonic's 2026-01 GU SOP4 datasheet). Same SOP4
     # pinout (1 LED+, 2 LED-, 3/4 output), 60 V / 0.5 A, 0.83 ohm typ; KiCad has no AQY212S symbol, so the AQY282S one is used.
-    # 6-pin since 2026-12-08: pins 1 / 2 feed the button's ring LED (5V_EXT, switched low by Q27 from BTN_LED)
+    # 6-pin since 2026-12-08: pins 1 / 2 feed the button's ring LED (BTN_LED_A from the LED supply select below,
+    # switched low by Q27 from BTN_LED)
     jb = sh.add("Connector_Generic:Conn_01x06", "J", "B6B-XH-A(LF)(SN) (power button, 2-pole, ring LED)", FP["XH6"],
-                {1: "5V_EXT", 2: "L:BTN_LED_K", 3: "L:SS_A", 4: "L:SS_B", 5: "L:BTN_SNS", 6: "GND"}, mirror=True,
+                {1: "L:BTN_LED_A", 2: "L:BTN_LED_K", 3: "L:SS_A", 4: "L:SS_B", 5: "L:BTN_SNS", 6: "GND"}, mirror=True,
                 fields={"MPN": "B6B-XH-A(LF)(SN)"})
     at_pin(jb, 3, (40.64, 228.6))
-    for n_, net in ((1, "5V_EXT"), (2, "L:BTN_LED_K"), (3, "L:SS_A"), (4, "L:SS_B"), (5, "L:BTN_SNS")):
+    for n_, net in ((1, "L:BTN_LED_A"), (2, "L:BTN_LED_K"), (3, "L:SS_A"), (4, "L:SS_B"), (5, "L:BTN_SNS")):
         W(PIN(jb, n_), (50.8, PIN(jb, n_)[1]))
         lab(net, (50.8, PIN(jb, n_)[1]), 0)
     W(PIN(jb, 6), (45.72, PIN(jb, 6)[1]), (45.72, PIN(jb, 6)[1] + 2.54))
@@ -2249,7 +2251,7 @@ def sheet_io():
     # ring-LED driver: GPIO15 (BTN_LED, PWM for blinking) -> AO3400A low side; 100k keeps it off during boot.
     # AO3400A, not 2N7002 (2026-12-09 review): the 2N7002 is specified only from 4.5 V gate drive (VGS(th) up to
     # 2.5 V), the AO3400A at 2.5 V (48 mOhm max), so 3.3 V drives the LED's ~20 mA fully on.
-    # The LED's own series resistor sets its current: buy the 5-6 V LED version for full brightness at 5 V.
+    # The LED's own series resistor sets its current, so its supply must match the LED's rated voltage (below).
     xl, yl = 200.66, 236.22
     lab("BTN_LED", (xl, yl), 180)
     ql = fixed(sh.add("Transistor_FET:AO3400A", "Q", "AO3400A", FP["SOT23"], {1: "BTN_LED", 2: "GND", 3: "L:BTN_LED_K"}),
@@ -2259,6 +2261,31 @@ def sheet_io():
     fixed(hang(sh, R(sh, 100e3, "BTN_LED", "GND", rot=0), (xl + 7.62, yl)), "R187")
     gnd(PIN(ql, 2))
     lab("L:BTN_LED_K", PIN(ql, 3), 90)
+    # LED supply select (2026-12-09): lit buttons come with 6, 12 or 24 V ring LEDs (series resistor built in), and
+    # the stocked one may not be the 6 V version. A Schottky per supply, fit the one for the LED: D28 5V_EXT (fitted),
+    # D29 VIN12 or D30 VIN24 (not fitted). Diode-OR: a second one fitted beside D28 is harmless (the higher supply
+    # wins, nothing back-feeds 5V_EXT or the other input). F21 (50 mA hold, 30 V) keeps a shorted panel cable off
+    # the 12 / 24 V inputs; 5V_EXT has U23's limit anyway. VIN12 / VIN24 are the raw inputs, so the LED does not
+    # depend on the rail eFuses.
+    xd, yd = 251.46, 210.82
+    for i, (ref, net, dnp) in enumerate((("D28", "5V_EXT", False), ("D29", "VIN12", True), ("D30", "VIN24", True))):
+        y_ = yd + 7.62 * i
+        lab(net, (xd, y_), 180)
+        d_ = fixed(DS(sh, "1N5819HW", "L:LED_SUP", net, fp="SOD123", rot=180, MPN="1N5819HW-7-F"), ref)
+        d_.dnp = dnp
+        at_pin(d_, 2, (xd + 5.08, y_))
+        W((xd, y_), PIN(d_, 2))
+        W(PIN(d_, 1), (xd + 20.32, y_))
+        lab("L:LED_SUP", (xd + 20.32, y_), 0)
+    yf = yd + 27.94
+    lab("L:LED_SUP", (xd, yf), 180)
+    fl = fixed(sh.add("Device:Polyfuse", "F", "MF-USMF005-2", FP["PTC1210"], {1: "L:LED_SUP", 2: "L:BTN_LED_A"}, rot=90,
+                      fields={"MPN": "MF-USMF005-2"}), "F21")
+    at_pin(fl, 1, (xd + 7.62, yf))
+    fl.label_at = {"Reference": (0, -5.08), "Value": (0, -2.54)}
+    W((xd, yf), PIN(fl, 1))
+    W(PIN(fl, 2), (xd + 30.48, yf))
+    lab("L:BTN_LED_A", (xd + 30.48, yf), 0)
     js = CONN2(sh, "B2B-XH-A(LF)(SN) (BMS soft-start via E-STOP)", "XH2", "L:SS_A", "L:SS_B", mirror=True)
     at_pin(js, 1, (40.64, 248.92))
     for n_, net in ((1, "L:SS_A"), (2, "L:SS_B")):

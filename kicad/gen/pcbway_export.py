@@ -100,7 +100,7 @@ def main():
         mpn = r["MPN"].strip()
         rr = je.refs(r["References"])
         if r.get("DNP", "").strip():
-            left.append((r["Value"], ",".join(rr), "not fitted (DNP): sized once the loads are known"))
+            left.append((r["Value"], ",".join(rr), "not fitted (DNP): " + je.DNP_WHY.get(mpn, "sized once the loads are known")))
             continue
         if not mpn or mpn.startswith("none"):
             why = "fitted by the customer" if all(hand_fit(x) for x in rr) else "not a part: " + (mpn[5:].strip(" :") or "PCB feature")

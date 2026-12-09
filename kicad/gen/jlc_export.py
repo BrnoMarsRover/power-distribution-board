@@ -27,6 +27,9 @@ BOARD, SCH = REV / "PowerBoard_rev3.kicad_pcb", REV / "PowerBoard_rev3.kicad_sch
 OUT = REV / "fab" / "jlc"
 PARTS = json.loads((Path(__file__).resolve().parent / "jlc_parts.json").read_text())
 
+# Not-fitted parts that are not PTCs: MPN -> why they are left off (default: sized once the loads are known)
+DNP_WHY = {"1N5819HW-7-F": "fitted by hand only for a 12 V (D29) or 24 V (D30) power-button LED"}
+
 # MPN -> (LCSC code, ordered part, why)
 SUBSTITUTE = {
     "IPB042N10N3GATMA1": ("C69300", "IPB042N10N3G", "same part, the stocked code"),
@@ -121,7 +124,8 @@ def main():
     for r in csv.DictReader((tmp / "bom.csv").open()):
         mpn = r["MPN"].strip()
         if r.get("DNP", "").strip():
-            left.append((r["Value"], r["References"], f"not fitted (DNP), {mpn}: sized once the loads are known"))
+            left.append((r["Value"], r["References"],
+                         f"not fitted (DNP), {mpn}: {DNP_WHY.get(mpn, 'sized once the loads are known')}"))
             continue
         if not mpn or mpn.startswith("none"):
             left.append((r["Value"], r["References"], mpn))
