@@ -61,9 +61,9 @@ The 12 V eFuse starts only once the converter group is fully on, so its pre-char
 | Output TVS | SMBJ58A-13-F: standoff 58 V, above the 57 V PoE maximum; clamps at 93.6 V, under the 105 V switch node and the FETs' 100 V |
 | Bootstrap diode | BAS21 (200 V): it blocks VOUT plus switching ringing, more than a 75-100 V 1N4148W should see |
 | Enable | UVLO is held low by Q_BEN until firmware clears BOOST_DIS (expander P15), after the converter group's main FETs are on, so the boost never runs off that group's pre-charge FET. Until then the output sits about 0.7 V below the input, through the inductor and the high-side body diode |
-| Over-voltage | No OVP in the LM5122. Firmware reads VOUT 54V and sets BOOST_DIS above 57 V, which drops the output to the input voltage; the TVS covers fast transients |
+| Over-voltage | No OVP in the LM5122 itself. Hardware trip (2026-12-09): ATL431 U24 + MUN5311DW1 Q28 pull UVLO into shutdown at 60.6 V (58.4-62.8 V worst case), so the boost hiccups; firmware reads VOUT 54V and sets BOOST_DIS above 57 V (latched off, output drops to the input voltage); the TVS covers fast transients |
 | Output fuse | Littelfuse 0154003.DRT: 3 A slow-blow Nano2 (125 V AC/DC, 50 A breaking) in an SMD OMNI-BLOK clip holder; a spare 0452003.MRL clips in without soldering. 2.25 A at 75 % derating, above the Zyxel's 1.85 A; protects the 3 A JST-XH and its cable. A boost cannot limit an overload that pulls its output below its input; a hard short trips the converter group's eFuse first |
-| Output connector | A type used for nothing else on the board, so a 54 V plug cannot reach a 5 / 12 / 24 V device |
+| Output connector | JST-XH 2-pin (J13), a type no 5 / 12 / 24 V output uses; the motor switch (J36) and the BMS soft-start (J38) use the same 2-pin XH, so their cables are labelled (review 2026-12-09, kept) |
 
 ## Per-output PTCs
 
