@@ -37,6 +37,12 @@ SUBSTITUTE = {
     "XT90PB-F": ("C19268045", "XT90PB-F.G.Y", "same connector, gold-plated (Amass)"),
     "XT30UPB-F": ("C108769", "XT30UPB-F30.G.Y", "same connector, gold-plated female (Amass)"),
     "AQY212S": ("C719754", "AQY212SX", "same part, tape and reel (picked from the 1/2-pin side)"),
+    # JLC BOM match 2026-12-09 (12 / 68 needed, 11 / 5 in stock under the KEMET codes)
+    "C0603C105K3RACTU": ("C29936", "Samsung CL10B105KA8NNNC", "1 uF 25 V X7R 0603"),
+    "C0603C104K5RACTU": ("C14663", "Yageo CC0603KRX7R9BB104", "100 nF 50 V X7R 0603 (JLC basic part)"),
+    # AP7361C-33ER-13 out of stock: TLV1117LV33DCYR has the same SOT-223 pinout (SLVSBR8 Table 5-1: 1 GND, 2 + tab
+    # OUT, 3 IN), 1 A, 230 mV dropout at 500 mA, ceramic-stable; VIN max 5.5 V (6 V abs) vs +5V_LOGIC <= ~5.3 V
+    "AP7361C-33ER-13": ("C15578", "TI TLV1117LV33DCYR", "3.3 V 1 A LDO, same SOT-223 pinout (1 GND, 2/tab OUT, 3 IN)"),
     "EEU-FC1V470": ("C88836", "Rubycon 35YXF47MEFC6.3X11", "47 uF 35 V low-impedance, same 6.3 x 11 mm, 2.5 mm pitch"),
     "EEU-FC2A101": ("C5110675", "Rubycon 100ZLJ100M12.5X16", "100 uF 100 V low-impedance (FC class), 12.5 mm, 5 mm pitch"),
     "SMD2920B300TF/30": ("C22446884", "2920L300/30GR (LUTE)", "2920, 3 A hold / 5 A trip, 30 V, 12-48 mOhm (24 V outputs)"),
@@ -67,9 +73,10 @@ SUBSTITUTE = {
 # ones stay with JLC: USB-C J32 (0.5 mm pins), the CAN CLIK-Mates J34 / J35
 HAND_FIT_KEEP = {"J32", "J34", "J35"}
 hand_fit = lambda ref: ref.startswith("J") and ref not in HAND_FIT_KEEP
-GLOBAL = {"MSS1583-223MED": "boost inductor L1 (Coilcraft): no stock",
-          "CSS2H-2512R-L500F": "input shunt R5 (Bourns 0.5 mOhm Kelvin): 1 in stock, 2 needed",
-          "TL3342F160QG": "BOOT / RESET buttons SW1, SW2 (E-Switch): 1 in stock, 4 needed"}
+GLOBAL = {"MSS1583-223MED": "boost inductor L1 (Coilcraft): no stock (2026-12-09)",
+          "CSS2H-2512R-L500F": "input shunt R5 (Bourns 0.5 mOhm Kelvin): 1 in stock, 2 needed (2026-12-09)",
+          "TL3342F160QG": "BOOT / RESET buttons SW1, SW2 (E-Switch): no stock (2026-12-09), 4 needed",
+          "74LVC1G74DP,125": "motor-kill latch U18 (Nexperia, TSSOP-8 SOT505-2): 2 in stock, 5 needed (JLC minimum)"}
 
 
 def refs(s):

@@ -30,8 +30,11 @@ After the CPL upload, check every polarized part (diodes, electrolytics, ICs) in
 
 | Original MPN | Ordered | LCSC | Why | Parts |
 |---|---|---|---|---|
+| AP7361C-33ER-13 | TI TLV1117LV33DCYR | C15578 | 3.3 V 1 A LDO, same SOT-223 pinout (1 GND, 2/tab OUT, 3 IN) | U12 |
 | AQY212S | AQY212SX | C719754 | same part, tape and reel (picked from the 1/2-pin side) | U22 |
 | B340A-13-F | MDD SS34 (SMA) | C8678 | 40 V 3 A Schottky in SMA (DO-214AC), the B340A's package | D16,D17 |
+| C0603C104K5RACTU | Yageo CC0603KRX7R9BB104 | C14663 | 100 nF 50 V X7R 0603 (JLC basic part) | C7,C8,C78,C101,C104,C106,C108-C110,C112-C114,C116,C118,C120,C126,C136,C140,C142-C144 |
+| C0603C105K3RACTU | Samsung CL10B105KA8NNNC | C29936 | 1 uF 25 V X7R 0603 | C81,C107,C115,C117,C119,C141 |
 | C0603C224K3RACTU | Yageo CC0603KRX7R8BB224 | C106857 | 220 nF 25 V X7R 0603 | C80 |
 | C0603C820J5GACTU | FH 0603CG820J500NT | C1683 | 82 pF 50 V C0G 5 % 0603 | C82 |
 | C1206C154K5RACTU | TCC1206X7R154K500DT | C282843 | 150 nF 50 V X7R 1206 | C43 |
@@ -57,9 +60,10 @@ After the CPL upload, check every polarized part (diodes, electrolytics, ICs) in
 
 | MPN | LCSC | Why | Parts |
 |---|---|---|---|
-| CSS2H-2512R-L500F | C2073667 | input shunt R5 (Bourns 0.5 mOhm Kelvin): 1 in stock, 2 needed | R5 |
-| MSS1583-223MED | C40612686 | boost inductor L1 (Coilcraft): no stock | L1 |
-| TL3342F160QG | C2886898 | BOOT / RESET buttons SW1, SW2 (E-Switch): 1 in stock, 4 needed | SW1,SW2 |
+| 74LVC1G74DP,125 | C458768 | motor-kill latch U18 (Nexperia, TSSOP-8 SOT505-2): 2 in stock, 5 needed (JLC minimum) | U18 |
+| CSS2H-2512R-L500F | C2073667 | input shunt R5 (Bourns 0.5 mOhm Kelvin): 1 in stock, 2 needed (2026-12-09) | R5 |
+| MSS1583-223MED | C40612686 | boost inductor L1 (Coilcraft): no stock (2026-12-09) | L1 |
+| TL3342F160QG | C2886898 | BOOT / RESET buttons SW1, SW2 (E-Switch): no stock (2026-12-09), 4 needed | SW1,SW2 |
 
 ## Fitted by hand (through-hole connectors)
 
