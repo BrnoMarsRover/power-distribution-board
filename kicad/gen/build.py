@@ -246,8 +246,9 @@ CUSTOM = {
     "TPS2553": pinned_symbol(
         "TPS2553", 10.16, 7.62, [
             ("1", "IN", "power_in", -12.7, 2.54, 0), ("3", "EN", "input", -12.7, -2.54, 0),
-            ("6", "OUT", "power_out", 12.7, 2.54, 180), ("5", "~{FAULT}", "open_collector", 12.7, -2.54, 180),
-            ("2", "GND", "power_in", -5.08, -10.16, 90), ("4", "ILIM", "passive", 5.08, -10.16, 90)],
+            ("6", "OUT", "power_out", 12.7, 2.54, 180), ("4", "~{FAULT}", "open_collector", 12.7, -2.54, 180),
+            ("2", "GND", "power_in", -5.08, -10.16, 90), ("5", "ILIM", "passive", 5.08, -10.16, 90)],
+        # SOT-23 (DBV) pinout per SLVS841 Table 5-1: 4 = FAULT, 5 = ILIM (the WSON has them the other way round).
         footprint="Package_TO_SOT_SMD:SOT-23-6",
         datasheet="https://www.ti.com/lit/ds/symlink/tps2553.pdf",
         desc="Current-limited load switch, 75 mA-1.7 A set by ILIM, EN active high, SOT-23-6 (DBV)"),
@@ -1902,7 +1903,7 @@ def sheet_mcu():
     xs, ys = 304.8, 142.24
     lab("+5V_LOGIC", (xs, ys), 180)
     us = fixed(sh.add("PowerBoard_rev3:TPS2553", "U", "TPS2553DBVR", "Package_TO_SOT_SMD:SOT-23-6",
-                      {1: "+5V_LOGIC", 3: "+5V_LOGIC", 6: "5V_EXT", 5: None, 2: "GND", 4: "L:ILIM_EXT"},
+                      {1: "+5V_LOGIC", 3: "+5V_LOGIC", 6: "5V_EXT", 4: None, 2: "GND", 5: "L:ILIM_EXT"},
                       fields={"MPN": "TPS2553DBVR"}), "U23")
     at_pin(us, "1", (xs + 15.24, ys))
     W((xs, ys), PIN(us, "1"))
@@ -1910,8 +1911,8 @@ def sheet_mcu():
     fixed(hang(sh, C(sh, 100e-9, "+5V_LOGIC", "GND", volt=16, rot=0), (xs + 5.08, ys)), "C140")
     gnd(PIN(us, "2"))
     ri = fixed(R(sh, 150e3, "L:ILIM_EXT", "GND", rot=0), "R188")
-    at_pin(ri, 1, (PIN(us, "4")[0], PIN(us, "4")[1] + 5.08))
-    W(PIN(us, "4"), PIN(ri, 1))
+    at_pin(ri, 1, (PIN(us, "5")[0], PIN(us, "5")[1] + 5.08))
+    W(PIN(us, "5"), PIN(ri, 1))
     gnd(PIN(ri, 2))
     xo = PIN(us, "6")[0]
     W(PIN(us, "6"), (xo + 17.78, ys))

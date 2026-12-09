@@ -2590,10 +2590,10 @@
 						)
 					)
 				)
-				(pin passive line
-					(at 5.08 -10.16 90)
+				(pin open_collector line
+					(at 12.7 -2.54 180)
 					(length 2.54)
-					(name "ILIM"
+					(name "~{FAULT}"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -2608,10 +2608,10 @@
 						)
 					)
 				)
-				(pin open_collector line
-					(at 12.7 -2.54 180)
+				(pin passive line
+					(at 5.08 -10.16 90)
 					(length 2.54)
-					(name "~{FAULT}"
+					(name "ILIM"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -5025,7 +5025,7 @@
 	)
 	(no_connect
 		(at 345.44 147.32)
-		(uuid "cbd75c4d-49db-5120-b5b0-91fb596c2659")
+		(uuid "7a88b874-9b5e-51bd-9130-979cbb205aa9")
 	)
 	(no_connect
 		(at 335.28 215.9)
@@ -12396,14 +12396,14 @@
 		(pin "6"
 			(uuid "f938cf69-0dd1-5dd4-9c1d-805698157951")
 		)
-		(pin "5"
-			(uuid "df8ef808-b8c4-521a-8b0f-3136a519fea0")
+		(pin "4"
+			(uuid "9ff901d9-fee8-5e86-ad02-f034af385aa0")
 		)
 		(pin "2"
 			(uuid "f9042335-80d8-51f8-b180-f57ddf3a64c9")
 		)
-		(pin "4"
-			(uuid "9ff901d9-fee8-5e86-ad02-f034af385aa0")
+		(pin "5"
+			(uuid "df8ef808-b8c4-521a-8b0f-3136a519fea0")
 		)
 		(instances
 			(project "PowerBoard_rev3"
