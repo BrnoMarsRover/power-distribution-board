@@ -1035,7 +1035,7 @@ the three lines reach the transceiver side by side in its pin order, without cro
   switched to GND by Q27 (AO3400A, specified at 2.5 V gate drive; a 2N7002 until the 2026-12-09 review) from GPIO15 (BTN_LED). R187 (100 k) keeps it off through reset. Dim it with LEDC
   PWM (1–5 kHz). It can blink while a soft power-off waits for the Jetson.
 - **5V_EXT:** both run from a **TPS2553DBVR** (U23) off +5V_LOGIC: R188 = 150 k on ILIM sets about 180 mA
-  (I_OS ≈ 23 850 / R_ILIM^0.977, R in kΩ). Normal load is about 25 mA (LED about 20 mA, display a few mA), so a
+  (SLVS841 eqs. 1-3: about 179 mA nominal, 155-207 mA min-max at 150 k). Normal load is about 25 mA (LED about 20 mA, display a few mA), so a
   short in either panel cable is capped at about 180 mA (at most about 207 mA over tolerance) and +5V_LOGIC (the
   ESP32's supply) stays up. EN is tied to IN; FAULT (pin 4) is not used. **SOT-23 pinout: 4 = FAULT, 5 = ILIM**
   (SLVS841 Table 5-1; the WSON is the other way round; the symbol had them swapped until the 2026-12-09 review).
