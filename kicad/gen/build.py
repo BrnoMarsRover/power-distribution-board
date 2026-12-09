@@ -709,7 +709,7 @@ FP = dict(
     BTN="Button_Switch_SMD:SW_SPST_TL3342",
     ESP="PowerBoard_rev3:ESP32-S3-WROOM-1U_HandSolder",
     SSOP8="Package_SO:SSOP-8_2.95x2.8mm_P0.65mm",
-    VSSOP8="Package_SO:VSSOP-8_2.3x2mm_P0.5mm",
+    TSSOP8="Package_SO:TSSOP-8_3x3mm_P0.65mm",
     SOT23_5="Package_TO_SOT_SMD:SOT-23-5",
     L12="Inductor_SMD:L_12x12mm_H6mm",
     L6="Inductor_SMD:L_6.3x6.3_H3",
@@ -2130,9 +2130,11 @@ def sheet_io():
             lab(net, (129.54, P(n)[1]), 0)
 
     # --- motor-switch latch: MOTOR_ARM clocks it, the switch loop clears it
-    F = sh.add("74xGxx:74AUP1G74", "U", "SN74LVC1G74DCUT", FP["VSSOP8"],
+    # Nexperia 74LVC1G74DP (TSSOP-8, 0.65 mm pitch, 0.25 mm between pads) since 2026-12-09, for PCBWay's 8/8 mil:
+    # the SN74LVC1G74DCUT's VSSOP-8 pads were 0.15 mm apart. Same pinout (pin 3 complement output, pin 5 true).
+    F = sh.add("74xGxx:74AUP1G74", "U", "74LVC1G74DP", FP["TSSOP8"],
                {1: "MOTOR_ARM", 2: "+3V3", 3: "MOTOR_KILL", 4: "GND", 5: None, 6: "L:CLR",
-                7: "+3V3", 8: "+3V3"}, fields={"MPN": "SN74LVC1G74DCUT"}, at=(152.4, 175.26))
+                7: "+3V3", 8: "+3V3"}, fields={"MPN": "74LVC1G74DP,125"}, at=(152.4, 175.26))
     F.label_at = {"Reference": (5.08, 13.97), "Value": (5.08, 16.51)}
     Q = lambda n: PIN(F, n)
     arm = P(17)
