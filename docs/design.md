@@ -1015,12 +1015,14 @@ the three lines reach the transceiver side by side in its pin order, without cro
 - **Power-button LED:** the button is a two-pole latching type (one pole for the BMS soft-start, one for PWR_BTN) with
   a ring LED, for example ONPOW's 19 mm anti-vandal LAS1 series. Buy the **5–6 V LED version**: its built-in resistor
   then gives full brightness from 5 V (a 12 V version would be dim). J37 pin 1 is the LED's + (5V_EXT), pin 2 its −,
-  switched to GND by Q27 (2N7002) from GPIO15 (BTN_LED). R187 (100 k) keeps it off through reset. Dim it with LEDC
+  switched to GND by Q27 (AO3400A, specified at 2.5 V gate drive; a 2N7002 until the 2026-12-09 review) from GPIO15 (BTN_LED). R187 (100 k) keeps it off through reset. Dim it with LEDC
   PWM (1–5 kHz). It can blink while a soft power-off waits for the Jetson.
 - **5V_EXT:** both run from a **TPS2553DBVR** (U23) off +5V_LOGIC: R188 = 150 k on ILIM sets about 180 mA
   (I_OS ≈ 23 850 / R_ILIM^0.977, R in kΩ). Normal load is about 25 mA (LED about 20 mA, display a few mA), so a
-  short in either panel cable is capped at 180 mA and +5V_LOGIC (the ESP32's supply) stays up. EN is tied to IN;
-  FAULT is not used. C140 100 nF in, C141 1 µF out.
+  short in either panel cable is capped at about 180 mA (at most about 207 mA over tolerance) and +5V_LOGIC (the
+  ESP32's supply) stays up. EN is tied to IN; FAULT (pin 4) is not used. **SOT-23 pinout: 4 = FAULT, 5 = ILIM**
+  (SLVS841 Table 5-1; the WSON is the other way round; the symbol had them swapped until the 2026-12-09 review).
+  C140 100 nF in, C141 1 µF out.
 - **Layout:** J40 sits in J38 / J36's old row. U23 and its parts are on the bottom side between J40 and J33, next
   to both loads; the display lines run on the top side from the resistors (left of the aux buck) into J40. J38
   moved to the top edge between the 12 V input (J6) and the 5 V input (J7): its loop to the PhotoMOS U22 is
@@ -1065,8 +1067,11 @@ the three lines reach the transceiver side by side in its pin order, without cro
   - ESP32-S3 with BLE: roughly 100–150 mA, with peaks (more if Wi-Fi is used).
   - CAN transceiver: tens of mA when dominant.
   - Everything else: well under 50 mA.
-  - Front-panel display and button LED (5V_EXT, section 6.8): about 25 mA, capped at 180 mA by U23 even into a
-    short. The worst case stays under 0.5 A.
+  - Front-panel display and button LED (5V_EXT, section 6.8): about 25 mA, capped by U23 at about 180 mA (207 mA
+    worst case) even into a short.
+  - Worst case on average current (a shorted panel cable, BLE busy, CAN dominant): about 0.48 A, at the buck's
+    guaranteed ~0.5 A (section 4.8). Radio transmit peaks (about 350 mA for microseconds to milliseconds) come out
+    of the output capacitors. Keep BLE transmit power at or below 9 dBm and do not use Wi-Fi without re-checking.
 - **Bring-up test (R1):** battery only, USB disconnected. 5 V and 3.3 V must be present and
   the ESP32 must boot.
 

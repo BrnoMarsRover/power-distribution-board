@@ -801,7 +801,7 @@ def CONN2(sh, value, fp, p1, p2, at=None, rot=0, mirror=False):
 # Part numbers for parts created without one. Passives come from mpn_passives.json, picked by
 # scratchpad tooling from Yageo RC (1 %) and Samsung / KEMET MLCC series, each checked in stock at Mouser.
 PASSIVE_MPN = json.loads((Path(__file__).parent / "mpn_passives.json").read_text())
-FIXED_MPN = {"MMBT3904": "MMBT3904LT1G", "2N7002": "2N7002LT1G"}
+FIXED_MPN = {"MMBT3904": "MMBT3904LT1G", "2N7002": "2N7002LT1G", "AO3400A": "AO3400A"}
 
 
 def auto_mpn(p):
@@ -1682,7 +1682,7 @@ ESP_PINS = {"1": "GND", "2": "+3V3", "3": "ESP_EN", "4": "I2C_SDA", "5": "I2C_SC
 
 def sheet_mcu():
     sh = Sheet("mcu", "ESP32-S3-WROOM-1U, USB, host UART, LEDs", [
-        "Pin map from docs/design.md section 6.6. Strapping pins IO0/3/45/46 are not used for I/O.",
+        "Pin map from docs/design.md section 6.6. Strapping pins IO0/45/46 are not used for I/O; IO3 is display MOSI (never burn STRAP_JTAG_SEL).",
         "Host UART1 (IO8 TX, IO17 RX) goes to the Jetson AGX Orin 40-pin header (pins 10 / 8, GND pin 6).",
         "USB-C is for flashing and debug only (built-in USB-Serial/JTAG). VBUS only feeds the logic OR in aux_power.",
         "N8 module variant (no octal PSRAM). u.FL antenna: route the cable out of the rover body.",
@@ -2187,11 +2187,13 @@ def sheet_io():
         lab(net, (50.8, PIN(jb, n_)[1]), 0)
     W(PIN(jb, 6), (45.72, PIN(jb, 6)[1]), (45.72, PIN(jb, 6)[1] + 2.54))
     gnd((45.72, PIN(jb, 6)[1] + 2.54))
-    # ring-LED driver: GPIO15 (BTN_LED, PWM for blinking) -> 2N7002 low side; 100k keeps it off during boot.
+    # ring-LED driver: GPIO15 (BTN_LED, PWM for blinking) -> AO3400A low side; 100k keeps it off during boot.
+    # AO3400A, not 2N7002 (2026-12-09 review): the 2N7002 is specified only from 4.5 V gate drive (VGS(th) up to
+    # 2.5 V), the AO3400A at 2.5 V (48 mOhm max), so 3.3 V drives the LED's ~20 mA fully on.
     # The LED's own series resistor sets its current: buy the 5-6 V LED version for full brightness at 5 V.
     xl, yl = 200.66, 236.22
     lab("BTN_LED", (xl, yl), 180)
-    ql = fixed(sh.add("Transistor_FET:2N7002", "Q", "2N7002", FP["SOT23"], {1: "BTN_LED", 2: "GND", 3: "L:BTN_LED_K"}),
+    ql = fixed(sh.add("Transistor_FET:AO3400A", "Q", "AO3400A", FP["SOT23"], {1: "BTN_LED", 2: "GND", 3: "L:BTN_LED_K"}),
                "Q27")
     at_pin(ql, 1, (xl + 15.24, yl))
     W((xl, yl), PIN(ql, 1))

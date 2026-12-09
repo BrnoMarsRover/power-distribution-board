@@ -4877,7 +4877,7 @@
 		)
 		(uuid "a145ddd0-0b2c-55e0-8c3e-2632b8159777")
 	)
-	(text "Pin map from docs/design.md section 6.6. Strapping pins IO0/3/45/46 are not used for I/O."
+	(text "Pin map from docs/design.md section 6.6. Strapping pins IO0/45/46 are not used for I/O; IO3 is display MOSI (never burn STRAP_JTAG_SEL)."
 		(exclude_from_sim no)
 		(at 20 24 0)
 		(effects
