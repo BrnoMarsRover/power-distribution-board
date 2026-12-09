@@ -7,7 +7,7 @@
 		(at 0 -0.5 0)
 		(unlocked yes)
 		(layer "F.SilkS")
-		(uuid "68b15b5b-375e-42f9-962f-ca7fb7531a95")
+		(uuid "a7ddba58-fda7-4f59-aaaa-b95c851aa875")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 		(at 0 1 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "7d5b1384-5b9c-46d3-940d-b56c459f551c")
+		(uuid "172abd33-92b1-46a3-a2f9-c6bf32e36d5b")
 		(effects
 			(font
 				(size 1 1)
@@ -32,7 +32,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "e69138c0-fd91-4cd3-bca6-c4f04c8741eb")
+		(uuid "12dc25ca-ee68-4c49-bc95-b917ccf3e9b3")
 		(effects
 			(font
 				(size 1 1)
@@ -45,7 +45,7 @@
 		(unlocked yes)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "810d4d70-9688-400e-9a3d-e285417b678f")
+		(uuid "df616534-cc96-451a-83a4-6492be64ee69")
 		(effects
 			(font
 				(size 1 1)
@@ -59,61 +59,61 @@
 		(start -4.9 -5)
 		(end -4.9 5)
 		(stroke
-			(width 0.1)
+			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "8438a802-4869-463c-9556-df1729bd1fdc")
+		(uuid "ec31c091-1a28-4de3-be44-865dc75e4700")
 	)
 	(fp_line
 		(start -4.9 -5)
 		(end 13.1 -5)
 		(stroke
-			(width 0.1)
+			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "59467fe6-5d4f-45ec-84e8-421525b25c79")
+		(uuid "4d730853-59e6-4c8c-8ac9-29effaf59d5d")
 	)
 	(fp_line
 		(start -4.9 5)
 		(end 13.1 5)
 		(stroke
-			(width 0.1)
+			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "9441da8b-94b3-4ec4-80fd-8b1f49ac3543")
+		(uuid "d330e38e-2639-4e56-a7aa-336c147ed7ab")
 	)
 	(fp_line
 		(start 13.1 -5)
 		(end 15.9 -2.65)
 		(stroke
-			(width 0.1)
+			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "9aa4d619-2360-4d8c-9dea-d2e748d2f39f")
+		(uuid "9833d5b9-c429-416e-bddc-09a08b99e970")
 	)
 	(fp_line
 		(start 13.1 5)
 		(end 15.9 2.65)
 		(stroke
-			(width 0.1)
+			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "3924afeb-b5cf-471d-8746-f2191e72da5a")
+		(uuid "87c66e61-dfe1-4285-9f17-bfc4bc713ea6")
 	)
 	(fp_line
 		(start 15.9 2.65)
 		(end 15.9 -2.65)
 		(stroke
-			(width 0.1)
+			(width 0.15)
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "d0b2ed6c-b8f8-4405-8189-ed5af89b2696")
+		(uuid "f906033c-b90d-4cd3-8136-963191843e74")
 	)
 	(fp_rect
 		(start -5.45 -5.55)
@@ -124,13 +124,13 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "ced970b6-9531-418c-b689-32866b209d0f")
+		(uuid "4f77084f-2f0e-44eb-86f1-f4be455a2596")
 	)
 	(fp_text user "${REFERENCE}"
 		(at 0 2.5 0)
 		(unlocked yes)
 		(layer "F.Fab")
-		(uuid "046c9fe8-b1e8-41e0-a881-42f5d94e0c64")
+		(uuid "0a50cbff-0d12-43a8-bc7d-4785b4db9339")
 		(effects
 			(font
 				(size 1 1)
@@ -144,7 +144,7 @@
 		(drill 6)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "dd4f5569-6b88-4900-994c-a14c627b37a2")
+		(uuid "9b067a56-1e62-4f0d-9f79-a93078884191")
 	)
 	(pad "2" thru_hole circle
 		(at 11 0)
@@ -152,7 +152,7 @@
 		(drill 6)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "9d9d3deb-7b84-4a02-8fef-0de583f8d589")
+		(uuid "e4dcd5ee-d1e5-48a6-9a22-1d1d2614b32e")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/ext/SamacSys_Parts.3dshapes/XT90PB-M.stp"

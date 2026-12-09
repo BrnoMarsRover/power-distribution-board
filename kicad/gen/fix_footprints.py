@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Footprint fixes for layout (run with KiCad's Python; idempotent):
 - XT90PB-F/M and DEANS-T (copied from rev2): add an F.CrtYd rectangle 0.5 mm around the part,
-  reference text 0.15 mm thick (JLC silkscreen minimum).
+  reference text and silk outlines 0.15 mm thick (JLC silkscreen minimum; the outlines were 0.10 mm until 2026-12-09).
 - ESP32-S3-WROOM-1U_HandSolder: the stock footprint's twelve 0.2 mm thermal vias (below JLC's 0.3 mm
   standard drill) become one 1.2 mm plated hole, so the ground pad can be soldered from the back.
 - USB_C_Receptacle_GCT_USB4105-GF-A_2oz: the stock USB4105 footprint with its four shell-leg pads
@@ -52,6 +52,9 @@ for name in ("XT90PB-F", "XT90PB-M", "DEANS-T"):
     fp.Add(r)
     for f in (fp.Reference(), fp.Value()):
         f.SetTextThickness(max(f.GetTextThickness(), MM(0.15)))
+    for item in fp.GraphicalItems():
+        if item.GetLayer() == pcbnew.F_SilkS and item.GetClass() == "PCB_SHAPE" and item.GetWidth() < MM(0.15):
+            item.SetWidth(MM(0.15))
     IO.FootprintSave(str(LIB), fp)
     print(name, "courtyard", round(pcbnew.ToMM(bb.GetWidth()) + 1, 2), "x", round(pcbnew.ToMM(bb.GetHeight()) + 1, 2))
 
