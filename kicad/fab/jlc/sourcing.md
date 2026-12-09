@@ -2,6 +2,30 @@
 
 132 BOM lines, 402 placed parts per board (88 top, 314 bottom).
 
+## Order form
+
+Upload `gerbers.zip` for the board; then, under PCB Assembly, `bom_jlc.csv` and `cpl_jlc.csv`.
+
+| Field | Value |
+|---|---|
+| Layers | 4 (L1 GTL, L2 G1 = GND plane, L3 G2 = PWR, L4 GBL) |
+| Size | 150 x 150 mm |
+| PCB qty | 5 |
+| Thickness | 1.6 mm |
+| Outer copper | 2 oz |
+| Inner copper | 0.5 oz (1 oz if offered: halves the GND plane's loss) |
+| Impedance control / stackup | none needed; take the stackup the form offers for 2 oz outer |
+| Via covering | Tented |
+| Min via hole / diameter | 0.4 mm / 0.9 mm (the smallest holes on the board) |
+| Surface finish | HASL lead-free (ENIG if cheap: 0.5 mm-pitch parts and the ESP32 module) |
+| Remove order number | as you like (there is no free spot marked for it) |
+| PCB Assembly | Both sides; Standard PCBA; assemble 2 of the 5 |
+| Tooling holes | Added by JLC |
+
+Spacing: 2 oz outer copper is 8/8 mil at JLC. The smallest copper gaps are 0.200 mm (7.9 mil), at the 0.5 mm-pitch parts (TPS48111 U2-U6, INA228 U1, USB-C J32) and a few routed spots; nothing is closer. If the DFM check flags them, ask JLC to accept 0.20 mm.
+
+After the CPL upload, check every polarized part (diodes, electrolytics, ICs) in JLC's placement preview: the rotations come from KiCad's footprints.
+
 ## Substituted (no stock under the original code)
 
 | Original MPN | Ordered | LCSC | Why | Parts |
