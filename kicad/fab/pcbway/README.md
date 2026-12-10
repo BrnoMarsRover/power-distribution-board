@@ -44,5 +44,5 @@ Remarks for the order:
   listed MPN if it is not in stock. Anything else needs our confirmation.
 - U13 (ESP32-S3 module): its footprint has a 1.2 mm plated hole in the middle of the GND pad (for hand soldering);
   solder paste may wick into it. Reflow the module normally; no extra solder is needed there.
-- Centroid X/Y are the centres of each part's pads, in mm, in the Gerber coordinates. Rotations follow KiCad's
+- Centroid X/Y are the centres of each part's body (its fab-layer outline), in mm, in the Gerber coordinates. Rotations follow KiCad's
   footprint orientation: please check polarized parts against the assembly drawings and confirm with us.

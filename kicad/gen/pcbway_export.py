@@ -5,7 +5,7 @@ in PCBWay's formats. Writes kicad/fab/pcbway/:
   gerbers.zip              Gerbers with Protel extensions (GTL/G1/G2/GBL, ...) + Excellon drill (PTH / NPTH)
   bom_pcbway.xlsx          turnkey BOM: one line per part, manufacturer + MPN (PCBWay buys them), the JLC order's
                            equivalent as an approved alternative; sheet 2 lists what is NOT assembled
-  centroid_pcbway.csv      Designator, Value, Package, Mid X, Mid Y, Rotation, Layer (the parts' pad centres, mm)
+  centroid_pcbway.csv      Designator, Value, Package, Mid X, Mid Y, Rotation, Layer (the parts' body centres, mm)
   assembly_top.pdf         fab layer + outline, reference designators (polarity / pin 1 marks for the assembler)
   assembly_bottom.pdf      the same for the bottom side, mirrored (seen from below)
   README.md                the settings to enter in PCBWay's quote form
@@ -223,7 +223,7 @@ Remarks for the order:
   listed MPN if it is not in stock. Anything else needs our confirmation.
 - U13 (ESP32-S3 module): its footprint has a 1.2 mm plated hole in the middle of the GND pad (for hand soldering);
   solder paste may wick into it. Reflow the module normally; no extra solder is needed there.
-- Centroid X/Y are the centres of each part's pads, in mm, in the Gerber coordinates. Rotations follow KiCad's
+- Centroid X/Y are the centres of each part's body (its fab-layer outline), in mm, in the Gerber coordinates. Rotations follow KiCad's
   footprint orientation: please check polarized parts against the assembly drawings and confirm with us.
 """
     if missing:

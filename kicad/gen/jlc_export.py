@@ -13,7 +13,7 @@ rating). JLC places at least its minimum quantity of a part (often 20) whatever 
 max(minimum, boards x per-board quantity) in stock.
 Left out of the assembly: parts with MPN "none: ..." (PCB pads, solder jumpers, wire bridges) and the Deans T
 connectors (no LCSC stock) and the other through-hole connectors (HAND_FIT_KEEP: the SMD ones stay), all fitted by
-hand. CPL positions are the centres of the parts' pads (KiCad's origin is pin 1 on many connectors). Rotations follow
+hand. CPL positions are the parts' body centres (fab outline; KiCad's origin is pin 1 on many connectors). Rotations follow
 KiCad's footprint orientation: check polarized parts in JLC's placement preview before paying.
 
     python3 kicad/gen/jlc_export.py
@@ -92,8 +92,11 @@ def refs(s):
 
 
 def pad_centres():
-    """ref -> (dx, dy): the centre of the part's pads' bounding box minus its KiCad origin, board mm, y down. JLC
-    places a part by its body centre; many KiCad connectors (and the D2PAK) have their origin on pin 1."""
+    """ref -> (dx, dy): the part's body centre minus its KiCad origin, board mm, y down. JLC and PCBWay place a part
+    by its body centre. The body is the footprint's fab-layer outline (KiCad draws the real package there); without
+    one, the centre of the pads' bounding box. (Until 2026-12-10 always the pads: right for the connectors and radial
+    caps whose origin is pin 1, but 0.5 mm off on the Kelvin shunts, whose sense pads sit to one side, 0.47 mm on the
+    ESP32 module, 1.3 mm on the USB-C and 2 mm on the CLIK-Mate headers.)"""
     import pcbnew
     b = pcbnew.LoadBoard(str(BOARD))
     out = {}
@@ -101,10 +104,18 @@ def pad_centres():
         ps = list(f.Pads())
         if not ps:
             continue
-        xs = [p.GetPosition().x for p in ps]
-        ys = [p.GetPosition().y for p in ps]
-        out[f.GetReference()] = (pcbnew.ToMM((min(xs) + max(xs)) / 2 - f.GetPosition().x),
-                                 pcbnew.ToMM((min(ys) + max(ys)) / 2 - f.GetPosition().y))
+        fab = pcbnew.B_Fab if f.IsFlipped() else pcbnew.F_Fab
+        body = [g for g in f.GraphicalItems() if g.GetLayer() == fab and g.Type() not in (pcbnew.PCB_TEXT_T, pcbnew.PCB_FIELD_T)]
+        if body:
+            bb = body[0].GetBoundingBox()
+            for g in body[1:]:
+                bb.Merge(g.GetBoundingBox())
+            cx, cy = bb.GetCenter().x, bb.GetCenter().y
+        else:
+            xs = [p.GetPosition().x for p in ps]
+            ys = [p.GetPosition().y for p in ps]
+            cx, cy = (min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2
+        out[f.GetReference()] = (pcbnew.ToMM(cx - f.GetPosition().x), pcbnew.ToMM(cy - f.GetPosition().y))
     return out
 
 
