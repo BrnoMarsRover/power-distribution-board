@@ -8,7 +8,7 @@
 	(property "Reference" "REF**"
 		(at 0 3 0)
 		(layer "F.SilkS")
-		(uuid "8fcc3b4f-4288-4911-bf37-43bc2f84f718")
+		(uuid "3fbd9233-57d3-4757-96c5-c44d467dddc5")
 		(effects
 			(font
 				(size 1 1)
@@ -19,7 +19,7 @@
 	(property "Value" "CSS2H-2512"
 		(at 0 4.5 0)
 		(layer "F.Fab")
-		(uuid "3feb1893-bc53-4e40-91ae-8a61b696b36c")
+		(uuid "65400ae3-6650-466c-9f3a-ed18798c2fc4")
 		(effects
 			(font
 				(size 1 1)
@@ -31,7 +31,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "16474b7d-5a4f-40aa-bcc7-bc8742438c96")
+		(uuid "dc3716ea-2ff9-416b-b6e1-c532d3dc7232")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -42,7 +42,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "e4e3671e-2485-4a6b-baea-0b51adcb4fad")
+		(uuid "6f914801-15ab-42a0-8091-17d67eb8736c")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -54,7 +54,7 @@
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_poly
 		(pts
-			(xy -1.7 -0.19) (xy -0.71 -0.19) (xy -0.71 -3.24) (xy -0.31 -3.24) (xy -0.31 0.19) (xy -1.7 0.19)
+			(xy -1.7 -0.19) (xy -0.71 -0.19) (xy -0.71 -0.7) (xy -0.31 -0.7) (xy -0.31 0.19) (xy -1.7 0.19)
 		)
 		(stroke
 			(width 0)
@@ -62,11 +62,11 @@
 		)
 		(fill yes)
 		(layer "F.Cu")
-		(uuid "03c65c44-ab7b-44e4-91fb-583f2a091717")
+		(uuid "b8412106-0ed3-4dd3-bbb6-a4516575a15b")
 	)
 	(fp_poly
 		(pts
-			(xy 1.7 -0.19) (xy 0.71 -0.19) (xy 0.71 -3.24) (xy 0.31 -3.24) (xy 0.31 0.19) (xy 1.7 0.19)
+			(xy 1.7 -0.19) (xy 0.71 -0.19) (xy 0.71 -1) (xy 0.31 -1) (xy 0.31 0.19) (xy 1.7 0.19)
 		)
 		(stroke
 			(width 0)
@@ -74,7 +74,7 @@
 		)
 		(fill yes)
 		(layer "F.Cu")
-		(uuid "cc85bf9f-0406-4391-a8fa-9b586e73eace")
+		(uuid "8b27a1a3-6094-4cb4-80fd-aebc9e4cdf36")
 	)
 	(fp_line
 		(start -1.5 1.95)
@@ -84,7 +84,7 @@
 			(type default)
 		)
 		(layer "F.SilkS")
-		(uuid "ba15a1fc-a263-4e61-948f-04fbc78db7f9")
+		(uuid "e0ee6f95-15b3-4d20-886c-18f6e7406f9f")
 	)
 	(fp_rect
 		(start -3.75 -3.5)
@@ -95,7 +95,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "79837a87-ffbc-4998-b429-b9fdb478f3da")
+		(uuid "cc487722-ab23-487d-aac9-85efad78ab48")
 	)
 	(fp_rect
 		(start -3.175 -1.525)
@@ -106,31 +106,61 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "9086ecd4-accb-44e3-8e98-fea87df8abd0")
+		(uuid "2c2d2c35-dae2-4e9c-8440-c6b1a1134fa9")
 	)
 	(pad "1" smd rect
 		(at -2.6 0)
 		(size 1.8 3.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "06deabbc-22a7-48d8-8bfd-245357bbacbc")
+		(uuid "554babae-4c99-420b-9229-592bacaf7800")
 	)
 	(pad "2" smd rect
-		(at -0.51 -2.94)
+		(at -0.51 -1)
 		(size 0.4 0.6)
 		(layers "F.Cu")
-		(uuid "72c1040e-5d9a-4948-b2c3-63f564a6c52c")
+		(uuid "d080ef90-636c-452d-9ee4-307f8b19a61c")
 	)
 	(pad "3" smd rect
-		(at 0.51 -2.94)
+		(at 0.51 -1)
 		(size 0.4 0.6)
 		(layers "F.Cu")
-		(uuid "1d4670fe-510e-42af-bd13-91629bf5b677")
+		(uuid "641c6094-467a-4ff4-a87a-f63aaedfc9e4")
 	)
 	(pad "4" smd rect
 		(at 2.6 0)
 		(size 1.8 3.4)
 		(layers "F.Cu" "F.Mask" "F.Paste")
-		(uuid "4612eaa9-e211-42d1-835b-071f98d3c005")
+		(uuid "4611beb8-9bdf-4749-8dbb-46c594208046")
+	)
+	(zone
+		(layer "F.Cu")
+		(uuid "690ce085-e963-44a0-9d8d-ce8bb9c937f6")
+		(hatch edge 0.5)
+		(connect_pads
+			(clearance 0)
+		)
+		(min_thickness 0.25)
+		(keepout
+			(tracks allowed)
+			(vias allowed)
+			(pads allowed)
+			(copperpour not_allowed)
+			(footprints allowed)
+		)
+		(placement
+			(enabled no)
+			(sheetname "")
+		)
+		(fill
+			(thermal_gap 0.5)
+			(thermal_bridge_width 0.5)
+			(island_removal_mode 0)
+		)
+		(polygon
+			(pts
+				(xy -3.5 -3.25) (xy -3.5 1.7) (xy 3.5 1.7) (xy 3.5 -3.25)
+			)
+		)
 	)
 	(embedded_fonts no)
 	(model "${KICAD10_3DMODEL_DIR}/Resistor_SMD.3dshapes/R_2512_6332Metric.step"

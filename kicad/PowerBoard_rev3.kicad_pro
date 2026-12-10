@@ -181,6 +181,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -192,6 +193,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -203,6 +205,7 @@
         {
           "td_allow_use_two_tracks": true,
           "td_curve_segcount": 0,
+          "td_enabled": false,
           "td_height_ratio": 1.0,
           "td_length_ratio": 0.5,
           "td_maxheight": 2.0,
@@ -275,7 +278,7 @@
       "internal_id": "",
       "mfg": "",
       "mpn": "",
-      "sch_revision": ""
+      "sch_revision": "3.0"
     },
     "layer_pairs": [],
     "layer_presets": [],
@@ -647,8 +650,8 @@
     "meta": {
       "version": 5
     },
-    "net_colors": null,
-    "netclass_assignments": null,
+    "net_colors": {},
+    "netclass_assignments": {},
     "netclass_patterns": [
       {
         "netclass": "HV_Bus",
@@ -894,7 +897,7 @@
       {
         "filename": "PowerBoard_rev3.kicad_sch",
         "name": "PowerBoard_rev3",
-        "uuid": "00000000-0000-0000-0000-000000000000"
+        "uuid": "516ab0ea-2d5a-54c1-908c-ca4e966c6d14"
       }
     ],
     "used_designators": "",
@@ -903,7 +906,7 @@
   "sheets": [
     [
       "516ab0ea-2d5a-54c1-908c-ca4e966c6d14",
-      "Root"
+      "PowerBoard_rev3"
     ],
     [
       "9e11462f-5137-5894-a3ed-fbdfe3cafb63",
@@ -911,11 +914,11 @@
     ],
     [
       "5276bed9-282c-5133-a909-670f1f800c18",
-      "42 V drive group eFuse (4 x XT90, EPOS4)"
+      "42 V drive group eFuse (3 x XT90, EPOS4)"
     ],
     [
       "51cc0ad9-0002-5479-8064-e81411f6b82b",
-      "42 V converter-feed group eFuse (4 x XT90)"
+      "42 V converter-feed group eFuse (2 x XT90)"
     ],
     [
       "ad3e9c8f-2c78-5227-b829-cbd4bc4ef282",
@@ -930,8 +933,8 @@
       "5 V rail eFuse"
     ],
     [
-      "63aa7a47-427f-5849-b294-7eba9b598769",
-      "54 V supply eFuse (input of the LM5122 boost)"
+      "7ea6b5eb-b8d9-59c7-a905-2ed248e0ec95",
+      "Brake chopper on the drive output (EPOS4 braking energy)"
     ],
     [
       "fbaa1c03-ea4c-5d10-9beb-3af8a9702fdb",
@@ -955,7 +958,7 @@
     ],
     [
       "a49d71e0-df6f-5957-a2f8-e887a3c1578b",
-      "Switch control (TCA9535), measurement (ADC128D818 x2), E-STO"
+      "Switch control (TCA9535), measurement (ADC128D818 x2), motor"
     ]
   ],
   "text_variables": {
