@@ -42,9 +42,9 @@ D2PAK MOSFETs with pre-charge, a current limit, latch-off and current monitoring
 |------|----------|---------|----------------|------|
 | 42 V drive | battery bus | 3 × XT90 (EPOS4 drives), brake resistor XT60 | 30 A | 60.7 A / 1.1 s |
 | 42 V converters | battery bus | 2 × XT90 converter feeds, on-board 54 V boost | 30 A | 30.4 A / 0.5 s |
-| 24 V | 300 W converter | 6 × Deans T | 10 A | 11.1 A / 0.5 s |
-| 12 V | 150 W converter | 6 × XT60 | 10 A | 11.1 A / 0.5 s |
-| 5 V | 150 W converter | 6 × XT30 | 15 A | 16.6 A / 0.5 s |
+| 24 V | 360 W converter (AMPUL AM6332) | 6 × Deans T | 10 A | 11.1 A / 0.5 s |
+| 12 V | 120 W converter (AMPUL AM3290) | 6 × XT60 | 10 A | 11.1 A / 0.5 s |
+| 5 V | 50 W converter (AMPUL AM9348), 10 A | 6 × XT30 | 15 A | 16.6 A / 0.5 s |
 
 - **54 V, 100 W boost** (LM5122) for the Zyxel XMG-105HP PoE switch, behind a 3 A fuse.
 - **Brake chopper:** clamps the 42 V drive bus at 45-47.5 V into an off-board resistor
