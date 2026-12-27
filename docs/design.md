@@ -1566,6 +1566,8 @@ the three lines reach the transceiver side by side in its pin order, without cro
   - "ALL CONNECTORS: + LEFT − RIGHT", "BRAKE RESISTOR", "54V ZYXEL".
   - Every control connector named; "ON" beside each rail LED; "BYPASS" on every bridge.
   - On the top: rev2's BMR rover logo with "POWER BOARD" and the revision under it.
+    Beside it the EasyEDA and JLCPCB logos, 20 mm wide (2026-12-27, for the sponsorship; `gen/sponsor_logos.py`).
+    The PCBWay order files leave these two out.
   - On the bottom: every test pad's net name beside it.
   - Reference designators are on the fab (assembly) layers only, to keep the silkscreen
     readable. Hand assembly uses the interactive BOM or the fab drawing.

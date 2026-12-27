@@ -16,7 +16,7 @@ hand (jlc_export.hand_fit), as are the "none: ..." items (PCB pads, solder jumpe
 
     python3 kicad/gen/pcbway_export.py
 """
-import csv, json, re, subprocess, zipfile
+import csv, json, re, shutil, subprocess, tempfile, zipfile
 from pathlib import Path
 
 import jlc_export as je
@@ -72,10 +72,17 @@ def main():
     for f in tmp.glob("*"):
         f.unlink()
     run = lambda *a: subprocess.run(a, check=True, capture_output=True, text=True)
-    # Gerbers (Protel extensions: PCBWay's viewer assigns the layers by them) + drill
+    # Gerbers (Protel extensions: PCBWay's viewer assigns the layers by them) + drill; without the EasyEDA and JLCPCB
+    # logos (sponsor_logos.py): they are PCBWay's competitors
+    # The project file goes along: ${REV} in the title comes from it.
+    bare = Path(tempfile.mkdtemp())
+    shutil.copy(je.BOARD.with_suffix(".kicad_pro"), bare)
+    plain = bare / je.BOARD.name
+    plain.write_text(re.sub(r'\t\(footprint "PowerBoard_rev3:(?:EasyEDA|JLCPCB)_Logo"\n.*?\n\t\)\n', "", je.BOARD.read_text(), flags=re.S))
     run("kicad-cli", "pcb", "export", "gerbers", "--layers",
         "F.Cu,In1.Cu,In2.Cu,B.Cu,F.Paste,B.Paste,F.Silkscreen,B.Silkscreen,F.Mask,B.Mask,Edge.Cuts",
-        "-o", str(tmp) + "/", str(je.BOARD))
+        "-o", str(tmp) + "/", str(plain))
+    shutil.rmtree(bare)
     run("kicad-cli", "pcb", "export", "drill", "--format", "excellon", "--excellon-units", "mm",
         "--excellon-separate-th", "--generate-map", "--map-format", "gerberx2", "-o", str(tmp) + "/", str(je.BOARD))
     with zipfile.ZipFile(OUT / "gerbers.zip", "w", zipfile.ZIP_DEFLATED) as z:
