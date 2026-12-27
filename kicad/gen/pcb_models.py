@@ -18,6 +18,7 @@ import pcbnew
 PROJ = "kicad"
 LIB = f"{PROJ}/PowerBoard_rev3.pretty"
 EXT = "${KIPRJMOD}/ext/SamacSys_Parts.3dshapes"
+BOX = "${KIPRJMOD}/ext/BMR.3dshapes"                 # simple bodies written by step_boxes.py
 K3D = "${KICAD10_3DMODEL_DIR}"
 K3D_PATH = "/usr/share/kicad/3dmodels"
 
@@ -33,6 +34,7 @@ LIB_MODELS = {
                              (1, 5.1 / 4.039, 1)),
     "Fuse_Bourns_MF-R300_P5.08mm": (f"{K3D}/Capacitor_THT.3dshapes/C_Disc_D7.5mm_W2.5mm_P5.00mm.step", (0, 0, 0),
                                     (0, 0, 0), (5.08 / 5.0, 1, 1)),
+    "USB_C_Receptacle_G-Switch_GT-USB-7051A_2oz": (f"{BOX}/USB_C_GT-USB-7051A.step", (0, 0, 0), (0, 0, 0), (1, 1, 1)),
     "ESP32-S3-WROOM-1U_HandSolder": (f"{K3D}/RF_Module.3dshapes/ESP32-WROOM-32U.step", (0, 0, 0), (0, 0, 0), (1, 1, 1)),
 }
 # missing library model (file name) -> replacement
@@ -42,19 +44,19 @@ REPLACE = {
     "Molex_CLIK-Mate_502585-0470_1x04-1MP_P1.50mm_Horizontal.step":
         (f"{K3D}/Connector_Molex.3dshapes/Molex_PicoBlade_53261-0471_1x04-1MP_P1.25mm_Horizontal.step",
          (0, 0, 0), (0, 0, 0), (1.5 / 1.25, 1, 1)),
-    "Fuse_2920_7451Metric.step": (f"{K3D}/Resistor_SMD.3dshapes/R_2816_7142Metric.step", (0, 0, 0), (0, 0, 0),
-                                  (7.45 / 7.1, 5.45 / 4.2, 1)),
+    "Fuse_2920_7451Metric.step": (f"{BOX}/PTC_2920.step", (0, 0, 0), (0, 0, 0), (1, 1, 1)),
+    "Fuse_1812_4532Metric.step": (f"{BOX}/PTC_1812.step", (0, 0, 0), (0, 0, 0), (1, 1, 1)),
+    "Fuseholder_Littelfuse_Nano2_154x.step": (f"{BOX}/Fuseholder_Littelfuse_154.step", (0, 0, 0), (0, 0, 0), (1, 1, 1)),
     "HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm_Mask2.96x2.96mm.step":
         (f"{K3D}/Package_SO.3dshapes/HTSSOP-20-1EP_4.4x6.5mm_P0.65mm_EP3.4x6.5mm.step", (0, 0, 0), (0, 0, 0), (1, 1, 1)),
-    "TestPoint_Keystone_5015_Micro_Mini.step":                       # 3.4 x 1.8 mm SMD clip point
-        (f"{K3D}/Fuse.3dshapes/Fuse_1206_3216Metric.step", (0, 0, 0), (0, 0, 0), (3.43 / 3.2, 1.78 / 1.6, 1.4)),
+    "TestPoint_Keystone_5015_Micro_Mini.step": (f"{BOX}/TestPoint_Keystone_5015.step", (0, 0, 0), (0, 0, 0), (1, 1, 1)),
     "SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.3mm.step":
         (f"{K3D}/Package_SO.3dshapes/SOIC-8-1EP_3.9x4.9mm_P1.27mm_EP2.41x3.81mm.step", (0, 0, 0), (0, 0, 0), (1, 1, 1)),
 }
 # the male STEP shares the female's axes but sits 7 mm higher in its own frame (measured from its points)
 MALE_DEANS = (f"{EXT}/T-Plug male - W.S Deans Co. Est. 1957.step", (-0.7, 0, 4), (90, 180, 90), (1, 1, 1))
 STAND_IN = ("CSS2H (2512 body)", "VSSOP-19 (stretched MSOP-16)", "ESP32-S3-WROOM-1U (WROOM-32U body)",
-            "CLIK-Mate (stretched PicoBlade)", "2920 PTC (scaled 2816)", "Keystone 5015 (scaled 1206 body)")
+            "simple boxes: 2920 and 1812 PTC, 154 fuse holder, Keystone 5015, USB-C GT-USB-7051A")
 
 
 def model(spec):
