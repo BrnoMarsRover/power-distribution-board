@@ -52,9 +52,8 @@ D2PAK MOSFETs with pre-charge, a current limit, latch-off and current monitoring
 - **Over-voltage cut-off** on the 24, 12 and 5 V rails: a converter that fails short cannot
   hold the battery voltage on the outputs.
 - **Motor switch:** the rear-panel switch cuts the drive rail in hardware.
-- **Per-output PTCs** on every 24 / 12 / 5 V output. Their footprints are on the
-  board but they are not fitted at assembly; they will be sized once the loads are
-  known.
+- **Per-output PTCs** on every 24 / 12 / 5 V output. 3 A types are
+  fitted; an output that needs more gets a larger one.
 - **Controller:** ESP32-S3-WROOM-1U (external antenna) for BLE Xbox controllers, a
   UART link to the Jetson AGX Orin, CAN (TCAN1044) to the motor drives, and USB-C
   for flashing.
@@ -65,9 +64,10 @@ D2PAK MOSFETs with pre-charge, a current limit, latch-off and current monitoring
   the power button.
 
 **Ordering:** JLCPCB files are in `kicad/fab/jlc/` (Gerbers, BOM with LCSC
-numbers, CPL; regenerate with `kicad/gen/jlc_export.py`). PCBWay quote files are in
-`kicad/fab/pcbway/` with the quote-form values in its `README.md`. The through-hole
-connectors are fitted by hand.
+numbers, CPL; regenerate with `kicad/gen/jlc_export.py`, then
+`kicad/gen/placement_check.py` for the picture to hold beside JLCPCB's preview). PCBWay quote files are in
+`kicad/fab/pcbway/` with the quote-form values in its `README.md`. Everything is assembled
+except the 7 Deans T connectors.
 
 **The board is hand-maintained.** Do not run `kicad/gen/rebuild_layout.sh`: it
 rebuilds the layout from scratch and throws away the hand routing. Schematic changes

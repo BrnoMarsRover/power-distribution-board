@@ -11,10 +11,12 @@ LCSC numbers: gen/jlc_parts.json (looked up on jlcpcb.com by MPN, 2026-11-26), o
 looked-up code had too little stock (same part under another code, or an equivalent: same value, package and
 rating). JLC places at least its minimum quantity of a part (often 20) whatever the board count, so a line needs
 max(minimum, boards x per-board quantity) in stock.
-Left out of the assembly: parts with MPN "none: ..." (PCB pads, solder jumpers, wire bridges) and the Deans T
-connectors (no LCSC stock) and the other through-hole connectors (HAND_FIT_KEEP: the SMD ones stay), all fitted by
-hand. CPL positions are the parts' body centres (fab outline; KiCad's origin is pin 1 on many connectors). Rotations follow
-KiCad's footprint orientation: check polarized parts in JLC's placement preview before paying.
+Left out of the assembly: parts with MPN "none: ..." (PCB pads, solder jumpers, wire bridges) and with them the Deans T
+connectors (not sold by LCSC). All other connectors are soldered by JLC since 2026-12-27 (HAND_FIT is empty).
+CPL positions are the middle of the parts' pads, which is where JLC's own footprints have their origin; see centres().
+Rotations (2026-12-27): JLC turns ITS OWN library footprint, whose zero differs from KiCad's and even between parts in the
+same package, and it counts a bottom-side part as seen from below. jlc_rotation.json holds, per LCSC code, the turn from
+KiCad's footprint to JLC's (degrees, counter-clockwise, 0 = the same); see jlc_angle().
 
     python3 kicad/gen/jlc_export.py
 """
@@ -63,10 +65,18 @@ SUBSTITUTE = {
     # added 2026-12-08 (fan header): LCSC lists the earlier revision of the same Bourns part
     "MF-MSMF075/24X-2": ("C208467", "Bourns MF-MSMF075/24-2", "same part, earlier revision: 0.75 A hold / 1.5 A trip, 24 V, 1812 (fan supply)"),
 }
-# fitted by hand, not by JLC (2026-11-26): the through-hole connectors (power and JST headers). The fine-pitch SMD
-# ones stay with JLC: USB-C J32 (0.5 mm pins), the CAN CLIK-Mates J34 / J35
-HAND_FIT_KEEP = {"J32", "J34", "J35"}
-hand_fit = lambda ref: ref.startswith("J") and ref not in HAND_FIT_KEEP
+# refs to leave for hand soldering although JLC could fit them. Until 2026-12-27 that was every through-hole connector.
+HAND_FIT = set()
+hand_fit = lambda ref: ref in HAND_FIT
+ROT = json.loads((Path(__file__).resolve().parent / "jlc_rotation.json").read_text())
+
+
+def jlc_angle(code, kicad_deg, bottom):
+    """KiCad's footprint angle -> the CPL angle. Seen from its own side, a bottom part at KiCad's R stands at 180 - R."""
+    seen = 180 - kicad_deg if bottom else kicad_deg
+    return (seen - ROT.get(code, {}).get("turn", 0)) % 360
+
+
 GLOBAL = {"MSS1583-223MED": "boost inductor L1 (Coilcraft): no stock (2026-12-27)",
           "CSS2H-2512R-L500F": "input shunt R5 (Bourns 0.5 mOhm Kelvin): 1 in stock, 2 needed (2026-12-27)"}
 
@@ -83,24 +93,25 @@ def refs(s):
     return out
 
 
-def pad_centres():
-    """ref -> (dx, dy): the part's body centre minus its KiCad origin, board mm, y down. JLC and PCBWay place a part
-    by its body centre. The body is the footprint's fab-layer outline (KiCad draws the real package there); without
-    one, the centre of the pads' bounding box. (Until 2026-12-10 always the pads: right for the connectors and radial
-    caps whose origin is pin 1, but 0.5 mm off on the Kelvin shunts, whose sense pads sit to one side, 0.47 mm on the
-    ESP32 module, 1.3 mm on the USB-C and 2 mm on the CLIK-Mate headers.)"""
+def centres(body):
+    """ref -> (dx, dy): the point the assembler places a part by, minus the part's KiCad origin; board mm, y down.
+    body=False (JLC): the middle of the numbered pads' centres. That is the origin of JLC's own footprints: checked on 22
+        parts of this board against public copies (2026-12-27), 21 within 0.02 mm, the SOT-223 regulator U12 0.18 mm off.
+        By body centre the USB-C was 1.3 mm off, the JST XH headers 0.5 mm and the ESP32 module 0.5 mm.
+    body=True (PCBWay): the package's middle, from the footprint's fab-layer outline (KiCad draws the real package there);
+        without an outline, the pads."""
     import pcbnew
     b = pcbnew.LoadBoard(str(BOARD))
     out = {}
     for f in b.GetFootprints():
-        ps = list(f.Pads())
+        ps = [p for p in f.Pads() if p.GetNumber()]           # unnumbered = locating holes
         if not ps:
             continue
         fab = pcbnew.B_Fab if f.IsFlipped() else pcbnew.F_Fab
-        body = [g for g in f.GraphicalItems() if g.GetLayer() == fab and g.Type() not in (pcbnew.PCB_TEXT_T, pcbnew.PCB_FIELD_T)]
-        if body:
-            bb = body[0].GetBoundingBox()
-            for g in body[1:]:
+        outline = [g for g in f.GraphicalItems() if g.GetLayer() == fab and g.Type() not in (pcbnew.PCB_TEXT_T, pcbnew.PCB_FIELD_T)] if body else []
+        if outline:
+            bb = outline[0].GetBoundingBox()
+            for g in outline[1:]:
                 bb.Merge(g.GetBoundingBox())
             cx, cy = bb.GetCenter().x, bb.GetCenter().y
         else:
@@ -170,14 +181,16 @@ def main():
     run("kicad-cli", "pcb", "export", "pos", "--format", "csv", "--units", "mm", "--side", "both",
         "-o", str(tmp / "pos.csv"), str(BOARD))
     want = {d for b in bom for d in b["Designator"].split(",")}
-    centre = pad_centres()
+    centre = centres(body=False)
+    code_of = {d: b["LCSC Part #"] for b in bom for d in b["Designator"].split(",")}
     cpl, found = [], set()
     for r in csv.DictReader((tmp / "pos.csv").open()):
         if r["Ref"] in want:
             found.add(r["Ref"])
             dx, dy = centre[r["Ref"]]                     # pad centre minus origin, board mm (y down)
             cpl.append({"Designator": r["Ref"], "Mid X": f'{float(r["PosX"]) + dx:.4f}mm', "Mid Y": f'{float(r["PosY"]) - dy:.4f}mm',
-                        "Layer": "Top" if r["Side"].lower() == "top" else "Bottom", "Rotation": f'{float(r["Rot"]):.1f}'})
+                        "Layer": "Top" if r["Side"].lower() == "top" else "Bottom",
+                        "Rotation": f'{jlc_angle(code_of[r["Ref"]], float(r["Rot"]), r["Side"].lower() != "top"):.1f}'})
     with (OUT / "cpl_jlc.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=["Designator", "Mid X", "Mid Y", "Layer", "Rotation"])
         w.writeheader()
@@ -207,15 +220,17 @@ def main():
              "smallest copper gap here is 0.200 mm, at the 0.5 mm-pitch parts (TPS48111 U2-U6, INA228 U1, USB-C J32).", "",
              "Assembly remark for the order: the boost inductor L1 (15 mm, by far the heaviest SMD part) is on the BOTTOM side. "
              "Reflow the top side first and the bottom side last, so L1 never hangs upside down in the oven.", "",
-             "After the CPL upload, check every polarized part (diodes, electrolytics, ICs) in JLC's placement preview: "
-             "the rotations come from KiCad's footprints.", "",
+             "Order option: tick \"Confirm Parts Placement\", so JLC shows its own placement for approval before soldering.", "",
+             "Rotations are converted to JLC's own footprints since 2026-12-27 (gen/jlc_rotation.json). Before confirming, compare "
+             "JLC's preview with `placement_check.html` in this folder, the parts without proof first.", "",
              "## Substituted (no stock under the original code)", "", "| Original MPN | Ordered | LCSC | Why | Parts |", "|---|---|---|---|---|"]
     lines += [f"| {a} | {b} | {c} | {d} | {e} |" for a, b, c, d, e in subs]
     lines += ["", "## Global sourcing at JLC (short of stock; choose \"Global Sourcing\" for these in the BOM step)", "",
               "| MPN | LCSC | Why | Parts |", "|---|---|---|---|"]
     lines += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in glob_]
-    lines += ["", "## Fitted by hand (through-hole connectors)", "", "| Part | MPN | Refs |", "|---|---|---|"]
-    lines += [f"| {v} | {m} | {rf} |" for v, rf, m in fitted]
+    if fitted:
+        lines += ["", "## Fitted by hand", "", "| Part | MPN | Refs |", "|---|---|---|"]
+        lines += [f"| {v} | {m} | {rf} |" for v, rf, m in fitted]
     lines += ["", "## Not assembled by JLC", ""] + [f"- {v} ({rf}): {m}" for v, rf, m in left]
     if missing:
         lines += ["", "## In the BOM but not on the board (check!)", ""] + [f"- {m}" for m in missing]

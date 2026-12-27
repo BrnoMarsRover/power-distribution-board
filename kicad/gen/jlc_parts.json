@@ -1611,30 +1611,30 @@
   "pkg": "-"
  },
  {
-  "MPN": "XT60PT-F",
-  "Value": "XT60PT-F,XT60PT-F (brake resistor),XT60PT-F (pack charge port)",
+  "MPN": "XT60PB-F",
+  "Value": "XT60PB-F,XT60PB-F (brake resistor),XT60PB-F (pack charge port)",
   "Footprint": "Connector_AMASS:AMASS_XT60-F_1x02_P7.20mm_Vertical",
   "Qty": 8,
   "Refs": "J3,J4,J20-J25",
   "match": "exact",
-  "LCSC": "C54410821",
-  "model": "XT60PT-F",
+  "LCSC": "C19268038",
+  "model": "XT60PB-F.G.Y",
   "type": "extended",
-  "stock": 755,
-  "pkg": "SMD"
+  "stock": 17436,
+  "pkg": "through hole"
  },
  {
-  "MPN": "XT60PT-M",
-  "Value": "XT60PT-M (12 V in),XT60PT-M (charger in)",
+  "MPN": "XT60PB-M",
+  "Value": "XT60PB-M (12 V in),XT60PB-M (charger in)",
   "Footprint": "Connector_AMASS:AMASS_XT60-M_1x02_P7.20mm_Vertical",
   "Qty": 2,
   "Refs": "J2,J6",
   "match": "exact",
-  "LCSC": "C54431743",
-  "model": "XT60PT-M",
+  "LCSC": "C19268037",
+  "model": "XT60PB-M.G.Y",
   "type": "extended",
-  "stock": 271,
-  "pkg": "-"
+  "stock": 16606,
+  "pkg": "through hole"
  },
  {
   "MPN": "XT90PB-F",

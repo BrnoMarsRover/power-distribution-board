@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Power board: placement check</title>
+<style>
+:root{--bg:#f4f4f1;--card:#fff;--ink:#1b1c1e;--dim:#5d6066;--line:#d5d5cf;--sel:#1b1c1e;--selink:#fff}
+@media(prefers-color-scheme:dark){:root{--bg:#17181a;--card:#222427;--ink:#eceded;--dim:#a5a9ae;--line:#3a3d41;--sel:#eceded;--selink:#17181a}}
+*{box-sizing:border-box}body{margin:0;height:100vh;display:flex;flex-direction:column;font:15px/1.45 system-ui,sans-serif;background:var(--bg);color:var(--ink)}
+header{padding:14px 18px 10px;border-bottom:1px solid var(--line)}h1{font-size:19px;margin:0 0 4px}header p{margin:0;color:var(--dim);max-width:110ch}
+main{display:grid;grid-template-columns:380px 1fr;grid-template-rows:minmax(0,1fr);flex:1;min-height:0}
+#list{overflow:auto;border-right:1px solid var(--line);padding:8px 10px 40px}
+#list h2{font-size:14px;margin:16px 6px 6px}#list h2 small{font-weight:400;color:var(--dim);display:block}
+.g{display:block;width:100%;text-align:left;background:var(--card);color:inherit;border:1px solid var(--line);border-radius:6px;padding:8px 10px;margin:0 0 6px;font:inherit;cursor:pointer}
+.g b{display:block}.g span{color:var(--dim);font-size:13px;display:block}.g[aria-pressed=true]{background:var(--sel);color:var(--selink);border-color:var(--sel)}.g[aria-pressed=true] span{color:inherit;opacity:.8}
+#view{position:relative;overflow:hidden;background:#26282a;min-height:320px;touch-action:none}
+#view svg{width:100%;height:100%;display:block;cursor:grab}
+#info{position:absolute;left:12px;right:12px;top:12px;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:9px 12px;max-width:640px}
+#info b{font-size:16px}#info p{margin:3px 0 0}#info .why{color:var(--dim);font-size:13px}
+#refs{display:flex;flex-wrap:wrap;gap:4px;margin-top:7px}#refs button,#bar button{font:inherit;font-size:13px;padding:3px 9px;border:1px solid var(--line);border-radius:5px;background:var(--bg);color:inherit;cursor:pointer}
+#refs button[aria-pressed=true]{background:var(--sel);color:var(--selink)}
+#bar{position:absolute;right:12px;bottom:12px;display:flex;gap:6px}#bar button{background:var(--card);padding:6px 12px}
+@media(max-width:820px){body{height:auto}main{display:flex;flex-direction:column-reverse;height:auto}#view{height:66vh;position:sticky;top:0;z-index:2}#list{border:0}}
+</style></head><body>
+<header><h1>How every polarized part must stand on the board</h1>
+<p>Hold this beside JLCPCB's placement preview. Pick a part on the left. Both pictures are seen from the side the part is on, so the bottom one is seen from below. If a part differs, note its name and how far it is turned.</p></header>
+<main><div id="list"></div><div id="view"><svg id="s" xmlns="http://www.w3.org/2000/svg"></svg><div id="info"></div>
+<div id="bar"><button id="out">Whole side</button><button id="flip">Other side</button></div></div></main>
+<script>
+const D=/*DATA*/;const $=i=>document.getElementById(i),S=$('s'),NS='http://www.w3.org/2000/svg';let cur=null,side='Top',vb=[0,0,D.w,D.w];
+const el=(n,a,t)=>{const e=document.createElementNS(NS,n);for(const k in a)e.setAttribute(k,a[k]);if(t!=null)e.textContent=t;return e};
+const btn=(t,f)=>{const b=document.createElement('button');b.textContent=t;b.onclick=f;return b};
+function setVB(){S.setAttribute('viewBox',vb.join(' '))}
+function draw(){S.replaceChildren(el('image',{href:D.img[side],width:D.w,height:D.w,preserveAspectRatio:'none'}));
+ if(cur&&cur.g.side===side)for(const p of cur.g.parts){const on=p===cur.p,m=.6,r=Math.min(Math.max(p.ps*.5,.42),1.7);
+  S.append(el('rect',{x:p.x-p.w/2-m,y:p.y-p.h/2-m,width:p.w+2*m,height:p.h+2*m,rx:.5,fill:'none',stroke:'#000',"stroke-width":on?.5:.36}));
+  S.append(el('rect',{x:p.x-p.w/2-m,y:p.y-p.h/2-m,width:p.w+2*m,height:p.h+2*m,rx:.5,fill:'none',stroke:'#fff',"stroke-width":on?.24:.16,"stroke-dasharray":on?'':'0.7 0.5'}));
+  S.append(el('circle',{cx:p.px,cy:p.py,r,fill:'#fff',stroke:'#000',"stroke-width":r*.16}));
+  S.append(el('text',{x:p.px,y:p.py+r*.52,"text-anchor":'middle',"font-size":r*1.5,"font-weight":700,"font-family":'system-ui,sans-serif',fill:'#000'},cur.g.mark));
+  S.append(el('text',{x:p.x+p.w/2+m+.3,y:p.y+p.h/2+m,"font-size":1.5,"font-weight":700,"font-family":'system-ui,sans-serif',fill:'#fff',stroke:'#000',"stroke-width":.4,"paint-order":'stroke'},p.ref));}
+ setVB()}
+function zoom(p){const s=Math.min(D.w,Math.max(p.w,p.h)*2.6+5);vb=[p.x-s/2,p.y-s/2-s*.08,s,s]}
+function pick(g,p){cur={g,p};side=g.side;zoom(p);draw();info();document.querySelectorAll('.g').forEach(b=>b.setAttribute('aria-pressed',b._g===g))}
+function info(){const g=cur.g,i=$('info');i.replaceChildren();const b=document.createElement('b');b.textContent=`${cur.p.ref}: ${g.part}, ${g.side==='Top'?'top side':'bottom side, seen from below'}`;
+ const a=document.createElement('p');a.textContent=g.text[0].toUpperCase()+g.text.slice(1)+'.';const w=document.createElement('p');w.className='why';w.textContent=(g.ok?'Proven: ':'Not proven: ')+g.why+`. Angle in the file: ${cur.p.rot}°. JLCPCB part ${g.code}.`;
+ const r=document.createElement('div');r.id='refs';for(const p of g.parts){const x=btn(p.ref,()=>pick(g,p));x.setAttribute('aria-pressed',p===cur.p);r.append(x)}i.append(b,a,w,r)}
+for(const ok of[false,true]){const G=D.groups.filter(g=>g.ok===ok),h=document.createElement('h2');h.innerHTML=ok?'Proven<small>Compared with JLCPCB\'s own footprints. A quick look is enough.</small>':'Check these first<small>JLCPCB\'s own drawing of these parts was not available, so any of them may be turned in the preview.</small>';$('list').append(h);
+ for(const g of G){const b=btn('',()=>pick(g,g.parts[0]));b.className='g';b._g=g;const t=document.createElement('b');t.textContent=g.part;const s=document.createElement('span');s.textContent=`${g.side}: ${g.parts.map(p=>p.ref).join(', ')}`;b.append(t,s);$('list').append(b)}}
+$('out').onclick=()=>{vb=[0,0,D.w,D.w];draw()};$('flip').onclick=()=>{side=side==='Top'?'Bottom':'Top';vb=[0,0,D.w,D.w];draw()};
+S.addEventListener('wheel',e=>{e.preventDefault();const r=S.getBoundingClientRect(),k=e.deltaY>0?1.2:1/1.2,u=Math.min(r.width,r.height),fx=(e.clientX-r.left-(r.width-u)/2)/u,fy=(e.clientY-r.top-(r.height-u)/2)/u,n=Math.min(200,Math.max(4,vb[2]*k));vb=[vb[0]+fx*(vb[2]-n),vb[1]+fy*(vb[3]-n),n,n];setVB()},{passive:false});
+let d=null;S.addEventListener('pointerdown',e=>{d=[e.clientX,e.clientY,...vb];S.setPointerCapture(e.pointerId)});S.addEventListener('pointermove',e=>{if(!d)return;const r=S.getBoundingClientRect(),u=vb[2]/Math.min(r.width,r.height);vb[0]=d[2]-(e.clientX-d[0])*u;vb[1]=d[3]-(e.clientY-d[1])*u;setVB()});S.addEventListener('pointerup',()=>d=null);
+pick(D.groups[0],D.groups[0].parts[0]);
+</script></body></html>

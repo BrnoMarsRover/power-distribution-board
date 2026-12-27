@@ -962,14 +962,14 @@ def sheet_power_in():
     W(PIN(rs, 4), (254.0, Y))
     lab("BUS42", (254.0, Y), 0)
     sh.mark("flag", (205.74, Y))
-    jc = CONN2(sh, "XT60PT-M (charger in)", "XT60M", "BUS42", "L:CHG_N")
+    jc = CONN2(sh, "XT60PB-M (charger in)", "XT60M", "BUS42", "L:CHG_N")
     at_pin(jc, 1, (243.84, 114.3))
     jc.label_at = {"Reference": (2.54, 0), "Value": (2.54, 2.54)}
     W((238.76, Y), (238.76, 114.3), PIN(jc, 1))
 
     # pack charge port: + on the battery side of the shunt, - back to the charger only (female, unlike the charger input)
     yc = 170.18
-    jbc = CONN2(sh, "XT60PT-F (pack charge port)", "XT60F", "VBAT", "L:CHG_N", mirror=True)   # female since 2026-12-08: its pins are live (VBAT)
+    jbc = CONN2(sh, "XT60PB-F (pack charge port)", "XT60F", "VBAT", "L:CHG_N", mirror=True)   # female since 2026-12-08: its pins are live (VBAT)
     at_pin(jbc, 1, (30.48, 132.08))
     W(PIN(jbc, 1), (50.8, 132.08), (50.8, Y))
     W(PIN(jbc, 2), (45.72, PIN(jbc, 2)[1]), (45.72, yc), (241.3, yc), (241.3, PIN(jc, 2)[1]), PIN(jc, 2))
@@ -1398,7 +1398,7 @@ def sheet_brake():
     ysw = 96.52
     W(PIN(q, 2), (PIN(q, 2)[0], ysw), (157.48, ysw), (157.48, y0 + 2.54), (162.56, y0 + 2.54))
     lab("L:BRK_SW", (PIN(q, 2)[0] + 1.27, ysw), 0)    # named so the board netclass can find it
-    j = CONN2(sh, "XT60PT-F (brake resistor)", "XT60F", "OUT42D", "L:BRK_SW")
+    j = CONN2(sh, "XT60PB-F (brake resistor)", "XT60F", "OUT42D", "L:BRK_SW")
     at_pin(j, 1, (162.56, y0))
     j.label_at = {"Reference": (2.54, 0), "Value": (2.54, 2.54)}
     W((25.4, y0), PIN(j, 1))
@@ -1438,7 +1438,7 @@ def sheet_outputs():
                 part, pfp = ptc
                 f = sh.add("Device:Polyfuse", "F", part, FP[pfp], {1: net, 2: f"L:O{net[3:]}_{i + 1}"}, rot=90,
                            fields={"MPN": part})
-                f.dnp = True       # 2026-11-29: not fitted at assembly; sized (or bridged) once the loads are known
+                # 3 A PTCs fitted as the default (2026-12-27); 2026-11-29 to 12-27 they were DNP until the loads were known
                 at_pin(f, 1, (xb + 2.54, y))
                 f.label_at = {"Reference": (-3.81, -2.54), "Value": (-3.81, 2.54)}
                 W((xb, y), PIN(f, 1))
@@ -1451,7 +1451,7 @@ def sheet_outputs():
 
     # rail inputs: label on the left, flag, connector
     for i, (net, value, fp) in enumerate((("VIN24", "Deans T male (24 V in)", "DEANS"),
-                                          ("VIN12", "XT60PT-M (12 V in)", "XT60M"),
+                                          ("VIN12", "XT60PB-M (12 V in)", "XT60M"),
                                           ("VIN5", "XT30UPB-M (5 V in)", "XT30M"))):
         y = 71.12 + 15.24 * i
         lab(net, (35.56, y), 180)
@@ -1480,7 +1480,7 @@ def sheet_outputs():
                (xz + 27.94, yz)), "C133")
     fixed(hang(sh, C(sh, 10e-9, "L:O54_2", "GND", volt=100, rot=0, MPN="C0603C103K1RACTU"), (xz + 33.02, yz)), "C134")
     column("OUT24", 45.72, 137.16, [("Deans T female", "DEANS")] * n["24V"], ("SMD2920B300TF/30", "PTC2920"))
-    column("OUT12", 134.62, 137.16, [("XT60PT-F", "XT60F")] * n["12V"], ("MF-LSMF300/16X-2", "PTC2920"))
+    column("OUT12", 134.62, 137.16, [("XT60PB-F", "XT60F")] * n["12V"], ("MF-LSMF300/16X-2", "PTC2920"))
     column("OUT5", 223.52, 137.16, [("XT30UPB-F", "XT30F")] * n["5V"], ("MF-LSMF300X-2", "PTC2920"))
     fz = sh.add("Device:Fuse", "F", "0154003.DRT (3 A slow-blow, clip holder)", FP["FUSE154"],
                 {1: "OUT54", 2: "L:O54_1"}, rot=90, fields={"MPN": "0154003.DRT"})
