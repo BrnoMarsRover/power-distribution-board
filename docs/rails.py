@@ -346,7 +346,13 @@ def design_boost(b):
     return rows
 
 
-FLT_GPIOS = [6, 7, 8, 9, 16]            # GPIO38 was FLT 54V: spare
+FLT_GPIOS = [14, 13, 7, 16, 18]          # 2026-12-27, for the routing; read from the exported netlist
+EXP_PINS = ["INP 24V", "INP_G 24V", None, "INP 12V", "INP_G 12V", None, "INP 5V", "INP_G 5V",        # P00-P07
+            "INP 42V-D", "INP_G 42V-D", "INP 42V-C", "INP_G 42V-C", "MOTOR_ARM (clocks the motor latch)",
+            "BOOST_DIS (54 V boost off while high)", None, None]                                        # P10-P17
+ADC_INPUTS = ["IMON 12V", "VOUT 12V", "IMON 24V", "VOUT 24V", "IMON 42V-D", "VOUT 42V-D", "IMON 42V-C", "VOUT 42V-C",   # 0x1D IN0-7
+              "+5V3_AUX x 6.8 / 16.8 (AUX5_SNS)", "board temperature (NTC_SNS)", "IMON 5V", "VIN 5V", "VIN 24V", "VOUT 5V",
+              "VIN 12V", "VOUT 54V (the boost output)"]                                                 # 0x1E IN0-7
 ADC_ADDRS = [0x1D, 0x1E]
 
 
@@ -382,7 +388,7 @@ def main():
     for name in ("42V-C", "12V"):
         vv = vals[name]
         w(f"| {name}: INP_G on; driver ready after ~{vv['t_bst']:.2f} s; pre-charge ~{vv['t_ramp'] * 1e3:.0f} ms; "
-          f"INP on once VSNS_OUT is within 5 % of the input; INP_G off | |")
+          f"INP on once {'VSNS_OUT is 5-6 V, before the Orin wakes' if name == '12V' else 'VIN - VSNS_OUT is under 5 V'} (design.md F34); INP_G stays on | |")
         if name == "42V-C":
             w("| 54 V boost: clear BOOST_DIS once the converter group's main FETs are on; soft-start | ~12 ms |")
     w("| Orin powered | about 1-1.5 s after the battery connects |")
@@ -400,7 +406,8 @@ def main():
     w("## Per-output PTCs\n")
     w("A PTC protects the cable to one device from an overload too small to trip the rail. "
       "Each output's cable must carry the PTC's trip current continuously. Fit a bigger "
-      "PTC on any output whose device needs more than the hold current.\n")
+      "PTC on any output whose device needs more than the hold current. The Orin's 12 V output J20 has a "
+      "7 A one (F7, 2920L700/16GR).\n")
     w("| Rail | Outputs | PTC (maker, package) | V max | Hold / trip | Drop at hold | Cable at least |")
     w("|---|---|---|---|---|---|---|")
     for r in RAILS:
@@ -422,10 +429,7 @@ def main():
       "ESP32 resets. The fault lines are inputs only, so they go straight to ESP32 GPIOs with "
       "interrupts.\n")
     pins = [f"P{p // 8}{p % 8}" for p in range(16)]
-    rows = ([(f"INP {r['name']}", "out") for r in RAILS] + [("spare (was INP 54V)", "")]
-            + [(f"INP_G {r['name']}", "out") for r in RAILS] + [("spare (was INP_G 54V)", "")]
-            + [("MOTOR_ARM (clocks the motor latch)", "out"), ("BOOST_DIS (54 V boost off while high)", "out"),
-               ("spare", ""), ("spare", "")])
+    rows = [(s, "out") if s else ("not used (output, low)", "") for s in EXP_PINS]
     w("| TCA9535 pin | Signal | Dir |\n|---|---|---|")
     for p, (sig, d) in zip(pins, rows):
         w(f"| {p} | {sig} | {d} |")
@@ -433,15 +437,13 @@ def main():
     w("| ESP32-S3 GPIO | Signal |\n|---|---|")
     for g, r in zip(FLT_GPIOS, RAILS):
         w(f"| {g} | FLT {r['name']} (FLT_I + FLT_T wire-OR) |")
-    w("| 38 | spare (was FLT 54V) |")
     w("")
-    adc = ([f"IMON {r['name']}" for r in RAILS] + ["spare, tied to GND (was IMON 54V)"]
-           + [f"VOUT {r['name']}" for r in RAILS] + ["VOUT 54V (the boost output)"]
-           + [f"VIN {r['name']}" for r in RAILS if "W converter" in r["src"]] + ["spare, tied to GND (was the 54 V eFuse's output)"])
+    adc = ADC_INPUTS
     w(f"Two ADC128D818s (TSSOP-16, internal 2.56 V reference) at {', '.join(f'0x{a:02X}' for a in ADC_ADDRS)}. "
       "Each converts 12 ms per channel, so a full sweep runs at about 10 Hz. The 42 V bus voltage, "
       "the input of both 42 V groups, comes from the INA228; the boost's input is VOUT 42V-C, and its "
-      "input current is part of IMON 42V-C. Board NTC and aux 5 V go to ESP32 ADC1 pins (GPIO1, GPIO2).\n")
+      "input current is part of IMON 42V-C. Both ADCs need mode 1, or IN7 is not converted. The ESP32's own ADC is not used. "
+      "All other ESP32 pins: design.md 6.6.\n")
     w("| ADC | Input |\n|---|---|")
     for i, sname in enumerate(adc):
         w(f"| 0x{ADC_ADDRS[i // 8]:02X}.IN{i % 8} | {sname} |")

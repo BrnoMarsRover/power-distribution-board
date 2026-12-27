@@ -1,9 +1,9 @@
 # Check before ordering, 2026-12-27
 
-Four independent passes over the schematic, parts, power-up behaviour and copper of the `routing-review` board. No wiring error was
+Four independent passes over the schematic, parts, power-up behaviour and copper of the hand-routed board. No wiring error was
 found. Simulated values are estimates, not measurements. Firmware rules and B1-B16 are in `design.md`; the points below add to them.
 
-## Changed on this branch
+## Changed
 
 | Part | Change | Why |
 |---|---|---|
@@ -27,7 +27,7 @@ found. Simulated values are estimates, not measurements. Firmware rules and B1-B
 - **One pack alone: 20 A continuous.** Board at 45 °C air without a fan: Q31 90 °C at 20 A, about 150 °C at 30 A. 30 A shared by two packs: 83 °C.
 - 10 A charging: 70 °C at the hottest part.
 
-## Firmware, in addition to F17-F33
+## Firmware (now F34-F37 and F21 in `design.md`)
 
 - FLT low: drop INP **and** INP_G at once. Every pre-charge has a hard time limit; a pre-charge into a short overheats its resistor.
 - Pre-charge is finished at VIN - VOUT <= 5 V.

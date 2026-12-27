@@ -2059,5 +2059,31 @@
   "type": "extended",
   "stock": 10099011,
   "pkg": "0603"
+ },
+ {
+  "MPN": "GCJ31CR72A105KA01L",
+  "Value": "1uF/100V",
+  "Footprint": "Capacitor_SMD:C_1206_3216Metric_Pad1.33x1.80mm_HandSolder",
+  "Qty": 1,
+  "Refs": "C156",
+  "match": "exact",
+  "LCSC": "C354362",
+  "model": "GCJ31CR72A105KA01L",
+  "type": "extended",
+  "stock": 5046,
+  "pkg": "1206"
+ },
+ {
+  "MPN": "2920L700/16GR",
+  "Value": "7A/16V (Orin)",
+  "Footprint": "Fuse:Fuse_2920_7451Metric_Pad2.10x5.45mm_HandSolder",
+  "Qty": 1,
+  "Refs": "F7",
+  "match": "exact",
+  "LCSC": "C22363535",
+  "model": "2920L700/16GR",
+  "type": "extended",
+  "stock": 13180,
+  "pkg": "2920"
  }
 ]

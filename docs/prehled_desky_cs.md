@@ -38,7 +38,8 @@ není vyrobená. KiCad 10, 4 vrstvy, 150 × 150 mm.
     zhruba 12 µs odpojí (práh 28,6 / 14,9 / 5,9 V)
 - Každá větev měří proud (IMON) a napětí na vstupu i výstupu.
 - Po zapnutí jsou všechny větve vypnuté. Zapíná je postupně ESP32.
-- Každý 24/12/5 V výstup má svou PTC pojistku. Osazené jsou 3A typy; výstup, který potřebuje víc, dostane větší.
+- Každý 24/12/5 V výstup má svou PTC pojistku. Osazené jsou 3A typy; výstup pro Jetson (J20, označený ORIN) má 7A. Výstup, který
+  potřebuje víc, dostane větší.
 
 ## 54 V pro switch Zyxel
 - Boost LM5122 z 42 V větve měničů dává 54 V / 100 W pro PoE switch Zyxel XMG-105HP. Výstup je jištěný tavnou

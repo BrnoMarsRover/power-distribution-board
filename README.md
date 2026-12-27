@@ -71,9 +71,9 @@ numbers, CPL; regenerate with `kicad/gen/jlc_export.py`, then
 except the 7 Deans T connectors.
 
 **The board is hand-maintained.** Do not run `kicad/gen/rebuild_layout.sh`: it
-rebuilds the layout from scratch and throws away the hand routing. Schematic changes
-go through `kicad/gen/build.py`, then `kicad/gen/pcb_sync.py` carries them onto the
-board.
+rebuilds the layout from scratch and throws away the hand routing. The schematic is
+edited in KiCad too: `kicad/gen/build.py` still draws the state before 2026-12-27 and
+would undo the new pins and parts.
 
 ### Firmware status
 

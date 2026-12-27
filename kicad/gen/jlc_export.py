@@ -31,7 +31,9 @@ OUT = REV / "fab" / "jlc"
 PARTS = json.loads((Path(__file__).resolve().parent / "jlc_parts.json").read_text())
 
 # Not-fitted parts that are not PTCs: MPN -> why they are left off (default: sized once the loads are known)
-DNP_WHY = {"1N5819HW-7-F": "fitted by hand only for a 12 V (D29) or 24 V (D30) power-button LED"}
+DNP_WHY = {"1N5819HW-7-F": "fitted by hand only for a 12 V (D29) or 24 V (D30) power-button LED",
+           "RC1206FR-074R7L": "boost snubber, by hand only if check B10 shows over 90 V",
+           "C0805C471K1RACTU": "boost snubber, by hand only if check B10 shows over 90 V"}
 
 # MPN -> (LCSC code, ordered part, why)
 SUBSTITUTE = {

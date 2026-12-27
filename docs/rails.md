@@ -35,9 +35,9 @@ Every eFuse powers up OFF (pull-downs on INP and INP_G). The ESP32 runs from the
 | Step | Typical |
 |---|---|
 | ESP32 boots, reads every VSNS_OUT and FLT | 0.3-0.5 s |
-| 42V-C: INP_G on; driver ready after ~1.52 s; pre-charge ~197 ms; INP on once VSNS_OUT is within 5 % of the input; INP_G off | |
+| 42V-C: INP_G on; driver ready after ~1.52 s; pre-charge ~197 ms; INP on once VIN - VSNS_OUT is under 5 V (design.md F34); INP_G stays on | |
 | 54 V boost: clear BOOST_DIS once the converter group's main FETs are on; soft-start | ~12 ms |
-| 12V: INP_G on; driver ready after ~0.76 s; pre-charge ~18 ms; INP on once VSNS_OUT is within 5 % of the input; INP_G off | |
+| 12V: INP_G on; driver ready after ~0.76 s; pre-charge ~18 ms; INP on once VSNS_OUT is 5-6 V, before the Orin wakes (design.md F34); INP_G stays on | |
 | Orin powered | about 1-1.5 s after the battery connects |
 
 The 12 V eFuse starts only once the converter group is fully on, so its pre-charge never draws through the converter group's pre-charge FET. If a step does not finish in its window (pre-charge slower than 4x the expected time, or FLT asserts), firmware leaves that rail off and reports it.
@@ -67,7 +67,7 @@ The 12 V eFuse starts only once the converter group is fully on, so its pre-char
 
 ## Per-output PTCs
 
-A PTC protects the cable to one device from an overload too small to trip the rail. Each output's cable must carry the PTC's trip current continuously. Fit a bigger PTC on any output whose device needs more than the hold current.
+A PTC protects the cable to one device from an overload too small to trip the rail. Each output's cable must carry the PTC's trip current continuously. Fit a bigger PTC on any output whose device needs more than the hold current. The Orin's 12 V output J20 has a 7 A one (F7, 2920L700/16GR).
 
 | Rail | Outputs | PTC (maker, package) | V max | Hold / trip | Drop at hold | Cable at least |
 |---|---|---|---|---|---|---|
@@ -85,49 +85,48 @@ One TCA9535 (0x20) holds every INP and INP_G, so the switches keep their state w
 
 | TCA9535 pin | Signal | Dir |
 |---|---|---|
-| P00 | INP 42V-D | out |
-| P01 | INP 42V-C | out |
-| P02 | INP 24V | out |
+| P00 | INP 24V | out |
+| P01 | INP_G 24V | out |
+| P02 | not used (output, low) |  |
 | P03 | INP 12V | out |
-| P04 | INP 5V | out |
-| P05 | spare (was INP 54V) |  |
-| P06 | INP_G 42V-D | out |
-| P07 | INP_G 42V-C | out |
-| P10 | INP_G 24V | out |
-| P11 | INP_G 12V | out |
-| P12 | INP_G 5V | out |
-| P13 | spare (was INP_G 54V) |  |
+| P04 | INP_G 12V | out |
+| P05 | not used (output, low) |  |
+| P06 | INP 5V | out |
+| P07 | INP_G 5V | out |
+| P10 | INP 42V-D | out |
+| P11 | INP_G 42V-D | out |
+| P12 | INP 42V-C | out |
+| P13 | INP_G 42V-C | out |
 | P14 | MOTOR_ARM (clocks the motor latch) | out |
 | P15 | BOOST_DIS (54 V boost off while high) | out |
-| P16 | spare |  |
-| P17 | spare |  |
+| P16 | not used (output, low) |  |
+| P17 | not used (output, low) |  |
 
 | ESP32-S3 GPIO | Signal |
 |---|---|
-| 6 | FLT 42V-D (FLT_I + FLT_T wire-OR) |
-| 7 | FLT 42V-C (FLT_I + FLT_T wire-OR) |
-| 8 | FLT 24V (FLT_I + FLT_T wire-OR) |
-| 9 | FLT 12V (FLT_I + FLT_T wire-OR) |
-| 16 | FLT 5V (FLT_I + FLT_T wire-OR) |
-| 38 | spare (was FLT 54V) |
+| 14 | FLT 42V-D (FLT_I + FLT_T wire-OR) |
+| 13 | FLT 42V-C (FLT_I + FLT_T wire-OR) |
+| 7 | FLT 24V (FLT_I + FLT_T wire-OR) |
+| 16 | FLT 12V (FLT_I + FLT_T wire-OR) |
+| 18 | FLT 5V (FLT_I + FLT_T wire-OR) |
 
-Two ADC128D818s (TSSOP-16, internal 2.56 V reference) at 0x1D, 0x1E. Each converts 12 ms per channel, so a full sweep runs at about 10 Hz. The 42 V bus voltage, the input of both 42 V groups, comes from the INA228; the boost's input is VOUT 42V-C, and its input current is part of IMON 42V-C. Board NTC and aux 5 V go to ESP32 ADC1 pins (GPIO1, GPIO2).
+Two ADC128D818s (TSSOP-16, internal 2.56 V reference) at 0x1D, 0x1E. Each converts 12 ms per channel, so a full sweep runs at about 10 Hz. The 42 V bus voltage, the input of both 42 V groups, comes from the INA228; the boost's input is VOUT 42V-C, and its input current is part of IMON 42V-C. Both ADCs need mode 1, or IN7 is not converted. The ESP32's own ADC is not used. All other ESP32 pins: design.md 6.6.
 
 | ADC | Input |
 |---|---|
-| 0x1D.IN0 | IMON 42V-D |
-| 0x1D.IN1 | IMON 42V-C |
+| 0x1D.IN0 | IMON 12V |
+| 0x1D.IN1 | VOUT 12V |
 | 0x1D.IN2 | IMON 24V |
-| 0x1D.IN3 | IMON 12V |
-| 0x1D.IN4 | IMON 5V |
-| 0x1D.IN5 | spare, tied to GND (was IMON 54V) |
-| 0x1D.IN6 | VOUT 42V-D |
+| 0x1D.IN3 | VOUT 24V |
+| 0x1D.IN4 | IMON 42V-D |
+| 0x1D.IN5 | VOUT 42V-D |
+| 0x1D.IN6 | IMON 42V-C |
 | 0x1D.IN7 | VOUT 42V-C |
-| 0x1E.IN0 | VOUT 24V |
-| 0x1E.IN1 | VOUT 12V |
-| 0x1E.IN2 | VOUT 5V |
-| 0x1E.IN3 | VOUT 54V (the boost output) |
+| 0x1E.IN0 | +5V3_AUX x 6.8 / 16.8 (AUX5_SNS) |
+| 0x1E.IN1 | board temperature (NTC_SNS) |
+| 0x1E.IN2 | IMON 5V |
+| 0x1E.IN3 | VIN 5V |
 | 0x1E.IN4 | VIN 24V |
-| 0x1E.IN5 | VIN 12V |
-| 0x1E.IN6 | VIN 5V |
-| 0x1E.IN7 | spare, tied to GND (was the 54 V eFuse's output) |
+| 0x1E.IN5 | VOUT 5V |
+| 0x1E.IN6 | VIN 12V |
+| 0x1E.IN7 | VOUT 54V (the boost output) |

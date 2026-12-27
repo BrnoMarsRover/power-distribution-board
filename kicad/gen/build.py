@@ -8,6 +8,9 @@ architecture) into a KiCad 10 project, so nothing is drawn by hand from scratch.
 the team starts editing the schematic in KiCad, the .kicad_sch files are the source of
 truth; re-running this script overwrites them.
 
+OUT OF DATE since 2026-12-27: the pin maps below (ESP32, ADC_MAP, EXP_MAP), R146, R148, R159, C155-C157, F7, R216 and C160 were
+changed in the .kicad_sch files only. The current pin maps are in docs/rails.md and docs/design.md 6.6.
+
 Every pin gets a short wire stub and a net label, rather than drawn wires between
 parts. That keeps the generated sheets correct by construction. The final step exports
 KiCad's own netlist and checks it against the netlist this script intended, so a
@@ -2765,7 +2768,7 @@ if __name__ == "__main__":
     # FROZEN 2026-11-19 for layout: references are numbered in sheet order, so regenerating after an
     # edit renumbers parts and the PCB would silently swap them. Edit the schematic in KiCad instead.
     if "--force" not in sys.argv:
-        raise SystemExit("build.py is frozen: the schematic is edited in KiCad from layout on. "
+        raise SystemExit("build.py is frozen and out of date (pins and parts of 2026-12-27 are missing): the schematic is edited in KiCad from layout on. "
                          "Run with --force only if you accept redoing the PCB links.")
     sheets = build()
     r = run(["sch", "upgrade", "--force", str(PROJ / f"{NAME}.kicad_sch")])
