@@ -29,8 +29,7 @@ INFO = json.loads((Path(__file__).resolve().parent / "pcbway_parts.json").read_t
 BRAND = {"SN74LVC1G17DBVR": "Texas Instruments", "USBLC6-2SC6": "STMicroelectronics",
          "XT90PB-M": "Changzhou Amass Electronics", "XT90PB-F": "Changzhou Amass Electronics",
          "SMD2920B300TF/30": "YAGEO", "RC0603FR-1339K2L": "YAGEO",
-         "SMBJ6.0A": "Littelfuse (generic, any brand)", "SMBJ13A": "Littelfuse (generic, any brand)",
-         "SMBJ26A": "Littelfuse (generic, any brand)", "SMCJ45A": "Littelfuse (generic, any brand)"}
+         "SMBJ45A": "Littelfuse (generic, any brand)", "SMCJ45A": "Littelfuse (generic, any brand)"}
 
 
 hand_fit = lambda ref: bool(re.fullmatch(r"J\d+", ref)) and je.hand_fit(ref)     # not the JP solder jumpers

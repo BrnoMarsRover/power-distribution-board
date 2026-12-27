@@ -109,10 +109,9 @@ RAILS = [
     dict(name="42V-D", v=42.0, design=30.0, i_oc=60.0, t_oc=1.0, i_sc=150.0,
          r_sns=0.5e-3, fet="IPB042N10N3G", n_main=2, c_out=940e-6, n_out=3, conn="XT90 (drives)",
          i_inrush=0.4, ptc=None, src="battery bus", default_on=False,
-         note="Drive group: EPOS4 50/5 (two per connector, three connectors; "
-              "ASSUMED 470 uF per drive) or CubeMars AK10-9 V3.0 actuators. The 60 A / 1.1 s trip sits "
-              "above four EPOS4s accelerating (15 A each); CubeMars actuators (31.9 A peak) need a "
-              "configured current limit. The rear-panel motor switch feeds this driver's EN/UVLO "
+         note="Drive group: CubeMars actuators (4 x AK10-9 V3 drive, 4 x AK80-8 steering; input "
+              "capacitance ASSUMED, 940 uF per connector). An AK10-9 may draw 31.9 A peak, so each needs a "
+              "configured current limit that keeps the sum under the 60 A / 1.1 s trip. The rear-panel motor switch feeds this driver's EN/UVLO "
               "through the latch, so opening it cuts motor power in hardware without touching the Orin. "
               "Defaults OFF: the drives are useless without a controller."),
     dict(name="42V-C", v=42.0, design=30.0, i_oc=30.0, t_oc=0.5, i_sc=100.0,
@@ -127,14 +126,15 @@ RAILS = [
               "Defaults ON, because the 12 V converter powers the Orin."),
     dict(name="24V", v=24.0, design=10.0, i_oc=11.0, t_oc=0.5, i_sc=None,
          r_sns=2e-3, fet="IPB042N10N3G", n_main=1, c_out=470e-6, n_out=6, conn="Deans T",
-         i_inrush=1.0, ptc="SMD2920B300TF/30", src="300 W converter", default_on=False),
+         i_inrush=1.0, ptc="SMD2920B300TF/30", src="360 W converter (AM6332, 15 A)", default_on=False),
     dict(name="12V", v=12.0, design=10.0, i_oc=11.0, t_oc=0.5, i_sc=None,
          r_sns=2e-3, fet="IPB042N10N3G", n_main=1, c_out=470e-6, n_out=6, conn="XT60",
-         i_inrush=2.0, ptc="MF-LSMF300/16X-2", src="150 W converter", default_on=True,
+         i_inrush=2.0, ptc="MF-LSMF300/16X-2", src="120 W converter (AM3290, 10 A)", default_on=True,
          note="Feeds the Jetson AGX Orin, so it defaults ON in hardware."),
-    dict(name="5V", v=5.0, design=15.0, i_oc=16.5, t_oc=0.5, i_sc=None,
-         r_sns=1e-3, fet="IPB042N10N3G", n_main=1, c_out=220e-6, n_out=6, conn="XT30",
-         i_inrush=2.0, ptc="MF-LSMF300X-2", src="150 W converter, XT30-limited",
+    # 11 A since 2026-12-27 (was 16.5 A): the AMPUL AM9348 gives 10 A, so a higher trip could never act
+    dict(name="5V", v=5.0, design=10.0, i_oc=11.0, t_oc=0.5, i_sc=None,
+         r_sns=2e-3, fet="IPB042N10N3G", n_main=1, c_out=220e-6, n_out=6, conn="XT30",
+         i_inrush=2.0, ptc="MF-LSMF300X-2", src="50 W converter (AM9348, 10 A)",
          default_on=False),
     # (the 54 V supply eFuse, REMOVED_54V below, used to be the sixth entry)
 ]
@@ -237,7 +237,7 @@ def power_on_text(r, v):
             f"pre-charge ~{v['t_ramp'] * 1e3:.0f} ms, then INP once VSNS_OUT reaches the input")
 
 
-BOOST = dict(vin_min=30.0, vin_max=42.0, vout=54.0, pout=100.0, eff=0.95, fsw=400e3,
+BOOST = dict(vin_min=30.0, vin_max=42.0, vout=54.0, pout=100.0, eff=0.95, fsw=300e3,
              inductor=("MSS1583-223MED", 22e-6, 10.4, 0.026, "Coilcraft"),
              fet="FDD86102", qg_at_vcc=14e-9, c_cer=2.2e-6, n_cer=6, cer_derate=0.45,
              c_bulk=100e-6, n_bulk=2, esr_bulk=0.18,     # EEU-FC2A101: 0.18 ohm impedance at 100 kHz
@@ -437,8 +437,7 @@ def main():
     w("")
     adc = ([f"IMON {r['name']}" for r in RAILS] + ["spare, tied to GND (was IMON 54V)"]
            + [f"VOUT {r['name']}" for r in RAILS] + ["VOUT 54V (the boost output)"]
-           + [f"VIN {r['name']}" for r in RAILS if r["src"].endswith("converter")
-              or "converter," in r["src"]] + ["spare, tied to GND (was the 54 V eFuse's output)"])
+           + [f"VIN {r['name']}" for r in RAILS if "W converter" in r["src"]] + ["spare, tied to GND (was the 54 V eFuse's output)"])
     w(f"Two ADC128D818s (TSSOP-16, internal 2.56 V reference) at {', '.join(f'0x{a:02X}' for a in ADC_ADDRS)}. "
       "Each converts 12 ms per channel, so a full sweep runs at about 10 Hz. The 42 V bus voltage, "
       "the input of both 42 V groups, comes from the INA228; the boost's input is VOUT 42V-C, and its "

@@ -45,11 +45,12 @@ PLATE = 20e-6
 mm, iu = pcbnew.ToMM, pcbnew.FromMM
 
 # ---- scenarios: (net, cell mm, sources {pad: A}, sinks {pad: A}) -- design currents (design.md 4.x, 8.0)
-I42D, I42C, I24, I12, I5 = 30.0, 22.0, 11.1, 11.1, 16.6
-BOOST_IN = 2.6
+I42D, I42C, I24, I12, I5 = 30.0, 22.0, 11.1, 11.1, 11.1
+BOOST_IN, CHARGE = 2.6, 10.0
 SCEN = [
     ("VBAT", 0.15, {"J1.1": I42D + I42C}, {"R1.1": I42D + I42C}),
     ("BUS42", 0.15, {"R1.4": I42D + I42C}, {"R5.1": I42D, "R23.1": I42C}),
+    ("BUS42@CHG", 0.15, {"J2.2": CHARGE}, {"R1.4": CHARGE}),              # charger in, rover running from it
     ("DRN@42D", 0.15, {"R5.4": I42D}, {"Q2.2": I42D / 2, "Q3.2": I42D / 2}),
     ("DRN@42C", 0.15, {"R23.4": I42C}, {"Q6.2": I42C / 2, "Q7.2": I42C / 2}),
     ("OUT42D", 0.15, {"Q2.3": I42D / 2, "Q3.3": I42D / 2}, {"J8.1": I42D / 3, "J9.1": I42D / 3, "J10.1": I42D / 3}),

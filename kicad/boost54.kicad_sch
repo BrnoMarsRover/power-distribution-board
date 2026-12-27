@@ -3460,6 +3460,12 @@
 		(uuid "1fe7718e-fdf8-52fe-b1fe-74e090cbba04")
 	)
 	(junction
+		(at 146.05 86.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "2028e3af-57f8-52ef-b292-c80dfdf739a3")
+	)
+	(junction
 		(at 345.44 99.06)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3526,6 +3532,12 @@
 		(uuid "4c47e5ec-057a-5b9d-afea-8fe8fe9c5454")
 	)
 	(junction
+		(at 130.81 86.36)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "4f04c05c-e077-54db-a8bc-898bb271afac")
+	)
+	(junction
 		(at 127 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3580,6 +3592,12 @@
 		(uuid "9c84a301-e128-560a-a160-7ee14a5ef3cc")
 	)
 	(junction
+		(at 152.4 139.7)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "9d542ad7-abde-580a-bdf2-38de0233614e")
+	)
+	(junction
 		(at 261.62 86.36)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -3602,6 +3620,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "b7db91b9-c318-5e53-ac41-06d60a5dd6ae")
+	)
+	(junction
+		(at 93.98 127)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "cf8db6cd-5163-5876-9031-f7ef44a5c740")
 	)
 	(junction
 		(at 152.4 124.46)
@@ -3981,7 +4005,7 @@
 	)
 	(wire
 		(pts
-			(xy 53.34 127) (xy 106.68 127)
+			(xy 93.98 127) (xy 53.34 127)
 		)
 		(stroke
 			(width 0)
@@ -4111,7 +4135,7 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 139.7) (xy 154.94 139.7)
+			(xy 149.86 139.7) (xy 152.4 139.7)
 		)
 		(stroke
 			(width 0)
@@ -4401,7 +4425,7 @@
 	)
 	(wire
 		(pts
-			(xy 127 86.36) (xy 137.16 86.36)
+			(xy 127 86.36) (xy 130.81 86.36)
 		)
 		(stroke
 			(width 0)
@@ -4598,6 +4622,16 @@
 			(type default)
 		)
 		(uuid "aedd7b0f-a0fc-5cf0-b783-e00d97510700")
+	)
+	(wire
+		(pts
+			(xy 152.4 139.7) (xy 154.94 139.7)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "af68318a-8d6b-5766-a0c2-0e1b777a6a87")
 	)
 	(wire
 		(pts
@@ -4801,6 +4835,16 @@
 	)
 	(wire
 		(pts
+			(xy 106.68 127) (xy 93.98 127)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "d73d44d4-5cf4-5fe3-bac6-342adeb06678")
+	)
+	(wire
+		(pts
 			(xy 137.16 215.9) (xy 142.24 215.9)
 		)
 		(stroke
@@ -4851,6 +4895,16 @@
 	)
 	(wire
 		(pts
+			(xy 146.05 86.36) (xy 152.4 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "dfcb7763-5c4f-53fc-8fc8-2c4184d5f853")
+	)
+	(wire
+		(pts
 			(xy 142.24 215.9) (xy 142.24 218.44)
 		)
 		(stroke
@@ -4871,13 +4925,23 @@
 	)
 	(wire
 		(pts
-			(xy 144.78 86.36) (xy 152.4 86.36)
+			(xy 144.78 86.36) (xy 146.05 86.36)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
 		(uuid "e80f596b-286f-534a-bc07-ec134a69368d")
+	)
+	(wire
+		(pts
+			(xy 130.81 86.36) (xy 137.16 86.36)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "e992f2fc-278f-5c70-aba3-fea47c35e823")
 	)
 	(wire
 		(pts
@@ -5879,7 +5943,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1210C225K1RACTU"
+		(property "MPN" "GCJ32DR72A225KA01L"
 			(at 231.14 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -6125,7 +6189,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1210C225K1RACTU"
+		(property "MPN" "GCJ32DR72A225KA01L"
 			(at 215.9 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -6263,7 +6327,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "100nF/16V"
+		(property "Value" "10nF"
 			(at 142.875 224.79 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -6307,7 +6371,7 @@
 				)
 			)
 		)
-		(property "MPN" "C0603C104K5RACTU"
+		(property "MPN" "CL10B103KB8NNNC"
 			(at 142.24 222.25 0)
 			(hide yes)
 			(show_name no)
@@ -7072,7 +7136,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1210C225K1RACTU"
+		(property "MPN" "GCJ32DR72A225KA01L"
 			(at 96.52 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -7164,7 +7228,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1210C225K1RACTU"
+		(property "MPN" "GCJ32DR72A225KA01L"
 			(at 246.38 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -7333,7 +7397,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1210C225K1RACTU"
+		(property "MPN" "GCJ32DR72A225KA01L"
 			(at 261.62 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -7631,13 +7695,13 @@
 			(uuid "c35e20df-3cd6-5861-affa-6ffd273cd97d")
 		)
 		(pin "1"
-			(uuid "a9179a79-0de3-443c-8964-5a9f1afe1fe1")
+			(uuid "35d8ef77-de02-410e-a9e8-7358d113366d")
 		)
 		(pin "2"
-			(uuid "ce9e3d8f-ba33-41d9-bfcd-44404df58ba8")
+			(uuid "1daa51cd-cbe6-4b3e-8d92-74ce8b587cde")
 		)
 		(pin "6"
-			(uuid "ecfdc03f-b9d3-4d14-8521-d27ab5b327cd")
+			(uuid "fc0d4d67-9a94-4ad4-a7c5-829859f22ada")
 		)
 		(instances
 			(project "PowerBoard_rev3"
@@ -7736,13 +7800,13 @@
 			(uuid "73dd92f1-4a00-575b-a41e-06a7948b8c36")
 		)
 		(pin "3"
-			(uuid "5c09327e-7976-4bcb-9dff-afe049709991")
+			(uuid "37a6f1e2-fd26-423f-82ad-ffe7dbfeb107")
 		)
 		(pin "4"
-			(uuid "a84d2910-c5d0-458b-a709-c9e8cac64ebb")
+			(uuid "90070ba0-427c-41bf-acca-28c5331f3865")
 		)
 		(pin "5"
-			(uuid "0af2a09a-ee86-4882-8e87-7ccc7b21e593")
+			(uuid "d247fe71-c085-4db4-992c-7f94151dc242")
 		)
 		(instances
 			(project "PowerBoard_rev3"
@@ -8180,7 +8244,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1210C225K1RACTU"
+		(property "MPN" "GCJ32DR72A225KA01L"
 			(at 83.82 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -9014,7 +9078,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1210C225K1RACTU"
+		(property "MPN" "GCJ32DR72A225KA01L"
 			(at 200.66 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -9138,7 +9202,7 @@
 				)
 			)
 		)
-		(property "Value" "22k"
+		(property "Value" "30k"
 			(at 68.58 161.29 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -9181,7 +9245,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0722KL"
+		(property "MPN" "RC0603FR-0730KL"
 			(at 68.58 161.29 0)
 			(hide yes)
 			(show_name no)
@@ -9365,7 +9429,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1210C225K1RACTU"
+		(property "MPN" "GCJ32DR72A225KA01L"
 			(at 185.42 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -10145,7 +10209,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1210C225K1RACTU"
+		(property "MPN" "GCJ32DR72A225KA01L"
 			(at 58.42 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -11132,7 +11196,7 @@
 				)
 			)
 		)
-		(property "MPN" "C1210C225K1RACTU"
+		(property "MPN" "GCJ32DR72A225KA01L"
 			(at 71.12 92.71 0)
 			(hide yes)
 			(show_name no)
@@ -12206,7 +12270,7 @@
 				)
 			)
 		)
-		(property "Value" "0"
+		(property "Value" "4.7"
 			(at 140.97 99.06 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12249,7 +12313,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603JR-070RL"
+		(property "MPN" "RC0603FR-074R7L"
 			(at 140.97 96.52 0)
 			(hide yes)
 			(show_name no)

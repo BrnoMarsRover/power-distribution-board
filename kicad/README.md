@@ -70,14 +70,14 @@ it never touches a layout. The values and the reasons for them are in
 |-------|----------|
 | `power_in` | Battery XT90 input, SMCJ45A, bulk capacitance, 2 mΩ Kelvin shunt (Bourns CSS2H-2512K) with INA228, charger input XT60 and pack charge-port XT60 (charging flows through the shunt) |
 | `sw_42d`, `sw_42c` | 42 V drive group and converter-feed group eFuses (TPS48111-Q1, 2 + 1 D2PAK). The drive group has the motor-switch kill FET on EN/UVLO. |
-| `sw_24`, `sw_12`, `sw_5` | Rail eFuses, input TVS, bulk capacitance, input and output voltage sense |
+| `sw_24`, `sw_12`, `sw_5` | Rail eFuses, input TVS, bulk capacitance, input and output voltage sense, over-voltage cut-off (TLV3011B) |
 | `sw_54` | eFuse in front of the 54 V boost |
 | `brake` | Brake chopper on OUT42D: TLV1805 + LM4040 comparator (on 47.5 V, off 45 V), IPB042N10N3G, XT60 to an off-board braking resistor, BRAKE_ACT to the ESP32 |
 | `outputs` | Rail input connectors, 8 × XT90 outputs, and the 24 / 12 / 5 V outputs with their PTCs. JST-XH 54 V output to the Zyxel |
 | `boost54` | LM5122 boost, 30–42 V to 54 V, 100 W |
 | `aux_power` | LM5017 (42 V to 5.3 V, constant on-time with ripple injection), the diode-OR with USB VBUS, and the AP7361C 3.3 V LDO |
 | `mcu` | ESP32-S3-WROOM-1U, USB-C with ESD, host UART on JST-GH, buttons, LEDs, NTC |
-| `can` | TCAN1044AV, split termination on solder jumpers, two Molex CLIK-Mate 4p CAN connectors matching the EPOS4 50/5 (X11 / X12) |
+| `can` | TCAN1044AV, split termination on solder jumpers, two Molex CLIK-Mate 4p CAN connectors |
 | `io` | TCA9535 (switch control), 2 × ADC128D818, motor-switch latch (74LVC1G74) and the rear-panel switch input |
 
 ## Custom parts
@@ -98,14 +98,14 @@ it never touches a layout. The values and the reasons for them are in
 These are the things the generator could not settle on its own:
 
 - [ ] **LM5122 loop.** R_SLOPE and the COMP–FB Type 2 network are computed in `rails.py`
-  (crossover 8–11 kHz). Confirm on the bench with a load step from 0.2 to 1.8 A: the
+  (crossover 3.8–5.3 kHz). Confirm on the bench with a load step from 0.2 to 1.8 A: the
   response should be damped, with no ringing.
 - [x] **Pre-charge FET SOA.** Ramps were cut to stay inside the IPB042N10N3G's DC SOA
   (0.4 A at 42 V). See `docs/design.md` 4.3.
 - [ ] **Bypass-link placement.** Put each eFuse's two bypass holes (M4 on the 42 V groups,
   M3 elsewhere) where a copper strip can be bolted across with the board in the rover,
   and silkscreen "BYPASS: no protection, battery off to fit".
-- [ ] **EPOS4 input capacitance.** maxon doesn't publish it. Measure one drive: it sets the
+- [ ] **Motor input capacitance.** CubeMars doesn't publish it. Measure one actuator: it sets the
   pre-charge ramp time (470 µF per drive is assumed).
 - [ ] **Brake resistor.** Size the off-board resistor (10 Ω / 100 W assumed) to the
   rover's braking energy.

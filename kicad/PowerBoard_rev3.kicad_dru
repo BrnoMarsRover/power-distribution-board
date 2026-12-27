@@ -39,6 +39,15 @@
   (constraint min_resolved_spokes 1)
   (condition "A.Type == 'Pad'"))
 
+# The rule above gives no gap in practice ("opt" is ignored where "min" is 0), so every GND pin sat solid in the planes. That suits the
+# small SMD pads (heat, short ground), but through-hole pins must be solderable: a real 0.4 mm gap and 0.8 mm spokes (2026-12-27).
+(rule "Through-hole pins: thermal reliefs that exist"
+  (constraint zone_connection thermal_reliefs)
+  (constraint thermal_relief_gap (min 0.4mm) (opt 0.4mm))
+  (constraint thermal_spoke_width (min 0.8mm) (opt 0.8mm))
+  (constraint min_resolved_spokes 1)
+  (condition "A.Type == 'Pad' && A.Pad_Type == 'Through-hole' && (A.Library_Link == 'Capacitor_THT:*' || A.Library_Link == 'Connector_JST:*' || A.Library_Link == 'Connector:*' || A.Library_Link == 'Connector_Molex:*')"))
+
 (rule "Hand soldering: power pads connect solid"
   (constraint zone_connection solid)
   (condition "A.Type == 'Pad' && (A.Library_Link == 'Connector_AMASS:*' || A.Library_Link == 'PowerBoard_rev3:XT90*' || A.Library_Link == 'PowerBoard_rev3:DEANS*' || A.Library_Link == 'Package_TO_SOT_SMD:TO-263*' || A.Library_Link == 'Package_TO_SOT_SMD:TO-252*' || A.Library_Link == 'Fuse:*' || A.Library_Link == 'Resistor_SMD:R_2512*' || A.Library_Link == 'PowerBoard_rev3:R_Bourns_CSS2H*' || A.Library_Link == 'PowerBoard_rev3:WireBridge*' || A.Library_Link == 'PowerBoard_rev3:Fuse_*' || A.Library_Link == 'Inductor_SMD:*')"))
@@ -85,3 +94,15 @@
 (rule "Power: sense taps"
   (constraint track_width (min 0.25mm))
   (condition "A.Type == 'Track' && (A.hasNetclass('HV_Bus') || A.hasNetclass('HV_Power') || A.hasNetclass('Power')) && A.intersectsArea('Sense*')"))
+
+# Mounting hardware (2026-12-27): the holes are GND, and only solder mask separates a washer or a nut from the pours around them. H1 has the
+# unfused battery beside it: 5.5 mm from the hole centre (pad radius 3.2 + 2.3). H5 has OUT12: 4.3 mm, clear of a normal 7 mm washer (its neck needs the width).
+(rule "Mounting hole H1: VBAT stays clear of the hardware"
+  (layer outer)
+  (constraint clearance (min 2.3mm))
+  (condition "A.Type == 'Zone' && A.NetName == 'VBAT' && B.Type == 'Pad' && B.Library_Link == 'MountingHole:*'"))
+
+(rule "Mounting hole H5: OUT12 stays clear of the hardware"
+  (layer outer)
+  (constraint clearance (min 1.1mm))
+  (condition "A.Type == 'Zone' && A.NetName == 'OUT12' && B.Type == 'Pad' && B.Library_Link == 'MountingHole:*'"))

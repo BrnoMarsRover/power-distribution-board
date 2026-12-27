@@ -59,7 +59,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "084a4302-8a15-5394-bf69-acacc701e44b")
-		(property "Sheetname" "CAN bus to the EPOS4 drives (TCAN1044AV)"
+		(property "Sheetname" "CAN bus to the motor drives (TCAN1044AV)"
 			(at 96.04 140.58 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -247,7 +247,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "5276bed9-282c-5133-a909-670f1f800c18")
-		(property "Sheetname" "42 V drive group eFuse (3 x XT90, EPOS4)"
+		(property "Sheetname" "42 V drive group eFuse (3 x XT90, motors)"
 			(at 96.04 59.3 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -294,7 +294,7 @@
 			(color 0 0 0 0)
 		)
 		(uuid "7ea6b5eb-b8d9-59c7-a905-2ed248e0ec95")
-		(property "Sheetname" "Brake chopper on the drive output (EPOS4 braking energy)"
+		(property "Sheetname" "Brake chopper on the drive output (motor braking energy)"
 			(at 96.04 99.94 0)
 			(show_name no)
 			(do_not_autoplace no)
@@ -659,5 +659,4 @@
 			(page "1")
 		)
 	)
-	(embedded_fonts no)
 )

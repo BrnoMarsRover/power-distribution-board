@@ -914,7 +914,7 @@
     ],
     [
       "5276bed9-282c-5133-a909-670f1f800c18",
-      "42 V drive group eFuse (3 x XT90, EPOS4)"
+      "42 V drive group eFuse (3 x XT90, motors)"
     ],
     [
       "51cc0ad9-0002-5479-8064-e81411f6b82b",
@@ -934,7 +934,7 @@
     ],
     [
       "7ea6b5eb-b8d9-59c7-a905-2ed248e0ec95",
-      "Brake chopper on the drive output (EPOS4 braking energy)"
+      "Brake chopper on the drive output (motor braking energy)"
     ],
     [
       "fbaa1c03-ea4c-5d10-9beb-3af8a9702fdb",
@@ -954,7 +954,7 @@
     ],
     [
       "084a4302-8a15-5394-bf69-acacc701e44b",
-      "CAN bus to the EPOS4 drives (TCAN1044AV)"
+      "CAN bus to the motor drives (TCAN1044AV)"
     ],
     [
       "a49d71e0-df6f-5957-a2f8-e887a3c1578b",

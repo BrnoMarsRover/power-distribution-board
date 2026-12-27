@@ -2219,6 +2219,12 @@
 		(uuid "b48f27a3-82c0-5e27-9879-4d0d2ba70b3c")
 	)
 	(junction
+		(at 127 147.32)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ba66ec14-ecea-5efe-9980-6242af608756")
+	)
+	(junction
 		(at 238.76 76.2)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -2229,6 +2235,12 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "bea07131-8ccc-5d2f-9ce0-4062b534bd3a")
+	)
+	(junction
+		(at 162.56 76.2)
+		(diameter 0)
+		(color 0 0 0 0)
+		(uuid "ca5294ef-a653-5298-867b-9be261e57a5d")
 	)
 	(junction
 		(at 53.34 76.2)
@@ -2267,6 +2279,16 @@
 			(type default)
 		)
 		(uuid "036af7e3-1218-5567-a751-ca17e76a3d54")
+	)
+	(wire
+		(pts
+			(xy 127 147.32) (xy 241.3 147.32)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "0f7362a8-c255-5987-8614-380963e56dc4")
 	)
 	(wire
 		(pts
@@ -2337,6 +2359,16 @@
 			(type default)
 		)
 		(uuid "2d4ef4dc-a758-5468-b403-6438293ab295")
+	)
+	(wire
+		(pts
+			(xy 162.56 76.2) (xy 171.45 76.2)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "32155236-b58e-53ba-b061-ac77e38b7423")
 	)
 	(wire
 		(pts
@@ -2550,7 +2582,7 @@
 	)
 	(wire
 		(pts
-			(xy 152.4 76.2) (xy 171.45 76.2)
+			(xy 152.4 76.2) (xy 162.56 76.2)
 		)
 		(stroke
 			(width 0)
@@ -2610,7 +2642,7 @@
 	)
 	(wire
 		(pts
-			(xy 45.72 147.32) (xy 241.3 147.32)
+			(xy 45.72 147.32) (xy 127 147.32)
 		)
 		(stroke
 			(width 0)
@@ -2710,6 +2742,26 @@
 	)
 	(wire
 		(pts
+			(xy 184.15 76.2) (xy 184.15 81.28)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "c810b757-eb77-54a8-823a-82659fd75491")
+	)
+	(wire
+		(pts
+			(xy 184.15 88.9) (xy 184.15 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "cb428c22-453f-500e-8c8d-03a8164c41d1")
+	)
+	(wire
+		(pts
 			(xy 35.56 78.74) (xy 35.56 88.9)
 		)
 		(stroke
@@ -2737,16 +2789,6 @@
 			(type default)
 		)
 		(uuid "d699c255-0d00-553a-a0d0-89f744f1242d")
-	)
-	(wire
-		(pts
-			(xy 184.15 76.2) (xy 184.15 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "e5d9c33c-7902-54ab-8707-6ac5e8da8d92")
 	)
 	(wire
 		(pts
@@ -3718,7 +3760,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32ER72A225KA35L"
+		(property "MPN" "GCJ32DR72A225KA01L"
 			(at 121.92 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -3970,6 +4012,98 @@
 			(project "PowerBoard_rev3"
 				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/9e11462f-5137-5894-a3ed-fbdfe3cafb63"
 					(reference "#PWRpowerin011")
+					(unit 1)
+				)
+			)
+		)
+	)
+	(symbol
+		(lib_id "Device:R")
+		(at 184.15 85.09 0)
+		(unit 1)
+		(body_style 1)
+		(exclude_from_sim no)
+		(in_bom yes)
+		(on_board yes)
+		(in_pos_files yes)
+		(dnp no)
+		(uuid "80a4b624-2260-5880-b350-929550c0e794")
+		(property "Reference" "R204"
+			(at 186.69 83.82 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Value" "1k"
+			(at 186.69 86.36 0)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
+			(at 184.15 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Datasheet" ""
+			(at 184.15 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "Description" ""
+			(at 184.15 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(property "MPN" "RC0603FR-071KL"
+			(at 184.15 85.09 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+			)
+		)
+		(pin "1"
+			(uuid "0f54dea3-12c4-5b93-b29b-5fb071e26b50")
+		)
+		(pin "2"
+			(uuid "0f0ec0ee-91f1-5390-aadf-28ec755ef603")
+		)
+		(instances
+			(project "PowerBoard_rev3"
+				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/9e11462f-5137-5894-a3ed-fbdfe3cafb63"
+					(reference "R204")
 					(unit 1)
 				)
 			)
@@ -4451,7 +4585,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32ER72A225KA35L"
+		(property "MPN" "GCJ32DR72A225KA01L"
 			(at 152.4 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -5078,7 +5212,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32ER72A225KA35L"
+		(property "MPN" "GCJ32DR72A225KA01L"
 			(at 106.68 82.55 0)
 			(hide yes)
 			(show_name no)
@@ -5170,7 +5304,7 @@
 				)
 			)
 		)
-		(property "MPN" "GRM32ER72A225KA35L"
+		(property "MPN" "GCJ32DR72A225KA01L"
 			(at 137.16 82.55 0)
 			(hide yes)
 			(show_name no)

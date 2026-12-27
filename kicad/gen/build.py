@@ -243,6 +243,15 @@ CUSTOM = {
         footprint="Package_TO_SOT_SMD:SOT-23-6",
         datasheet="https://www.ti.com/lit/ds/symlink/tlv1805.pdf",
         desc="40 V push-pull comparator, 100 mA output (drives a MOSFET gate), SOT-23-6 (DBV)"),
+    "TLV3011": pinned_symbol(
+        "TLV3011", 7.62, 7.62, [
+            ("4", "IN-", "input", -10.16, 5.08, 0), ("3", "IN+", "input", -10.16, 0, 0),
+            ("5", "REF", "output", -10.16, -5.08, 0),
+            ("1", "OUT", "open_collector", 10.16, 0, 180), ("6", "V+", "power_in", 0, 10.16, 270),
+            ("2", "V-", "power_in", 0, -10.16, 90)],
+        footprint="Package_TO_SOT_SMD:SOT-23-6",
+        datasheet="https://www.ti.com/lit/ds/symlink/tlv3011.pdf",
+        desc="Comparator with 1.242 V reference, open-drain output (7 V), 4 us max, SOT-23-6 (DBV)"),
     "TPS2553": pinned_symbol(
         "TPS2553", 10.16, 7.62, [
             ("1", "IN", "power_in", -12.7, 2.54, 0), ("3", "EN", "input", -12.7, -2.54, 0),
@@ -866,7 +875,17 @@ RAILNET = {"42V-D": "42D", "42V-C": "42C", "24V": "24", "12V": "12", "5V": "5", 
 VIN = {"42V-D": "BUS42", "42V-C": "BUS42", "24V": "VIN24", "12V": "VIN12", "5V": "VIN5", "54V": "BUS42"}
 OUT = {"42V-D": "OUT42D", "42V-C": "OUT42C", "24V": "OUT24", "12V": "OUT12", "5V": "OUT5", "54V": "SW54_OUT"}
 UVLO_ON = {"42V-D": 26, "42V-C": 26, "24V": 18, "12V": 9, "5V": 3.8, "54V": 26}
-TVS_IN = {"24V": "SMBJ26A", "12V": "SMBJ13A", "5V": "SMBJ6.0A"}
+# Rail input TVS: 45 V stand-off on all three since 2026-12-27 (SMBJ26A / 13A / 6.0A before). A buck converter whose
+# high-side switch fails shorted puts the battery (up to 42 V) on its rail input and keeps it there: a TVS that conducts
+# at 42 V would burn. The loads are protected by the over-voltage cut-off below, not by this TVS, and the bulk capacitors
+# are 63 V parts for the same reason.
+TVS_IN = {"24V": "SMBJ45A", "12V": "SMBJ45A", "5V": "SMBJ45A"}
+# Rail over-voltage cut-off (2026-12-27): divider top, bottom and the references of the parts per rail
+# (comparator, R top, R bottom, C filter, C supply, clamp diode)
+OVP = {"24V": (150e3, 6.8e3, ("U25", "R198", "R199", "C145", "C146", None)),
+       "12V": (100e3, 9.1e3, ("U26", "R200", "R201", "C147", "C148", None)),
+       "5V": (82e3, 22e3, ("U27", "R202", "R203", "C149", "C150", "D34"))}
+OVP_VREF = 1.242
 
 
 def divider_bottom(top, v_full, v_adc=2.4):
@@ -896,7 +915,7 @@ def sheet_power_in():
     for x in (76.2, 91.44):
         hang(sh, CP(sh, "100uF/100V", "VBAT", "GND", fp="CPR12", rot=0, MPN="EEU-FC2A101"), (x, Y))
     for x in (106.68, 121.92, 137.16, 152.4):
-        hang(sh, C(sh, 2.2e-6, "VBAT", "GND", fp="C1210", volt=100, rot=0, MPN="GRM32ER72A225KA35L"), (x, Y))
+        hang(sh, C(sh, 2.2e-6, "VBAT", "GND", fp="C1210", volt=100, rot=0, MPN="GCJ32DR72A225KA01L"), (x, Y))
 
     # 4-terminal shunt (Kelvin land pattern) with the INA228 input filter straight below its sense fingers
     rs = sh.add("Device:R_Shunt", "R", "1m 5W", FP["SHUNT2512K"],
@@ -911,12 +930,16 @@ def sheet_power_in():
     at_pin(cf, 1, (PIN(rp, 2)[0], PIN(rp, 2)[1] + 2.54))
     U = sh.add("PowerBoard_rev3:INA228", "U", "INA228AIDGSR", "Package_SO:TSSOP-10_3x3mm_P0.5mm",
                {1: "GND", 2: "GND", 3: "INA_ALERT", 4: "I2C_SDA", 5: "I2C_SCL", 6: "+3V3", 7: "GND",
-                8: "BUS42", 9: "L:INA_N", 10: "L:INA_P"}, fields={"MPN": "INA228AIDGSR"})
+                8: "L:INA_VB", 9: "L:INA_N", 10: "L:INA_P"}, fields={"MPN": "INA228AIDGSR"})
     at_pin(U, 10, (PIN(rp, 2)[0], 127.0))
     P = lambda n: PIN(U, n)
     W(PIN(rp, 2), P(10))
     W(PIN(rn, 2), P(9))
-    W((P(8)[0], Y), P(8))
+    # 1 k in the VBUS tap (2026-12-27): pins 7 (GND) and 8 sit 0.2 mm apart, and dirt there would otherwise bridge the
+    # fused battery itself. The pin draws about 40 uA (1 M input), so the reading drops 0.1 %.
+    rv = fixed(hang(sh, R(sh, 1e3, "BUS42", "L:INA_VB", rot=0), (P(8)[0], Y), gap=5.08, gnd=False), "R204")
+    rv.label_at = {"Reference": (2.54, -1.27), "Value": (2.54, 1.27)}
+    W(PIN(rv, 2), P(8))
 
     # supply, I2C, alert pull-up
     vs = P(6)
@@ -968,7 +991,7 @@ def sheet_switch(r):
     n = RAILNET[r["name"]]
     vin, out = VIN[r["name"]], OUT[r["name"]]
     on = r["default_on"]
-    title = {"42V-D": "42 V drive group eFuse (3 x XT90, EPOS4)",
+    title = {"42V-D": "42 V drive group eFuse (3 x XT90, motors)",
              "42V-C": "42 V converter-feed group eFuse (2 x XT90)",
              "24V": "24 V rail eFuse", "12V": "12 V rail eFuse (feeds the Orin)", "5V": "5 V rail eFuse",
              "54V": "54 V supply eFuse (input of the LM5122 boost)"}[r["name"]]
@@ -981,6 +1004,10 @@ def sheet_switch(r):
     if r["name"] == "42V-D":
         notes.append("Motor switch (rear panel): MOTOR_KILL from the latch in the io sheet pulls EN/UVLO low through Q_EN; "
                      "the main and pre-charge FETs turn off in hardware.")
+    if r["name"] in OVP:
+        rt_, rb_, u_ = *OVP[r["name"]][:2], OVP[r["name"]][2][0]
+        notes.append(f"{u_}: over-voltage cut-off. Above {OVP_VREF * (1 + rt_ / rb_):.1f} V at the rail input it pulls EN low and both FETs open "
+                     "within about 12 us, for as long as the fault lasts (a shorted converter).")
     sh = Sheet(f"sw_{n.lower()}", title, notes, drawn=True)
     W, M = sh.wire, sh.mark
     gnd = lambda pt: M("gnd", pt)
@@ -1054,6 +1081,8 @@ def sheet_switch(r):
         gnd(PIN(qe, 2))
         W(PIN(qe, 1), (43.18, 144.78))
         lab(gate_net, (43.18, 144.78), 180)
+    if r["name"] in OVP:
+        lab("L:EN", (69.85, 139.7), 0)
     if r["name"] in ("42V-D", "42V-C"):     # routing review 2026-12-06: EN runs 30 mm over the switched output
         W((73.66, 142.24), (78.74, 142.24))
         fixed(hang(sh, C(sh, 10e-9, en, "GND", rot=0), (78.74, 142.24)), {"42V-D": "C127", "42V-C": "C128"}[r["name"]])
@@ -1119,12 +1148,14 @@ def sheet_switch(r):
     xp = xs[-1] + 33.02
     # R_PRE in the pre-charge FET's source (2026-11-29): the TPS48111 does not turn G off on an over-current or
     # short-circuit trip (SLUSEE5E 8.3.3), so the source resistor limits the FET to (V(BST-SRC) - VGS) / R_PRE,
-    # 0.5-0.7 A with 15 R, even into a shorted output; firmware aborts a pre-charge that does not raise VSNS_OUT.
-    # 42 V groups: 15 R keeps the 0.41 A C_g ramp (0.73 J in the resistor per start). Rails: 22 R, so their faster C_g
-    # ramp is cut to 0.33-0.49 A (at most 0.73 J) and a short costs the FET at most 12 W.
-    # Vishay's pulse-proof CRCW-HP since 2026-12-09: the plain CRCW2512 / RC2512 were at or over Vishay's pulse-load
-    # curve on every start (datasheet pass); the HP's continuous-pulse rating covers it.
-    r_pre, pre_mpn = (15, "CRCW251215R0FKEGHP") if r["v"] > 30 else (22, "CRCW251222R0FKEGHP")
+    # 0.7-1.1 A with 10 R, even into a shorted output; firmware aborts a pre-charge that does not raise VSNS_OUT.
+    # 42 V groups: 10 R since 2026-12-27 (was 15 R). Motor drives and the Zyxel start drawing power while the output is
+    # still ramping; 15 R left 0.6 A for them, which eight actuators at more than 1 W each would have stalled. Into a
+    # short the FET sees 0.9 A at 33 V, under its DC SOA line (about 1.2 A). Rails: 22 R, so their faster C_g ramp is cut
+    # to 0.33-0.49 A (at most 0.73 J) and a short costs the FET at most 12 W.
+    # Yageo SR2512 (anti-surge, 2 W) since 2026-12-27: LCSC stocks it, unlike Vishay's CRCW-HP, so the assembled board
+    # needs no hand-fitted part.
+    r_pre, pre_mpn = (10, "SR2512JK-7W10RL") if r["v"] > 30 else (22, "SR2512FK-7W22RL")
     qp = FET(sh, r["fet"], "L:GPRE", "L:DRN", "L:PRE" if new else out, at=(xp, yQ))
     W(PIN(qp, 2), (PIN(qp, 2)[0], yR))
     if not new:
@@ -1231,7 +1262,7 @@ def sheet_switch(r):
         hang(sh, DZ(sh, TVS_IN[r["name"]], vin, "GND", rot=270, MPN=TVS_IN[r['name']]),
              (30.48, yR), gap=3.81)
         for x in (45.72, 58.42):
-            hang(sh, CP(sh, "47uF/35V", vin, "GND", fp="CPR6", rot=0, MPN="EEU-FC1V470"), (x, yR), gap=3.81)
+            hang(sh, CP(sh, "47uF/63V", vin, "GND", fp="CPR6", rot=0, MPN="63ZLH47MEFC6.3X11"), (x, yR), gap=3.81)
         xd = 71.12
         rit = R(sh, 100e3, vin, f"VSNS_IN_{n}", at=(xd, 110.49), rot=0)
         rib = R(sh, divider_bottom(100e3, r["v"] * 1.25), f"VSNS_IN_{n}", "GND", at=(xd, 134.62), rot=0)
@@ -1243,6 +1274,50 @@ def sheet_switch(r):
         cvi = C(sh, 10e-9, f"VSNS_IN_{n}", "GND", at=(xd + 5.08, 130.81), rot=0)
         W((xd, 127.0), PIN(cvi, 1))
         gnd(PIN(cvi, 2))
+    if r["name"] in OVP:
+        # Over-voltage cut-off (2026-12-27). The comparator watches the rail INPUT, so the eFuse stays off for as long as
+        # the fault lasts, and pulls EN/UVLO (not only INP) low, because INP_G stays high while a rail is on and the
+        # pre-charge FET would keep feeding the fault. EN below 0.3 V (V(ENF) min) turns both FETs off within 6 us (tPD
+        # max, SLUSEE5E 6.6); the comparator takes 4 us at most, the 220 pF filter 1.4-3.8 us.
+        # +3V3 supplies it: no rail can be on without +3V3 (INP / INP_G come from the expander).
+        # 5 V rail: D34 holds IN- (7 V abs. max) at about 4 V when VIN5 sits at 42 V.
+        rt_, rb_, (u_, r1_, r2_, c1_, c2_, d_) = OVP[r["name"]]
+        xo, yo = 48.26, 50.8
+        # sensed at the FETs' drain (behind the shunt, 20 mV from the input): the bypass bridge's pin is the nearest tap
+        lab("L:DRN", (xo - 7.62, yo), 180)
+        W((xo - 7.62, yo), (xo, yo))
+        rt = fixed(hang(sh, R(sh, rt_, "L:DRN", "L:OVS", rot=0), (xo, yo), gnd=False), r1_)
+        yn = PIN(rt, 2)[1] + 2.54
+        W(PIN(rt, 2), (xo, yn))
+        fixed(hang(sh, R(sh, rb_, "L:OVS", "GND", rot=0), (xo, yn)), r2_)
+        cf = fixed(C(sh, 220e-12, "L:OVS", "GND", rot=0), c1_)
+        at_pin(cf, 1, (xo + 10.16, yn + 2.54))
+        W((xo + 10.16, yn), PIN(cf, 1))
+        gnd(PIN(cf, 2))
+        uo = fixed(sh.add("PowerBoard_rev3:TLV3011", "U", "TLV3011B", "Package_TO_SOT_SMD:SOT-23-6",
+                          {1: en, 2: "GND", 3: "L:OVREF", 4: "L:OVS", 5: "L:OVREF", 6: "+3V3"},
+                          fields={"MPN": "TLV3011BIDBVR"}), u_)
+        at_pin(uo, 4, (xo + 38.1, yn))
+        W((xo, yn), PIN(uo, 4))
+        p3, p5 = PIN(uo, 3), PIN(uo, 5)
+        W(p3, (p3[0] - 2.54, p3[1]), (p3[0] - 2.54, p5[1]), p5)
+        gnd(PIN(uo, 2))
+        vp = PIN(uo, 6)
+        W(vp, (vp[0], vp[1] - 5.08))
+        v33((vp[0], vp[1] - 5.08))
+        cs = fixed(C(sh, 100e-9, "+3V3", "GND", rot=0), c2_)
+        at_pin(cs, 1, (vp[0] + 30.48, vp[1] - 2.54))
+        W((vp[0], vp[1] - 2.54), PIN(cs, 1))
+        gnd(PIN(cs, 2))
+        po = PIN(uo, 1)
+        W(po, (po[0] + 7.62, po[1]))
+        lab("L:EN", (po[0] + 7.62, po[1]), 0)
+        if d_:
+            dc = fixed(sh.add("Device:D", "D", "1N4148W", FP["SOD123"], {1: "+3V3", 2: "L:OVS"}, rot=270,
+                              fields={"MPN": "1N4148W-7-F"}), d_)
+            at_pin(dc, 2, (xo + 20.32, yn))
+            W(PIN(dc, 1), (PIN(dc, 1)[0], PIN(dc, 1)[1] - 2.54))
+            v33((PIN(dc, 1)[0], PIN(dc, 1)[1] - 2.54))
     return sh
 
 
@@ -1250,10 +1325,10 @@ CUSTOM_FP_TPS = "PowerBoard_rev3:TI_DGX0019A_VSSOP-19"
 
 
 def sheet_brake():
-    """Brake chopper on the drive-group output: dumps EPOS4 braking energy into an external resistor
+    """Brake chopper on the drive-group output: dumps the motors' braking energy into an external resistor
     when the bus climbs above what a full battery can explain."""
-    sh = Sheet("brake", "Brake chopper on the drive output (EPOS4 braking energy)", [
-        "On at 47.5 V, off at 45.0 V: above a full pack (42 V), below the SMCJ45A (50 V min) and the EPOS4 50/5 (56 V abs. max, cutout 58 V).",
+    sh = Sheet("brake", "Brake chopper on the drive output (motor braking energy)", [
+        "On at 47.5 V, off at 45.0 V: above a full pack (42 V), below the SMCJ45A (50 V min) and the CubeMars actuators' 52 V supply limit.",
         "Hardware only: TLV1805 compares OUT42D against an LM4040 2.5 V reference and drives Q_BR directly. Runs from OUT42D through a 12 V zener,",
         "so it also works with the drive eFuse off (braking current then reaches OUT42D through the main FETs' body diodes).",
         "R_BRAKE is off-board on a heatsink (e.g. 10 ohm 100 W: 4.7 A at 47 V). BRAKE_ACT tells the ESP32 (IO39); firmware logs it and",
@@ -1338,7 +1413,7 @@ def sheet_outputs():
         "Male connectors are inputs (the cable side is the source), female are outputs. Pin 1 = +.",
         "Check every connector footprint's pin 1 against the housing's + marking before ordering.",
         "PTC per 24 / 12 / 5 V output: 3 A hold. Device cables must carry the PTC trip current (AWG 20 or heavier).",
-        "OUT42D = drive group (3 x XT90, two EPOS4 50/5 per XT90). OUT42C = 2 converter feeds; one is Y-split in "
+        "OUT42D = drive group (3 x XT90 for the CubeMars actuators, split in the harness). OUT42C = 2 converter feeds; one is Y-split in "
         "the harness for the third converter."],
         drawn=True)
     W, gnd, v33, lab = marks(sh)
@@ -1477,7 +1552,7 @@ def sheet_boost():
     W((134.62, yi), PIN(ql, 2))
     gnd(PIN(ql, 3))
     # 0R at the low-side gate (fit 2.2-3.3R if the switch node rings), routing review 2026-12-06
-    rlo = fixed(R(sh, "0", "L:LO", "L:LOG", MPN="RC0603JR-070RL"), "R185")
+    rlo = fixed(R(sh, 4.7, "L:LO", "L:LOG"), "R185")       # 4.7 R since 2026-12-27 (was 0): less overshoot on Q24
     at_pin(rlo, 2, PIN(ql, 1))
     W(P(16), (P(16)[0], PIN(ql, 1)[1]), PIN(rlo, 1))
     # (an RC snubber footprint was considered: no room at Q23 without moving the power stage; R185 slows the edge)
@@ -1579,7 +1654,7 @@ def sheet_boost():
     # 54 V over-voltage trip (review D3, 2026-12-09), independent of the LM5122's FB divider: if R130 (FB top) opens,
     # nothing else limits OUT54 below D14's 64.4 V. R196 / R197 (100k / 4.3k, own tap on the OUT54 pour) into an
     # ATL431 (2.5 V; 2.46-2.54 V over temperature, Iref <= 150 nA): trips at 60.6 V nominal, 58.4-62.8 V worst case
-    # (boost max ~55.4 V). C142 (100 nF, 0.4 ms) rides out load steps. Runs from the LM5122's own VCC (7.5 V), which
+    # (boost max ~55.4 V). C142 (10 nF, 0.04 ms; 100 nF until 2026-12-27, which let OUT54 reach 70 V before the trip) filters noise. Runs from the LM5122's own VCC (7.5 V), which
     # exists exactly while the boost can switch (no +3V3 reaches this corner of the board). On a trip the ATL431 sinks
     # ~0.4 mA through Q28B's input (PNP, pre-biased 10k/10k), which drives Q28A (NPN) to pull UVLO low next to Q25:
     # the LM5122 shuts down, VCC decays, the trip lets go and the boost restarts with soft-start. It hiccups until
@@ -1592,7 +1667,7 @@ def sheet_boost():
     yr = PIN(rt, 2)[1] + 2.54
     W(PIN(rt, 2), (xd, yr), (xd + 5.08, yr))
     fixed(hang(sh, R(sh, 4.3e3, "L:OVP_REF", "GND", rot=0), (xd, yr)), "R197")
-    fixed(hang(sh, C(sh, 100e-9, "L:OVP_REF", "GND", volt=16, rot=0), (xd + 5.08, yr)), "C142")
+    fixed(hang(sh, C(sh, 10e-9, "L:OVP_REF", "GND", rot=0), (xd + 5.08, yr)), "C142")
     xt = xd - 10.16
     ut = fixed(sh.add("Reference_Voltage:TL431DBZ", "U", "ATL431AIDBZR", "Package_TO_SOT_SMD:SOT-23",
                       {1: "L:OVP_K", 2: "L:OVP_REF", 3: "GND"}, mirror=True, fields={"MPN": "ATL431AIDBZR"}), "U24")
@@ -1644,7 +1719,7 @@ def sheet_aux():
     lab("BUS42", (25.4, yr), 180)
     W((25.4, yr), P(2))
     for x in (35.56, 48.26):
-        hang(sh, C(sh, 2.2e-6, "BUS42", "GND", fp="C1210", volt=100, rot=0, MPN="GRM32ER72A225KA35L"), (x, yr))
+        hang(sh, C(sh, 2.2e-6, "BUS42", "GND", fp="C1210", volt=100, rot=0, MPN="GCJ32DR72A225KA01L"), (x, yr))
     # RON, UVLO-top and ripple resistors in 0805 (150 V rating; ~50 V across them): they fit the pocket at U11's pins
     ron = hang(sh, R(sh, 150e3, "BUS42", "L:RON", fp="R0805", rot=0), (78.74, yr), gap=0, gnd=False)
     W(P(4), PIN(ron, 2))
@@ -1856,7 +1931,7 @@ def sheet_mcu():
     p5 = PIN(esd, 5)
     W(p5, (p5[0], p5[1] - 5.08), (p5[0] - 2.54, p5[1] - 5.08))
     lab("+5V_LOGIC", (p5[0] - 2.54, p5[1] - 5.08), 180)
-    fixed(hang(sh, R(sh, 4.7e3, "VBUS_USB", "GND", rot=0), (312.42, Pj("A4")[1])), "R195")
+    fixed(hang(sh, R(sh, 1e3, "VBUS_USB", "GND", rot=0), (312.42, Pj("A4")[1])), "R195")
     gnd(PIN(esd, 2))
     for n, net in ((6, "USB_DN"), (4, "USB_DP")):
         W(PIN(esd, n), (299.72, PIN(esd, n)[1]))
@@ -2009,7 +2084,7 @@ def sheet_mcu():
     for k, net, ref, cn in ((0, "DISP_SCK", "R189", "DSCK_C"), (1, "DISP_MOSI", "R190", "DMOSI_C"), (3, "DISP_CS", "R192", "DCS_C")):
         pin = PIN(jd, 2 + k)
         yr, xb = 180.34 + 5.08 * k, xd - 12.7 + 2.54 * k
-        rr = fixed(R(sh, 100, net, "L:" + cn), ref)
+        rr = fixed(R(sh, 1e3, net, "L:" + cn), ref)       # 1 k since 2026-12-27: 5V_EXT sits beside SCK in J40
         at_pin(rr, 2, (xd - 20.32, yr))
         W(PIN(rr, 2), (xb, yr), (xb, pin[1]), pin)
         W(PIN(rr, 1), (PIN(rr, 1)[0] - 5.08, yr))
@@ -2024,14 +2099,13 @@ def sheet_mcu():
 
 
 def sheet_can():
-    sh = Sheet("can", "CAN bus to the EPOS4 drives (TCAN1044AV)", [
+    sh = Sheet("can", "CAN bus to the motor drives (TCAN1044AV)", [
         "Bus pins survive +-58 V faults internally. No external TVS: a 24 V CAN TVS would conduct if a CAN wire touched 42 V.",
         "Split termination enabled by closing both solder jumpers (only at a bus end).",
         "STB has an internal pull-up: the transceiver stays in standby (bus silent) until the ESP32 drives STB low.",
-        "Connectors match the EPOS4 50/5 X11 / X12: Molex CLIK-Mate 4p (1 CAN_H, 2 CAN_L, 3 GND, 4 shield), "
-        "so maxon's CAN-CAN cable 520858 plugs straight in. Board header 502585-0470 mates with plug 502578-0400.",
-        "Terminate both bus ends only: here with the jumpers if the board is an end, on the last EPOS4 with "
-        "DIP switch SW1 position 7 (120 ohm). Source: EPOS4 50/5 Hardware Reference 2023-07, section 3.3.11."],
+        "Two Molex CLIK-Mate 4p for daisy-chaining (1 CAN_H, 2 CAN_L, 3 GND, 4 shield): header 502585-0470, plug 502578-0400.",
+        "CubeMars actuators carry CAN in their power plug and run at 1 Mbit/s. Terminate both bus ends only (120 ohm): here "
+        "with the jumpers if the board is an end, in the harness at the far end."],
         drawn=True)
     W, gnd, v33, lab = marks(sh)
     U = sh.add("PowerBoard_rev3:TCAN1044AV", "U", "TCAN1044AVDRQ1", "Package_SO:SOIC-8_3.9x4.9mm_P1.27mm",
@@ -2170,25 +2244,27 @@ def sheet_io():
     W(Q(3), (172.72, Q(3)[1]))
     lab("MOTOR_KILL", (172.72, Q(3)[1]), 0)
 
-    # --- motor-switch loop (JST-XH like the other harness headers; 2 oz rules out PH): +3V3 -> 1k -> switch (closed = run) -> 10k to GND; filtered into MOTOR_OK and the CLR RC
+    # --- motor-switch loop (JST-XH like the other harness headers; 2 oz rules out PH): +3V3 -> 150 -> switch (closed = run) -> 1k to GND; filtered into MOTOR_OK and the CLR RC
     yl = 198.12
     j = CONN2(sh, "B2B-XH-A(LF)(SN) (motor switch)", "XH2", "L:ESRC", "L:ELOOP", mirror=True)
     j.fields["MPN"] = "B2B-XH-A(LF)(SN)"
     at_pin(j, 2, (40.64, yl))
     W(PIN(j, 1), (48.26, PIN(j, 1)[1]))
-    rsrc = R(sh, 1e3, "+3V3", "L:ESRC", rot=0)
+    # 150 R / 1 k since 2026-12-27 (was 1 k / 10 k): about 3 mA through the loop, because silver switch contacts need a few
+    # milliamps to stay clean (LAS1-AGQ: 3 V, 5 mA reference minimum), and the latch clears in 2-4 ms instead of 13-23 ms
+    rsrc = R(sh, 150, "+3V3", "L:ESRC", rot=0)
     at_pin(rsrc, 2, (48.26, PIN(j, 1)[1]))
     v33(PIN(rsrc, 1))
     re1 = R(sh, 1e3, "L:ELOOP", "MOTOR_OK")
     at_pin(re1, 1, (63.5, yl))
     W(PIN(j, 2), PIN(re1, 1))
-    hang(sh, R(sh, 10e3, "L:ELOOP", "GND", rot=0), (55.88, yl))
+    hang(sh, R(sh, 1e3, "L:ELOOP", "GND", rot=0), (55.88, yl))
     # 100 k / 1 uF (was 1 M / 100 nF, same 0.1 s; 2026-12-09): U19's +-5 uA datasheet input leakage through 1 M could
     # hold the node under VT+, so the latch would never be released
     r1m = R(sh, 100e3, "MOTOR_OK", "L:CLR_RC")
     at_pin(r1m, 1, (83.82, yl))
     W(PIN(re1, 2), PIN(r1m, 1))
-    hang(sh, C(sh, 100e-9, "MOTOR_OK", "GND", rot=0), (76.2, yl))
+    hang(sh, C(sh, 1e-6, "MOTOR_OK", "GND", volt=16, rot=0), (76.2, yl))
     # low-leakage switching diode (was a 1N5819HW Schottky, 2026-11-29): its 10-50 uA reverse leakage beat R169's
     # 3 uA and cut the 100 ms power-up hold-off to a few ms
     dc = sh.add("Device:D", "D", "1N4148W", FP["SOD123"], {1: "MOTOR_OK", 2: "L:CLR_RC"}, fields={"MPN": "1N4148W-7-F"})
@@ -2328,17 +2404,17 @@ def sheet_io():
         W(PIN(k, n_), (116.84, PIN(k, n_)[1]))
         lab(net, (116.84, PIN(k, n_)[1]), 0)
 
-    # button sense (pole 2): 10k pull-up, 1k / 100 nF filter; PWR_BTN low = button ON
+    # button sense (pole 2): 1k pull-up, 1k / 1 uF filter; PWR_BTN low = button ON
     ys = 241.3
     lab("L:BTN_SNS", (139.7, ys), 180)
-    rpu = R(sh, 10e3, "+3V3", "L:BTN_SNS", rot=0)
+    rpu = R(sh, 1e3, "+3V3", "L:BTN_SNS", rot=0)       # 1 k since 2026-12-27: 3.3 mA keeps the contact clean
     at_pin(rpu, 2, (144.78, ys))
     W((139.7, ys), PIN(rpu, 2))
     v33(PIN(rpu, 1))
     rf = R(sh, 1e3, "L:BTN_SNS", "PWR_BTN")
     at_pin(rf, 1, (149.86, ys))
     W(PIN(rpu, 2), PIN(rf, 1))
-    hang(sh, C(sh, 100e-9, "PWR_BTN", "GND", rot=0), (162.56, ys))
+    hang(sh, C(sh, 1e-6, "PWR_BTN", "GND", volt=16, rot=0), (162.56, ys))
     W(PIN(rf, 2), (172.72, ys))
     lab("PWR_BTN", (172.72, ys), 0)
     return sh

@@ -13,12 +13,12 @@ není vyrobená. KiCad 10, 4 vrstvy, 150 × 150 mm.
 ## Spínané větve (5× eFuse)
 - Každou větev tvoří řadič TPS48111-Q1, výkonové N-MOSFETy IPB042N10N3G a bočník.
 - Větve:
-  - 42 V pohony: 3× XT90 (EPOS4)
+  - 42 V pohony: 3× XT90 (motory CubeMars)
   - 42 V napájení měničů: 2× XT90
   - 24 V: 6× Deans T
   - 12 V: 6× XT60
   - 5 V: 6× XT30
-- Externí měniče (24 V 300 W, 12 V 150 W, 5 V 150 W) se vracejí zpět na desku a teprve odtud jdou přes eFuse na
+- Externí měniče (24 V 360 W, 12 V 120 W, 5 V 50 W) se vracejí zpět na desku a teprve odtud jdou přes eFuse na
   výstupy.
 - Náběh výstupu (pre-charge) obstarává druhý MOSFET s omezovacím rezistorem, takže hlavní tranzistor nikdy nepracuje
   v lineárním režimu.
@@ -26,6 +26,8 @@ není vyrobená. KiCad 10, 4 vrstvy, 150 × 150 mm.
   - nadproud s časovačem 0,5 s a zablokováním větve
   - zkratová ochrana 1,2 µs u větví napájených přímo z baterie
   - hlídání teploty MOSFETu
+  - přepěťová ochrana 24, 12 a 5 V větve: když se měnič prorazí a pustí na výstup napětí baterie, větev se do
+    zhruba 12 µs odpojí (práh 28,6 / 14,9 / 5,9 V)
 - Každá větev měří proud (IMON) a napětí na vstupu i výstupu.
 - Po zapnutí jsou všechny větve vypnuté. Zapíná je postupně ESP32.
 - Každý 24/12/5 V výstup má svou PTC pojistku. Zatím nejsou osazené: dimenzují se, až budou známé zátěže.
@@ -36,7 +38,7 @@ není vyrobená. KiCad 10, 4 vrstvy, 150 × 150 mm.
 - Hardwarová přepěťová ochrana vypne boost nad zhruba 60 V.
 
 ## Brzdný chopper
-- Při brzdění vracejí EPOS4 energii do 42 V větve pohonů. Když ji baterie nepřijme, chopper připne externí brzdný
+- Při brzdění vracejí motory energii do 42 V větve pohonů. Když ji baterie nepřijme, chopper připne externí brzdný
   rezistor (XT60). Spíná při 47,5 V a vypíná při 45 V.
 - Je čistě hardwarový (komparátor TLV1805). Svůj stav hlásí do ESP32.
 
@@ -57,7 +59,7 @@ není vyrobená. KiCad 10, 4 vrstvy, 150 × 150 mm.
   - 2× ADC128D818 pro proudy a napětí větví
   - INA228 pro baterii
 - UART 3,3 V přímo do Jetsonu AGX Orin (JST-XH 3pin, s ESD ochranou).
-- CAN (TCAN1044AV) pro EPOS4: 2× Molex CLIK-Mate, zakončovací rezistor na pájecích propojkách.
+- CAN (TCAN1044AV) pro motory: 2× Molex CLIK-Mate, zakončovací rezistor na pájecích propojkách.
 - USB-C pro programování a ladění.
 - Bluetooth LE pro ovladač Xbox (Bluepad32).
 
@@ -75,10 +77,11 @@ není vyrobená. KiCad 10, 4 vrstvy, 150 × 150 mm.
 2. TVS diody na sběrnici a na vstupech větví.
 3. Zkratová ochrana 42 V větví (1,2 µs).
 4. Proudové omezení externích měničů.
-5. Nadproud eFuse jednotlivých větví (0,5 s, zablokování).
-6. PTC pojistka na každém výstupu.
-7. Hlídání teploty MOSFETů.
-8. Firmware: opakované pokusy, hlášení událostí, telemetrie.
+5. Přepěťová ochrana 24, 12 a 5 V větví (asi 12 µs).
+6. Nadproud eFuse jednotlivých větví (0,5 s, zablokování).
+7. PTC pojistka na každém výstupu.
+8. Hlídání teploty MOSFETů.
+9. Firmware: opakované pokusy, hlášení událostí, telemetrie.
 
 ## Kde co najít (v repozitáři)
 - Schéma: `pdf/PowerBoard_rev3_schematic.pdf`

@@ -40,10 +40,6 @@ SUBSTITUTE = {
     # JLC BOM match 2026-12-09 (12 / 68 needed, 11 / 5 in stock under the KEMET codes)
     "C0603C105K3RACTU": ("C29936", "Samsung CL10B105KA8NNNC", "1 uF 25 V X7R 0603"),
     "C0603C104K5RACTU": ("C14663", "Yageo CC0603KRX7R9BB104", "100 nF 50 V X7R 0603 (JLC basic part)"),
-    # AP7361C-33ER-13 out of stock: TLV1117LV33DCYR has the same SOT-223 pinout (SLVSBR8 Table 5-1: 1 GND, 2 + tab
-    # OUT, 3 IN), 1 A, 230 mV dropout at 500 mA, ceramic-stable; VIN max 5.5 V (6 V abs) vs +5V_LOGIC <= ~5.3 V
-    "AP7361C-33ER-13": ("C15578", "TI TLV1117LV33DCYR", "3.3 V 1 A LDO, same SOT-223 pinout (1 GND, 2/tab OUT, 3 IN)"),
-    "EEU-FC1V470": ("C88836", "Rubycon 35YXF47MEFC6.3X11", "47 uF 35 V low-impedance, same 6.3 x 11 mm, 2.5 mm pitch"),
     "EEU-FC2A101": ("C5110675", "Rubycon 100ZLJ100M12.5X16", "100 uF 100 V low-impedance (FC class), 12.5 mm, 5 mm pitch"),
     "SMD2920B300TF/30": ("C22446884", "2920L300/30GR (LUTE)", "2920, 3 A hold / 5 A trip, 30 V, 12-48 mOhm (24 V outputs)"),
     "MF-LSMF300/16X-2": ("C719172", "Bourns MF-LSMF300/24X-2", "same Bourns family, 3 A hold, 24 V rated (12 V outputs)"),
@@ -60,12 +56,10 @@ SUBSTITUTE = {
     "RC0603FR-0762KL": ("C23221", "UniOhm 0603WAF6202T5E", "62 k 1 % 0603"),
     "ERJ-6ENF60R4V": ("C72998", "UniOhm 0805W8F604JT5E", "60.4 Ohm 1 % 0805"),
     # added 2026-11-29 (schematic review): the stocked code of the same series, or an equivalent
-    # the pulse-proof CRCW-HP (2026-12-09) is not stocked at LCSC: the plain 2512 is at its pulse-load limit (datasheet
-    # pass), so on a JLC order fit the HP parts by hand or accept the derating
-    "CRCW251215R0FKEGHP": ("C3009010", "Vishay CRCW251215R0JNEG", "plain 2512, 5 %: NOT pulse-rated like the HP part"),
-    "CRCW251222R0FKEGHP": ("C137007", "Yageo RC2512JK-0722RL", "plain 2512, 5 %: NOT pulse-rated like the HP part"),
-    "B340A-13-F": ("C8678", "MDD SS34 (SMA)", "40 V 3 A Schottky in SMA (DO-214AC), the B340A's package"),
+    # 2026-12-27: LCSC's SN74LVC1G17DBVR code is a clone; the Diodes part is the same function and pinout in SOT-23-5
+    "SN74LVC1G17DBVR": ("C151394", "Diodes 74LVC1G17W5-7", "Schmitt buffer, SOT-23-5 (SOT-25), same pinout; the TI code there is a clone"),
     "C0603C224K3RACTU": ("C106857", "Yageo CC0603KRX7R8BB224", "220 nF 25 V X7R 0603"),
+    "RC0603FR-07845KL": ("C4352251", "Stackpole RMCF0603FT845K", "845 k 1 % 0603 (17 of the Yageo left)"),
     # added 2026-12-08 (fan header): LCSC lists the earlier revision of the same Bourns part
     "MF-MSMF075/24X-2": ("C208467", "Bourns MF-MSMF075/24-2", "same part, earlier revision: 0.75 A hold / 1.5 A trip, 24 V, 1812 (fan supply)"),
 }
@@ -73,10 +67,8 @@ SUBSTITUTE = {
 # ones stay with JLC: USB-C J32 (0.5 mm pins), the CAN CLIK-Mates J34 / J35
 HAND_FIT_KEEP = {"J32", "J34", "J35"}
 hand_fit = lambda ref: ref.startswith("J") and ref not in HAND_FIT_KEEP
-GLOBAL = {"MSS1583-223MED": "boost inductor L1 (Coilcraft): no stock (2026-12-09)",
-          "CSS2H-2512R-L500F": "input shunt R5 (Bourns 0.5 mOhm Kelvin): 1 in stock, 2 needed (2026-12-09)",
-          "TL3342F160QG": "BOOT / RESET buttons SW1, SW2 (E-Switch): no stock (2026-12-09), 4 needed",
-          "74LVC1G74DP,125": "motor-kill latch U18 (Nexperia, TSSOP-8 SOT505-2): 2 in stock, 5 needed (JLC minimum)"}
+GLOBAL = {"MSS1583-223MED": "boost inductor L1 (Coilcraft): no stock (2026-12-27)",
+          "CSS2H-2512R-L500F": "input shunt R5 (Bourns 0.5 mOhm Kelvin): 1 in stock, 2 needed (2026-12-27)"}
 
 
 def refs(s):
@@ -211,9 +203,10 @@ def main():
              "| Remove order number | as you like (there is no free spot marked for it) |",
              "| PCB Assembly | Both sides; Standard PCBA; assemble 2 of the 5 |",
              "| Tooling holes | Added by JLC |",
-             "", "Spacing: 2 oz outer copper is 8/8 mil at JLC. The smallest copper gaps are 0.200 mm (7.9 mil), at the "
-             "0.5 mm-pitch parts (TPS48111 U2-U6, INA228 U1, USB-C J32) and a few routed spots; nothing is closer. If the "
-             "DFM check flags them, ask JLC to accept 0.20 mm.", "",
+             "", "Spacing: JLC's 2 oz multilayer minimum is 0.15 / 0.15 mm (6 mil; checked 2026-12-27, the older 8/8 mil is gone). The "
+             "smallest copper gap here is 0.200 mm, at the 0.5 mm-pitch parts (TPS48111 U2-U6, INA228 U1, USB-C J32).", "",
+             "Assembly remark for the order: the boost inductor L1 (15 mm, by far the heaviest SMD part) is on the BOTTOM side. "
+             "Reflow the top side first and the bottom side last, so L1 never hangs upside down in the oven.", "",
              "After the CPL upload, check every polarized part (diodes, electrolytics, ICs) in JLC's placement preview: "
              "the rotations come from KiCad's footprints.", "",
              "## Substituted (no stock under the original code)", "", "| Original MPN | Ordered | LCSC | Why | Parts |", "|---|---|---|---|---|"]

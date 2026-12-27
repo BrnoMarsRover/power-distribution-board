@@ -8,23 +8,23 @@ One TPS48111-Q1 eFuse per rail (two for the 42 V outputs), with a resettable PTC
 
 | | 42V-D | 42V-C | 24V | 12V | 5V |
 |---|---|---|---|---|---|
-| Feeds | 3 x XT90 (drives), from battery bus | 2 x XT90 (converters) + the 54 V boost, from battery bus | 6 x Deans T, from 300 W converter | 6 x XT60, from 150 W converter | 6 x XT30, from 150 W converter, XT30-limited |
+| Feeds | 3 x XT90 (drives), from battery bus | 2 x XT90 (converters) + the 54 V boost, from battery bus | 6 x Deans T, from 360 W converter (AM6332, 15 A) | 6 x XT60, from 120 W converter (AM3290, 10 A) | 6 x XT30, from 50 W converter (AM9348, 10 A) |
 | Power-on default | OFF | OFF in hardware; **ESP32 turns it on at boot** | OFF | OFF in hardware; **ESP32 turns it on at boot** | OFF |
-| Design current | 30 A | 30 A | 10 A | 10 A | 15 A |
-| Main FET | 2 x IPB042N10N3G (100 V, D2PAK, Qg 117 nC) in parallel, 1.89 W total at design current | 2 x IPB042N10N3G (100 V, D2PAK, Qg 117 nC) in parallel, 1.89 W total at design current | 1 x IPB042N10N3G (100 V, D2PAK, Qg 117 nC), 0.42 W total at design current | 1 x IPB042N10N3G (100 V, D2PAK, Qg 117 nC), 0.42 W total at design current | 1 x IPB042N10N3G (100 V, D2PAK, Qg 117 nC), 0.94 W total at design current |
+| Design current | 30 A | 30 A | 10 A | 10 A | 10 A |
+| Main FET | 2 x IPB042N10N3G (100 V, D2PAK, Qg 117 nC) in parallel, 1.89 W total at design current | 2 x IPB042N10N3G (100 V, D2PAK, Qg 117 nC) in parallel, 1.89 W total at design current | 1 x IPB042N10N3G (100 V, D2PAK, Qg 117 nC), 0.42 W total at design current | 1 x IPB042N10N3G (100 V, D2PAK, Qg 117 nC), 0.42 W total at design current | 1 x IPB042N10N3G (100 V, D2PAK, Qg 117 nC), 0.42 W total at design current |
 | Pre-charge FET | IPB042N10N3G (same part) | IPB042N10N3G (same part) | IPB042N10N3G (same part) | IPB042N10N3G (same part) | IPB042N10N3G (same part) |
-| R_SNS | 0.5 mOhm, 0.45 W at design current, 30 mV at trip | 1 mOhm, 0.90 W at design current, 30 mV at trip | 2 mOhm, 0.20 W at design current, 22 mV at trip | 2 mOhm, 0.20 W at design current, 22 mV at trip | 1 mOhm, 0.23 W at design current, 16 mV at trip |
+| R_SNS | 0.5 mOhm, 0.45 W at design current, 30 mV at trip | 1 mOhm, 0.90 W at design current, 30 mV at trip | 2 mOhm, 0.20 W at design current, 22 mV at trip | 2 mOhm, 0.20 W at design current, 22 mV at trip | 2 mOhm, 0.20 W at design current, 22 mV at trip |
 | R_SET | 100R | 100R | 100R | 100R | 100R |
-| R_IWRN | 39.2k -> trips at 60.7 A | 39.2k -> trips at 30.4 A | 53.6k -> trips at 11.1 A | 53.6k -> trips at 11.1 A | 71.5k -> trips at 16.6 A |
+| R_IWRN | 39.2k -> trips at 60.7 A | 39.2k -> trips at 30.4 A | 53.6k -> trips at 11.1 A | 53.6k -> trips at 11.1 A | 53.6k -> trips at 11.1 A |
 | C_TMR (R_TMR 100k, latch-off) | 47uF + 22uF -> 1092 ms | 22uF + 10uF -> 506 ms | 22uF + 10uF -> 506 ms | 22uF + 10uF -> 506 ms | 22uF + 10uF -> 506 ms |
 | R_ISCP | 4.3k -> 149 A in 1.2 us | 6.2k -> 104 A in 1.2 us | ISCP tied to CS- (disabled): converter-limited, survives hot-plug spikes | ISCP tied to CS- (disabled): converter-limited, survives hot-plug spikes | ISCP tied to CS- (disabled): converter-limited, survives hot-plug spikes |
-| R_IMON | 6.8k -> 31 mV/A, 2.4 V at 76 A | 6.8k -> 61 mV/A, 2.4 V at 38 A | 9.1k -> 164 mV/A, 2.4 V at 14 A | 9.1k -> 164 mV/A, 2.4 V at 14 A | 12k -> 108 mV/A, 2.4 V at 21 A |
+| R_IMON | 6.8k -> 31 mV/A, 2.4 V at 76 A | 6.8k -> 61 mV/A, 2.4 V at 38 A | 9.1k -> 164 mV/A, 2.4 V at 14 A | 9.1k -> 164 mV/A, 2.4 V at 14 A | 9.1k -> 164 mV/A, 2.4 V at 14 A |
 | C_g / R_g (pre-charge slew) | 680nF / 1k -> 0.4 A for 286 ms (R_PRE 15R) | 470nF / 1k -> 0.4 A for 197 ms (R_PRE 15R) | 270nF / 1k -> 1.0 A for 65 ms (R_PRE 22R caps it at 0.33-0.49 A) | 150nF / 1k -> 1.9 A for 18 ms (R_PRE 22R caps it at 0.33-0.49 A) | 68nF / 1k -> 1.9 A for 3 ms (R_PRE 22R caps it at 0.33-0.49 A) |
 | Pre-charge FET stress | 2.49 J, 17 W peak (ASSUMED 2.82mF load) - check its SOA | 1.77 J, 18 W peak (ASSUMED 2.01mF load) - check its SOA | 0.81 J, 25 W peak (ASSUMED 2.82mF load) - check its SOA | 0.20 J, 23 W peak (ASSUMED 2.82mF load) - check its SOA | 0.02 J, 10 W peak (ASSUMED 1.32mF load) - check its SOA |
 | C_BST | 2 x 10uF/50V X7R 1210 (need 7.15uF at 12 V; counted at 50% for DC bias) | 2 x 10uF/50V X7R 1210 (need 5.05uF at 12 V; counted at 50% for DC bias) | 1 x 10uF/50V X7R 1210 (need 2.93uF at 12 V; counted at 50% for DC bias) | 1 x 10uF/50V X7R 1210 (need 1.73uF at 12 V; counted at 50% for DC bias) | 1 x 10uF/50V X7R 1210 (need 914nF at 12 V; counted at 50% for DC bias) |
 | Power-on timing | OFF until the PC asks | ON at boot (ESP32): driver ready ~1.52 s after EN, pre-charge ~197 ms, then INP once VSNS_OUT reaches the input | OFF until the PC asks | ON at boot (ESP32): driver ready ~0.76 s after EN, pre-charge ~18 ms, then INP once VSNS_OUT reaches the input | OFF until the PC asks |
 
-- **42V-D:** Drive group: EPOS4 50/5 (two per connector, three connectors; ASSUMED 470 uF per drive) or CubeMars AK10-9 V3.0 actuators. The 60 A / 1.1 s trip sits above four EPOS4s accelerating (15 A each); CubeMars actuators (31.9 A peak) need a configured current limit. The rear-panel motor switch feeds this driver's EN/UVLO through the latch, so opening it cuts motor power in hardware without touching the Orin. Defaults OFF: the drives are useless without a controller.
+- **42V-D:** Drive group: CubeMars actuators (4 x AK10-9 V3 drive, 4 x AK80-8 steering; input capacitance ASSUMED, 940 uF per connector). An AK10-9 may draw 31.9 A peak, so each needs a configured current limit that keeps the sum under the 60 A / 1.1 s trip. The rear-panel motor switch feeds this driver's EN/UVLO through the latch, so opening it cuts motor power in hardware without touching the Orin. Defaults OFF: the drives are useless without a controller.
 - **42V-C:** Converter-feed group: two XT90 feeds for three converters (one feed is Y-split in the harness, so c_out is 1.5 converters' input capacitance per feed), plus the on-board 54 V boost. 24 V 300 W + 12 V 150 W + 5 V 150 W + 54 V 100 W is about 26 A at 30 V, inside the 30 A design. c_extra is the boost's output side and the Zyxel's input (ASSUMED 600 uF), which this pre-charge also charges, through the boost inductor and its high-side FET's body diode. Defaults ON, because the 12 V converter powers the Orin.
 - **12V:** Feeds the Jetson AGX Orin, so it defaults ON in hardware.
 
@@ -49,14 +49,14 @@ The 12 V eFuse starts only once the converter group is fully on, so its pre-char
 | Controller | LM5122MHX/NOPB, synchronous boost, 65 V in (75 V abs max on VIN/CSP/CSN), 105 V switch node; MODE grounded = diode emulation, so no reverse current into the battery |
 | Operating point | 30-42 V in (the converter group's output, OUT42C) -> 54 V, 100 W (1.85 A); the XMG-105HP draws 90 W at most, 70 W of it PoE |
 | Duty cycle | 0.26 - 0.47 (below 50 %, so slope compensation is not critical) |
-| Switching frequency | 400 kHz, RT = 22k |
+| Switching frequency | 300 kHz, RT = 30k |
 | Inductor | MSS1583-223MED (Coilcraft), 22 uH, Isat 10.4 A (above the 8.75 A max current limit), DCR 26 mOhm, 0.32 W |
-| Input current | 3.51 A average at 30 V, ripple 1.61 A p-p, peak 4.31 A |
+| Input current | 3.51 A average at 30 V, ripple 2.15 A p-p, peak 4.58 A |
 | Current sense R_S | 10 mOhm -> cycle-by-cycle limit 6.5 / 7.5 / 8.8 A (min / typ / max), below Isat |
-| FETs | FDD86102 (100 V, DPAK, Qg 19 nC) for both low and high side. Low gate charge matters: the LM5122 drives both gates from its internal VCC regulator, fed from VIN. That is 11 mA, or 0.47 W in the LM5122 at 42 V in. A D2PAK (117 nC) would burn about 3 W. |
+| FETs | FDD86102 (100 V, DPAK, Qg 19 nC) for both low and high side. Low gate charge matters: the LM5122 drives both gates from its internal VCC regulator, fed from VIN. That is 8 mA, or 0.35 W in the LM5122 at 42 V in. A D2PAK (117 nC) would burn about 3 W. |
 | Feedback | R_top 221k / R_bot 4.99k -> 54.35 V |
-| Output capacitors | 6 x 2.2uF 100 V X7R 1210 (~5.94uF effective at 54 V) + 2 x 100uF / 100 V EEU-FC2A101; ripple ~368 mV |
-| Slope compensation | R_SLOPE 82k -> K = 0.85 at 30 V, 1.07 at 42 V (target >= 0.82; minimum R_SLOPE 9.23k) |
+| Output capacitors | 6 x 2.2uF 100 V X7R 1210 (~5.94uF effective at 54 V) + 2 x 100uF / 100 V EEU-FC2A101; ripple ~491 mV |
+| Slope compensation | R_SLOPE 82k -> K = 0.85 at 30 V, 1.07 at 42 V (target >= 0.82; minimum R_SLOPE 12.3k) |
 | Loop compensation (COMP to FB) | R_COMP 200k + C_COMP 15nF in series, C_HF 82pF across. Crossover 7.7-10.8 kHz; RHP zero 65 kHz at 30 V; zero on the load pole (52 Hz), HF pole on the bulk-cap ESR zero (8.8 kHz). Confirm with a load-step test. |
 | Output TVS | SMBJ58A-13-F: standoff 58 V, above the 57 V PoE maximum; clamps at 93.6 V, under the 105 V switch node and the FETs' 100 V |
 | Bootstrap diode | BAS21 (200 V): it blocks VOUT plus switching ringing, more than a 75-100 V 1N4148W should see |

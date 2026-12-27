@@ -33,28 +33,30 @@ it has not been built yet.
   [`kicad/README.md`](kicad/README.md). Schematic PDF:
   [`pdf/PowerBoard_rev3_schematic.pdf`](pdf/PowerBoard_rev3_schematic.pdf).
 - **Board:** 150 × 150 mm, 4 layers (2 oz outer copper, 1 oz inner recommended),
-  rev2's outline and mounting holes, 471 parts.
+  rev2's outline and mounting holes, 518 parts.
 
 Battery: 10S Li-ion, 30-42 V. Five eFuse-switched rails, each a TPS48111-Q1 driving
 D2PAK MOSFETs with pre-charge, a current limit, latch-off and current monitoring:
 
 | Rail | Fed from | Outputs | Design current | Trip |
 |------|----------|---------|----------------|------|
-| 42 V drive | battery bus | 3 × XT90 (EPOS4 drives), brake resistor XT60 | 30 A | 60.7 A / 1.1 s |
+| 42 V drive | battery bus | 3 × XT90 (CubeMars motors), brake resistor XT60 | 30 A | 60.7 A / 1.1 s |
 | 42 V converters | battery bus | 2 × XT90 converter feeds, on-board 54 V boost | 30 A | 30.4 A / 0.5 s |
 | 24 V | 360 W converter (AMPUL AM6332) | 6 × Deans T | 10 A | 11.1 A / 0.5 s |
 | 12 V | 120 W converter (AMPUL AM3290) | 6 × XT60 | 10 A | 11.1 A / 0.5 s |
-| 5 V | 50 W converter (AMPUL AM9348), 10 A | 6 × XT30 | 15 A | 16.6 A / 0.5 s |
+| 5 V | 50 W converter (AMPUL AM9348), 10 A | 6 × XT30 | 10 A | 11.1 A / 0.5 s |
 
 - **54 V, 100 W boost** (LM5122) for the Zyxel XMG-105HP PoE switch, behind a 3 A fuse.
 - **Brake chopper:** clamps the 42 V drive bus at 45-47.5 V into an off-board resistor
   when the motors regenerate.
+- **Over-voltage cut-off** on the 24, 12 and 5 V rails: a converter that fails short cannot
+  hold the battery voltage on the outputs.
 - **Motor switch:** the rear-panel switch cuts the drive rail in hardware.
 - **Per-output PTCs** on every 24 / 12 / 5 V output. Their footprints are on the
   board but they are not fitted at assembly; they will be sized once the loads are
   known.
 - **Controller:** ESP32-S3-WROOM-1U (external antenna) for BLE Xbox controllers, a
-  UART link to the Jetson AGX Orin, CAN (TCAN1044) to the EPOS4 drives, and USB-C
+  UART link to the Jetson AGX Orin, CAN (TCAN1044) to the motor drives, and USB-C
   for flashing.
 - **Measurement on one I2C bus:** an INA228 on the battery shunt, two ADC128D818s for
   the switch currents and the rail voltages, and a TCA9535 expander driving the
