@@ -14,6 +14,7 @@ found. Simulated values are estimates, not measurements. Firmware rules and B1-B
 | U10 | Two ground vias next to its pad (not in it) | Shorter ground for the boost controller. |
 | L3 at the charger input | ORGND track and a +3V3 via moved out of the charger copper | Drop at 10 A: 77 → 55 mV. |
 | J8, J11 | "+" and "-" printed | |
+| C76, C129–C131 | Soft-termination types, same size (GCJ31CR72A105KA01L, GCJ31CC72A225KE01L) | Plugging the drive XT90s bends the board 2–3.5 mm (calculated), enough to crack ordinary ceramics there. |
 
 ## Still to confirm before the order
 

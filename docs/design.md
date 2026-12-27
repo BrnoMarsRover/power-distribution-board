@@ -737,9 +737,8 @@ outputs driven low; P14 (MOTOR_ARM) gets its level written before it becomes an 
 
 *Considered and left as they are:* U17's unused P02 / P05 / P16 / P17 have no resistor (TI asks for about 10 kΩ);
 firmware F12 drives them low. R130 / R133 / R196 (0603, 75 V working voltage) see 80 % of it at the OVP trip and
-90–92 V only during an SMBJ58A clamp (under the 150 V overload rating). C3–C6, C93 and C94 (1210 / 1206 MLCCs on
-BUS42) are not flexible-termination parts: depanel with care (a cracked one shorts the battery ahead of the
-eFuses). C32 (270 nF / 50 V) sees about 54 V during a 24 V TVS clamp. INP / INP_G / FLT have no series resistors
+90–92 V only during an SMBJ58A clamp (under the 150 V overload rating). The MLCCs on BUS42 (C3–C6, C93, C94) are soft-termination
+parts now (4.10); a cracked one would short the battery ahead of the eFuses, so depanel with care anyway. C32 (270 nF / 50 V) sees about 54 V during a 24 V TVS clamp. INP / INP_G / FLT have no series resistors
 (TI suggests 1–10 kΩ for reverse-polarity events; the board has no reverse-polarity protection by design).
 
 ### 4.9 Routing review (2026-12-06)
@@ -750,7 +749,7 @@ guidelines, digital interfaces + general quality, EMI) found nothing broken. Wha
 - **42 V output strips reopened at the second FET's gate (Q3, Q7).** The gate via at the west end of the gate pad cut the
   OUT42D strip to 0.6 mm and the OUT42C strip completely, forcing Q2's / Q6's current through 0.5 oz L3; the vias moved
   to the pad's east end, beside R15 / R33.
-- **Drive output decoupling (C129-C131, 2.2 uF/100 V)** between J4 and J10: OUT42D had no capacitor to GND, so the brake
+- **Drive output decoupling (C129-C131, 2.2 uF/100 V, soft termination since 2026-12-27)** between J4 and J10: OUT42D had no capacitor to GND, so the brake
   chopper's 10 A edges closed through ~110 mm of copper.
 - **Zyxel cable filter (L3 1 uH XAL4020, C133 2.2 uF, C134 10 nF at J13):** about 23 dB at 409 kHz; the boost's
   feedback is taken before it.
@@ -824,6 +823,10 @@ comparator with a 1.242 V reference:
 - **Display lines** R189 / R190 / R192 1 kΩ (run SPI at 1 MHz or slower); R195 1 kΩ bleeds USB VBUS.
 - **Ceramics on the 42 V and 54 V nets** are Murata GCJ32 with soft terminations: pushing a stiff XT90 bends the board, and
   a cracked ordinary capacitor is a short across the unfused battery.
+- **Plugging bends the board** (calculated 2026-12-27, 5 screws, 80 N per XT90 assumed): 2–3.5 mm at J8–J10. Ordinary ceramics start to
+  crack at about 1800–3000 µε; C76 reached 2100–3400 and C129–C131 1100–2000, so these four are soft-termination parts too
+  (GCJ31CR72A105KA01L, GCJ31CC72A225KE01L). No extra screws (Standa). Screw the board down before plugging anything, support it from
+  below where possible, hold the board's half of the plug when pulling, and swap battery packs at the far end of a short fixed lead.
 - **R204 in the INA228's VBUS tap** (1 kΩ, 22 kΩ since the two-pack change, 4.1): pins 7 (GND) and 8 (battery) sit 0.2 mm apart.
 - **Layout:**
   - The charger path and the BUS42 bar were widened here, then redrawn for the two packs the same day (4.1).
