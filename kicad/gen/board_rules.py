@@ -82,12 +82,12 @@ CLASSES = [
     # name, track, clearance, via (dia, drill), colour, patterns
     ("Default", 0.25, 0.2, (0.9, 0.4), "rgba(0, 0, 0, 0.000)", []),
     ("HV_Bus", 3.0, 0.2, (1.2, 0.6), "rgb(255, 0, 0)",
-     ["VBAT", "BUS42", "OUT42D", "OUT42C", "/42 V*/DRN", "/Brake*/BRK_SW", "*/CHG_N"]),
+     ["PACK_A", "PACK_B", "CHG_P", "BUS42", "OUT42D", "OUT42C", "/42 V*/DRN", "/Brake*/BRK_SW"]),
     ("HV_Power", 1.5, 0.2, (1.2, 0.6), "rgb(255, 120, 0)",
      ["OUT54", "/Rail inputs*/O54*", "/54 V boost*/LIN", "/54 V boost*/SW"]),   # O54_1: fuse to J13
     ("Power", 1.0, 0.2, (1.2, 0.6), "rgb(0, 160, 255)",
      ["VIN24", "VIN12", "VIN5", "OUT24", "OUT12", "OUT5", "/24 V*/DRN", "/12 V*/DRN",
-      "/5 V*/DRN", "/Rail inputs*/O*"]),
+      "/5 V*/DRN", "/Rail inputs*/O*", "*/PACKA_N", "*/PACKB_N"]),
     ("Supply", 0.4, 0.2, (0.9, 0.4), "rgb(0, 200, 0)",
      ["+3V3", "+5V_LOGIC", "+5V3_AUX", "VBUS_USB"]),
     ("GND", 0.5, 0.2, (0.9, 0.4), "rgb(120, 120, 120)", ["GND"]),

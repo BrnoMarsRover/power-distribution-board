@@ -134,7 +134,7 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "Connector_Generic_MountingPin:Conn_01x04_MountingPin"
+		(symbol "Connector_Generic:Conn_01x04"
 			(pin_names
 				(offset 1.016)
 				(hide yes)
@@ -154,15 +154,14 @@
 					)
 				)
 			)
-			(property "Value" "Conn_01x04_MountingPin"
-				(at 1.27 -7.62 0)
+			(property "Value" "Conn_01x04"
+				(at 0 -7.62 0)
 				(show_name no)
 				(do_not_autoplace no)
 				(effects
 					(font
 						(size 1.27 1.27)
 					)
-					(justify left)
 				)
 			)
 			(property "Footprint" ""
@@ -187,7 +186,7 @@
 					)
 				)
 			)
-			(property "Description" "Generic connectable mounting pin connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
+			(property "Description" "Generic connector, single row, 01x04, script generated (kicad-library-utils/schlib/autogen/connector/)"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -209,7 +208,7 @@
 					)
 				)
 			)
-			(property "ki_fp_filters" "Connector*:*_1x??-1MP*"
+			(property "ki_fp_filters" "Connector*:*_1x??_*"
 				(at 0 0 0)
 				(show_name no)
 				(do_not_autoplace no)
@@ -220,7 +219,7 @@
 					)
 				)
 			)
-			(symbol "Conn_01x04_MountingPin_1_1"
+			(symbol "Conn_01x04_1_1"
 				(rectangle
 					(start -1.27 3.81)
 					(end 1.27 -6.35)
@@ -274,26 +273,6 @@
 					)
 					(fill
 						(type none)
-					)
-				)
-				(polyline
-					(pts
-						(xy -1.016 -7.112) (xy 1.016 -7.112)
-					)
-					(stroke
-						(width 0.1524)
-						(type default)
-					)
-					(fill
-						(type none)
-					)
-				)
-				(text "Mounting"
-					(at 0 -6.731 0)
-					(effects
-						(font
-							(size 0.381 0.381)
-						)
 					)
 				)
 				(pin passive line
@@ -361,24 +340,6 @@
 						)
 					)
 					(number "4"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
-				(pin passive line
-					(at 0 -10.16 90)
-					(length 3.048)
-					(name "MountPin"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "MP"
 						(effects
 							(font
 								(size 1.27 1.27)
@@ -1387,7 +1348,7 @@
 		)
 		(uuid "80f615f0-4aab-5008-8254-18094c65ecba")
 	)
-	(text "Two Molex CLIK-Mate 4p for daisy-chaining (1 CAN_H, 2 CAN_L, 3 GND, 4 shield): header 502585-0470, plug 502578-0400."
+	(text "Two upright JST-XH 4p for daisy-chaining (1 CAN_H, 2 CAN_L, 3 GND, 4 shield), the only 4-pin XH on the board. Plug XHP-4."
 		(exclude_from_sim no)
 		(at 20 42 0)
 		(effects
@@ -1446,12 +1407,6 @@
 		(uuid "8972bf70-1572-5d62-92ec-6afb5749d8ec")
 	)
 	(junction
-		(at 205.74 165.1)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "af8d7d95-b9cb-58f3-a680-6b16e33283f2")
-	)
-	(junction
 		(at 154.94 99.06)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1464,12 +1419,6 @@
 		(uuid "e48eee04-048d-5fc8-bc33-f37fc2d21ae3")
 	)
 	(junction
-		(at 205.74 139.7)
-		(diameter 0)
-		(color 0 0 0 0)
-		(uuid "f16267f6-5e18-5dd3-860e-76698d009d5a")
-	)
-	(junction
 		(at 205.74 132.08)
 		(diameter 0)
 		(color 0 0 0 0)
@@ -1477,13 +1426,13 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 157.48) (xy 205.74 165.1)
+			(xy 205.74 157.48) (xy 205.74 160.02)
 		)
 		(stroke
 			(width 0)
 			(type default)
 		)
-		(uuid "10d4abde-1c8e-5f2a-bf74-58f0c238ced1")
+		(uuid "089eec31-b234-5c48-bb77-2c9d1fae525f")
 	)
 	(wire
 		(pts
@@ -1577,16 +1526,6 @@
 	)
 	(wire
 		(pts
-			(xy 205.74 139.7) (xy 205.74 142.24)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "5708e7f9-bc52-556b-9574-94d953a7bf64")
-	)
-	(wire
-		(pts
 			(xy 154.94 154.94) (xy 154.94 160.02)
 		)
 		(stroke
@@ -1594,16 +1533,6 @@
 			(type default)
 		)
 		(uuid "57c48757-5051-5021-828f-2d338d8b5817")
-	)
-	(wire
-		(pts
-			(xy 205.74 165.1) (xy 205.74 167.64)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "669497a5-2538-5557-aa94-0a21aa6611bb")
 	)
 	(wire
 		(pts
@@ -1667,26 +1596,6 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 165.1) (xy 205.74 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "816cc145-f7e0-589b-901b-de69aefbe19e")
-	)
-	(wire
-		(pts
-			(xy 205.74 132.08) (xy 205.74 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "8bec3805-448d-5bda-b2b1-3a2e81d6b48f")
-	)
-	(wire
-		(pts
 			(xy 99.06 109.22) (xy 86.36 109.22)
 		)
 		(stroke
@@ -1727,16 +1636,6 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 139.7) (xy 205.74 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "99890b97-3a86-5066-80d4-abd7efd84cf9")
-	)
-	(wire
-		(pts
 			(xy 104.14 119.38) (xy 104.14 109.22)
 		)
 		(stroke
@@ -1757,16 +1656,6 @@
 	)
 	(wire
 		(pts
-			(xy 215.9 162.56) (xy 215.9 165.1)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9fcc598d-f486-5a48-9977-e57a36631515")
-	)
-	(wire
-		(pts
 			(xy 127 99.06) (xy 154.94 99.06)
 		)
 		(stroke
@@ -1784,6 +1673,16 @@
 			(type default)
 		)
 		(uuid "aaaffcf4-f61a-5275-ba50-e5c2e23d3e6a")
+	)
+	(wire
+		(pts
+			(xy 205.74 132.08) (xy 205.74 134.62)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "b0260471-435f-5467-aa25-1e2b1aef989e")
 	)
 	(wire
 		(pts
@@ -1824,16 +1723,6 @@
 			(type default)
 		)
 		(uuid "bd5c569f-95e5-569d-aed1-375001ee83fa")
-	)
-	(wire
-		(pts
-			(xy 215.9 137.16) (xy 215.9 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "c790ca18-34f5-5bcc-8c51-233f0128c0b1")
 	)
 	(wire
 		(pts
@@ -2231,7 +2120,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x04_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x04")
 		(at 215.9 127 0)
 		(unit 1)
 		(body_style 1)
@@ -2251,18 +2140,17 @@
 				)
 			)
 		)
-		(property "Value" "CAN 1 (Molex CLIK-Mate 502585-0470)"
-			(at 217.17 134.62 0)
+		(property "Value" "B4B-XH-A(LF)(SN) (CAN 1)"
+			(at 215.9 134.62 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_CLIK-Mate_502585-0470_1x04-1MP_P1.50mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
 			(at 215.9 127 0)
 			(hide yes)
 			(show_name no)
@@ -2295,7 +2183,7 @@
 				)
 			)
 		)
-		(property "MPN" "502585-0470"
+		(property "MPN" "B4B-XH-A(LF)(SN)"
 			(at 215.9 127 0)
 			(hide yes)
 			(show_name no)
@@ -2317,9 +2205,6 @@
 		)
 		(pin "4"
 			(uuid "8ef82612-8ad8-5ba8-b8af-2ac81cb7da2f")
-		)
-		(pin "MP"
-			(uuid "4575fc4c-47eb-528f-bc03-696a876dd624")
 		)
 		(instances
 			(project "PowerBoard_rev3"
@@ -2668,7 +2553,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 205.74 167.64 0)
+		(at 205.74 160.02 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2678,7 +2563,7 @@
 		(dnp no)
 		(uuid "5a70f55f-ecd8-5a2c-91d3-b921dd3406a1")
 		(property "Reference" "#PWRcan008"
-			(at 205.74 173.99 0)
+			(at 205.74 166.37 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2689,7 +2574,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 205.74 171.45 0)
+			(at 205.74 163.83 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2699,7 +2584,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 205.74 167.64 0)
+			(at 205.74 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2710,7 +2595,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 167.64 0)
+			(at 205.74 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2721,7 +2606,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 205.74 167.64 0)
+			(at 205.74 160.02 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2745,7 +2630,7 @@
 	)
 	(symbol
 		(lib_id "power:GND")
-		(at 205.74 142.24 0)
+		(at 205.74 134.62 0)
 		(unit 1)
 		(body_style 1)
 		(exclude_from_sim no)
@@ -2755,7 +2640,7 @@
 		(dnp no)
 		(uuid "6c68129e-f62b-5a44-8207-c118899b5dfa")
 		(property "Reference" "#PWRcan007"
-			(at 205.74 148.59 0)
+			(at 205.74 140.97 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2766,7 +2651,7 @@
 			)
 		)
 		(property "Value" "GND"
-			(at 205.74 146.05 0)
+			(at 205.74 138.43 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
@@ -2776,7 +2661,7 @@
 			)
 		)
 		(property "Footprint" ""
-			(at 205.74 142.24 0)
+			(at 205.74 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2787,7 +2672,7 @@
 			)
 		)
 		(property "Datasheet" ""
-			(at 205.74 142.24 0)
+			(at 205.74 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2798,7 +2683,7 @@
 			)
 		)
 		(property "Description" ""
-			(at 205.74 142.24 0)
+			(at 205.74 134.62 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -2821,7 +2706,7 @@
 		)
 	)
 	(symbol
-		(lib_id "Connector_Generic_MountingPin:Conn_01x04_MountingPin")
+		(lib_id "Connector_Generic:Conn_01x04")
 		(at 215.9 152.4 0)
 		(unit 1)
 		(body_style 1)
@@ -2841,18 +2726,17 @@
 				)
 			)
 		)
-		(property "Value" "CAN 2 (Molex CLIK-Mate 502585-0470)"
-			(at 217.17 160.02 0)
+		(property "Value" "B4B-XH-A(LF)(SN) (CAN 2)"
+			(at 215.9 160.02 0)
 			(show_name no)
 			(do_not_autoplace no)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
-				(justify left)
 			)
 		)
-		(property "Footprint" "Connector_Molex:Molex_CLIK-Mate_502585-0470_1x04-1MP_P1.50mm_Horizontal"
+		(property "Footprint" "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical"
 			(at 215.9 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -2885,7 +2769,7 @@
 				)
 			)
 		)
-		(property "MPN" "502585-0470"
+		(property "MPN" "B4B-XH-A(LF)(SN)"
 			(at 215.9 152.4 0)
 			(hide yes)
 			(show_name no)
@@ -2907,9 +2791,6 @@
 		)
 		(pin "4"
 			(uuid "b3e5998f-7ea0-5fd2-9911-2816e6f77f25")
-		)
-		(pin "MP"
-			(uuid "b8f3f237-e7c9-5230-80c8-e5da9540a859")
 		)
 		(instances
 			(project "PowerBoard_rev3"

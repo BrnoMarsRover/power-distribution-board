@@ -26,12 +26,14 @@ def look(ref, code, fp):
         if "XT" in fp:
             return "+", "1" if "XT90" in fp else "2", "cut corners = minus. On this board they always point RIGHT, away from the +"
         if "USB" in fp:
-            return "A1", "A1", "the opening points out over the board's edge"
+            return "A1", "A1", "upright socket: A1 on the marked pad (the other way round fits too and works the same)"
         return "1", "1", "pin 1 on the marked pad; the open side / key as in the picture"
     if ref[0] == "C":
         return "+", "1", "plus leg on the marked pad, the stripe (minus) on the other side"
     if ref[0] == "D":
         return "K", "1", "stripe (cathode) on the marked pad" if "LED" not in fp else "cathode mark on the marked pad"
+    if "TDSON" in fp:
+        return "1", "1", "pin 1 dot on the marked pad; the big metal pad on the large copper area"
     if "TO-263" in fp or "TO-252" in fp:
         return "1", "1", "metal tab on the big pad, the legs on the two small ones"
     return "1", "1", "pin 1 dot on the marked pad"

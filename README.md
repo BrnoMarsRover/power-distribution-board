@@ -33,9 +33,10 @@ it has not been built yet.
   [`kicad/README.md`](kicad/README.md). Schematic PDF:
   [`pdf/PowerBoard_rev3_schematic.pdf`](pdf/PowerBoard_rev3_schematic.pdf).
 - **Board:** 150 × 150 mm, 4 layers (2 oz outer copper, 1 oz inner recommended),
-  rev2's outline and mounting holes, 518 parts.
+  rev2's outline and mounting holes, 553 parts.
 
-Battery: 10S Li-ion, 30-42 V. Five eFuse-switched rails, each a TPS48111-Q1 driving
+Battery: two 10S Li-ion packs, 30-42 V, each behind an ideal diode (LM5050-1), so one can be swapped while
+the other runs the rover. Both charge through the board. Five eFuse-switched rails, each a TPS48111-Q1 driving
 D2PAK MOSFETs with pre-charge, a current limit, latch-off and current monitoring:
 
 | Rail | Fed from | Outputs | Design current | Trip |
@@ -55,9 +56,9 @@ D2PAK MOSFETs with pre-charge, a current limit, latch-off and current monitoring
 - **Per-output PTCs** on every 24 / 12 / 5 V output. 3 A types are
   fitted; an output that needs more gets a larger one.
 - **Controller:** ESP32-S3-WROOM-1U (external antenna) for BLE Xbox controllers, a
-  UART link to the Jetson AGX Orin, CAN (TCAN1044) to the motor drives, and USB-C
-  for flashing.
-- **Measurement on one I2C bus:** an INA228 on the battery shunt, two ADC128D818s for
+  UART link to the Jetson AGX Orin, CAN (TCAN1044) to the motor drives, and an upright
+  USB-C for flashing.
+- **Measurement on one I2C bus:** one INA228 per battery pack, two ADC128D818s for
   the switch currents and the rail voltages, and a TCA9535 expander driving the
   switches.
 - **Always-on aux supply** (5.3 V / 3.3 V) for the logic, with soft power-off from

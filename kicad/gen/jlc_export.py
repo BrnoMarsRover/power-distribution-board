@@ -16,7 +16,8 @@ connectors (not sold by LCSC). All other connectors are soldered by JLC since 20
 CPL positions are the middle of the parts' pads, which is where JLC's own footprints have their origin; see centres().
 Rotations (2026-12-27): JLC turns ITS OWN library footprint, whose zero differs from KiCad's and even between parts in the
 same package, and it counts a bottom-side part as seen from below. jlc_rotation.json holds, per LCSC code, the turn from
-KiCad's footprint to JLC's (degrees, counter-clockwise, 0 = the same); see jlc_angle().
+KiCad's footprint to JLC's (degrees, counter-clockwise, 0 = the same); see jlc_angle(). "at": "origin" = place it by
+KiCad's footprint origin (the body's middle) instead of the pads' middle.
 
     python3 kicad/gen/jlc_export.py
 """
@@ -188,6 +189,8 @@ def main():
         if r["Ref"] in want:
             found.add(r["Ref"])
             dx, dy = centre[r["Ref"]]                     # pad centre minus origin, board mm (y down)
+            if ROT.get(code_of[r["Ref"]], {}).get("at") == "origin":
+                dx = dy = 0.0                              # TDSON-8: JLC's footprints have their zero at the body's middle
             cpl.append({"Designator": r["Ref"], "Mid X": f'{float(r["PosX"]) + dx:.4f}mm', "Mid Y": f'{float(r["PosY"]) - dy:.4f}mm',
                         "Layer": "Top" if r["Side"].lower() == "top" else "Bottom",
                         "Rotation": f'{jlc_angle(code_of[r["Ref"]], float(r["Rot"]), r["Side"].lower() != "top"):.1f}'})
@@ -217,7 +220,7 @@ def main():
              "| PCB Assembly | Both sides; Standard PCBA; assemble 2 of the 5 |",
              "| Tooling holes | Added by JLC |",
              "", "Spacing: JLC's 2 oz multilayer minimum is 0.15 / 0.15 mm (6 mil; checked 2026-12-27, the older 8/8 mil is gone). The "
-             "smallest copper gap here is 0.200 mm, at the 0.5 mm-pitch parts (TPS48111 U2-U6, INA228 U1, USB-C J32).", "",
+             "smallest copper gap here is 0.200 mm, at the 0.5 mm-pitch parts (TPS48111 U2-U6, INA228 U1 / U32, USB-C J32).", "",
              "Assembly remark for the order: the boost inductor L1 (15 mm, by far the heaviest SMD part) is on the BOTTOM side. "
              "Reflow the top side first and the bottom side last, so L1 never hangs upside down in the oven.", "",
              "Order option: tick \"Confirm Parts Placement\", so JLC shows its own placement for approval before soldering.", "",

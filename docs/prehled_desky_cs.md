@@ -3,17 +3,25 @@
 **Stav:** navržená, nakreslená a zkontrolovaná (DRC bez chyb). Výrobní podklady jsou připravené, deska zatím
 není vyrobená. KiCad 10, 4 vrstvy, 150 × 150 mm.
 
-## Vstup z baterie
-- Baterie 10S (30–42 V) se připojuje přes XT90. Pojistka a BMS jsou v kabeláži, ne na desce.
-- Na vstupu je TVS dioda (SMCJ45A) a filtrační kondenzátory.
-- Baterii měří INA228 na bočníku 1 mΩ: napětí, proud, výkon a také náboj (Ah) a energii (Wh), které počítá přímo
-  čip.
-- Deska má konektor pro nabíječku.
+## Vstup z baterií a nabíjení
+- Dva bateriové packy 10S (30–42 V), každý na vlastním XT90. Pojistka a BMS jsou v packu, ne na desce.
+- **Výměna za jízdy:** jeden pack se dá vytáhnout a vyměnit, zatímco druhý napájí rover. Každý pack jde na společnou
+  sběrnici přes „ideální diodu“ (LM5050-1 a 2 MOSFETy), takže proud teče jen z packu ven. Plný pack nikdy nenabíjí prázdný
+  a vadný pack nestáhne druhý.
+- **Nabíjení přes desku:** nabíječka se zapojuje do XT60 „CHARGE 42V“ a nabíjí oba packy, dřív ten prázdnější. Když je
+  zapojený jen jeden pack, smí nabíječka dávat nejvýš asi 5 A (tři paralelní řady článků po 1,6 A).
+- Každý pack má vlastní měření (INA228, bočník 1 mΩ): napětí, proud, výkon, náboj (Ah) a energii (Wh), při jízdě i při
+  nabíjení.
+- Piny prázdného konektoru jsou bez napětí. Výjimka: když je zapojená nabíječka, je na nich její napětí.
+- Obráceně zapojený pack desku nezničí. Nesmí být ale současně zapojená nabíječka.
+- Packy zapojovat konektorem XT90-S (proti jiskření).
+- Na sběrnici je TVS dioda (SMBJ45A) a filtrační kondenzátory.
+- **Brzdný odpor musí být vždy zapojený:** energie z brzdění se do packů vrátit nemůže.
 
 ## Spínané větve (5× eFuse)
 - Každou větev tvoří řadič TPS48111-Q1, výkonové N-MOSFETy IPB042N10N3G a bočník.
 - Větve:
-  - 42 V pohony: 3× XT90 (motory CubeMars)
+  - 42 V pohony: 3× XT90 (pojezd, natáčení kol a AK60-39 na manipulátoru; vypínač motorů vypne všechny)
   - 42 V napájení měničů: 2× XT90
   - 24 V: 6× Deans T
   - 12 V: 6× XT60
@@ -57,10 +65,10 @@ není vyrobená. KiCad 10, 4 vrstvy, 150 × 150 mm.
 - Na sběrnici I²C:
   - expandér TCA9535, který drží stav spínačů i během resetu ESP32
   - 2× ADC128D818 pro proudy a napětí větví
-  - INA228 pro baterii
+  - 2× INA228, pro každý pack jeden
 - UART 3,3 V přímo do Jetsonu AGX Orin (JST-XH 3pin, s ESD ochranou).
-- CAN (TCAN1044AV) pro motory: 2× Molex CLIK-Mate, zakončovací rezistor na pájecích propojkách.
-- USB-C pro programování a ladění.
+- CAN (TCAN1044AV) pro motory: 2× JST-XH 4pin shora, zakončovací rezistor na pájecích propojkách.
+- USB-C shora, pro programování a ladění.
 - Bluetooth LE pro ovladač Xbox (Bluepad32).
 
 ## Panel a chlazení

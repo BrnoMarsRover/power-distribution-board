@@ -68,7 +68,7 @@ it never touches a layout. The values and the reasons for them are in
 
 | Sheet | Contents |
 |-------|----------|
-| `power_in` | Battery XT90 input, SMCJ45A, bulk capacitance, 2 mΩ Kelvin shunt (Bourns CSS2H-2512K) with INA228, charger input XT60 and pack charge-port XT60 (charging flows through the shunt) |
+| `power_in` | Two battery XT90 inputs and the charger XT60; ideal diodes (LM5050-1 + BSC040N10NS5) from each pack to BUS42 and from the charger to each pack; one 1 mΩ Kelvin shunt (Bourns CSS2H-2512R) with INA228 per pack; SMBJ45A and bulk capacitance on BUS42 |
 | `sw_42d`, `sw_42c` | 42 V drive group and converter-feed group eFuses (TPS48111-Q1, 2 + 1 D2PAK). The drive group has the motor-switch kill FET on EN/UVLO. |
 | `sw_24`, `sw_12`, `sw_5` | Rail eFuses, input TVS, bulk capacitance, input and output voltage sense, over-voltage cut-off (TLV3011B) |
 | `sw_54` | eFuse in front of the 54 V boost |
@@ -76,8 +76,8 @@ it never touches a layout. The values and the reasons for them are in
 | `outputs` | Rail input connectors, 8 × XT90 outputs, and the 24 / 12 / 5 V outputs with their PTCs. JST-XH 54 V output to the Zyxel |
 | `boost54` | LM5122 boost, 30–42 V to 54 V, 100 W |
 | `aux_power` | LM5017 (42 V to 5.3 V, constant on-time with ripple injection), the diode-OR with USB VBUS, and the AP7361C 3.3 V LDO |
-| `mcu` | ESP32-S3-WROOM-1U, USB-C with ESD, host UART on JST-GH, buttons, LEDs, NTC |
-| `can` | TCAN1044AV, split termination on solder jumpers, two Molex CLIK-Mate 4p CAN connectors |
+| `mcu` | ESP32-S3-WROOM-1U, upright USB-C with ESD, host UART on JST-GH, buttons, LEDs, NTC |
+| `can` | TCAN1044AV, split termination on solder jumpers, two upright JST-XH 4-pin CAN connectors |
 | `io` | TCA9535 (switch control), 2 × ADC128D818, motor-switch latch (74LVC1G74) and the rear-panel switch input |
 
 ## Custom parts

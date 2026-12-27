@@ -59,11 +59,6 @@
   "proven": true,
   "why": "pads of JLC's footprint ESP32-S3-WROOM-1U-N8, from 2 public project(s), e.g. github.com/GemDeKaise/pcb_licenta"
  },
- "C3020560": {
-  "turn": 0,
-  "proven": true,
-  "why": "pads of JLC's footprint USB4105-GF-A, from 5 public project(s), e.g. github.com/CopperPilot/rpi-ai-cam-lc"
- },
  "C85098": {
   "turn": 0,
   "proven": true,
@@ -164,11 +159,6 @@
   "proven": false,
   "why": "like every proven part in this package family (4 diodes: cathode = pad 1, left)"
  },
- "C2994055": {
-  "turn": 0,
-  "proven": false,
-  "why": "like every proven part in this package family (4 diodes: cathode = pad 1, left)"
- },
  "C82050": {
   "turn": 0,
   "proven": false,
@@ -239,11 +229,6 @@
   "proven": false,
   "why": "no public copy found; a reversed plug fits the holes"
  },
- "C724099": {
-  "turn": 0,
-  "proven": false,
-  "why": "no public copy found"
- },
  "C2093761": {
   "turn": 0,
   "proven": false,
@@ -258,5 +243,31 @@
   "turn": 0,
   "proven": false,
   "why": "no public copy found; a reversed plug fits the holes"
+ },
+ "C129323": {
+  "turn": 180,
+  "proven": true,
+  "why": "pads of JLC's footprint TSOT-23-6_L2.9-W1.6-P0.95-LS2.8-BR, from 5 public project(s), e.g. github.com/stefanVanadium/open-lab-kit"
+ },
+ "C2843970": {
+  "turn": 0,
+  "proven": true,
+  "why": "pads of JLC's footprint USB-C-SMD_GT-USB-7051A, from 5 public project(s), e.g. github.com/engelberd/sensor-system"
+ },
+ "C144395": {
+  "turn": 180,
+  "proven": true,
+  "why": "pads and outline of JLC's footprint B4B-XH-A_LF_SN (turned against the 3-pin one), from 3 public project(s), e.g. github.com/lewipewi/harpy-board"
+ },
+ "C534334": {
+  "turn": 90,
+  "at": "origin",
+  "proven": false,
+  "why": "its own footprint not found; all 5 public copies of JLC's other TDSON-8 (Infineon) parts have pin 1 bottom left"
+ },
+ "C179426": {
+  "turn": 0,
+  "proven": false,
+  "why": "like every proven part in this package family (4 diodes: cathode = pad 1, left)"
  }
 }

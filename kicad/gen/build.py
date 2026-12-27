@@ -693,6 +693,8 @@ FP = dict(
     SMA="Diode_SMD:D_SMA",
     SOD123="Diode_SMD:D_SOD-123",
     SOD523="Diode_SMD:D_SOD-523",
+    SOD123W="Diode_SMD:Nexperia_CFP3_SOD-123W",
+    TDSON8="Package_TO_SOT_SMD:TDSON-8-1",
     LED="LED_SMD:LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder",
     TP="TestPoint:TestPoint_Pad_D1.5mm",
     TPLOOP="TestPoint:TestPoint_Keystone_5015_Micro_Mini",     # SMD GND clip point: no leads through the board
@@ -713,7 +715,7 @@ FP = dict(
     XH6="Connector_JST:JST_XH_B6B-XH-A_1x06_P2.50mm_Vertical",
     GH4="Connector_JST:JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertical",
     CLIK4="Connector_Molex:Molex_CLIK-Mate_502585-0470_1x04-1MP_P1.50mm_Horizontal",
-    USBC="PowerBoard_rev3:USB_C_Receptacle_GCT_USB4105-GF-A_2oz",
+    USBC="PowerBoard_rev3:USB_C_Receptacle_G-Switch_GT-USB-7051A_2oz",
     FUSE154="Fuse:Fuseholder_Littelfuse_Nano2_154x",
     BTN="Button_Switch_SMD:SW_SPST_TL3342",
     ESP="PowerBoard_rev3:ESP32-S3-WROOM-1U_HandSolder",
@@ -893,89 +895,175 @@ def divider_bottom(top, v_full, v_adc=2.4):
 
 
 def sheet_power_in():
-    sh = Sheet("power_in", "Battery input, bus protection and battery monitor", [
-        "Battery 10S 30-42 V. The pack fuse (58 V rated) and BMS live in the harness, not on this board.",
-        "R_SHUNT: Bourns CSS2H-2512K, Kelvin land pattern (net-tie footprint). Route SNS_P / SNS_N as a pair from the fingers.",
-        "Charging: charger + enters on the bus side of the shunt and leaves through the pack's charge port,",
-        "so the INA228 counts it (net of the rover's own load). Charger - is NOT board GND: CHG_N goes straight to the pack's C-.",
-        "INA228 at 0x40 (A0 = A1 = GND), ADCRANGE = 0 (+-163.84 mV = +-82 A): bus V, current, power, and on-chip charge / energy."],
-        drawn=True, paper="A4")
+    """Two hot-swappable packs and the charger (2026-12-27). Every path is an ideal diode (LM5050-1 + N-FET):
+    pack -> BUS42 twice, charger -> pack twice. One INA228 per pack sits in the pack's minus line."""
+    sh = Sheet("power_in", "Battery inputs A / B, charger, OR-ing and pack monitors", [
+        "Two 10S packs, 30-42 V, hot-swappable. Pack fuse (58 V rated) and BMS live in the pack. Ideal diodes: no current from pack to pack,",
+        "dead pins on an empty input, no gap in BUS42 while one pack is swapped. The fuller pack carries the rover until both are level.",
+        "Charger (42 V CC / CV) feeds both packs through its own ideal diodes, the emptier one first; its minus is board GND, so it needs",
+        "common-port packs (charge and discharge through the same plug). A split-port pack is charged directly, around the board.",
+        "R1 / R212: Kelvin shunts in the packs' minus lines, so each INA228 (A 0x40, B 0x41) counts charge out and in. Discharge reads positive.",
+        "ORGND: the controllers' ground, behind D38. A pack or charger plugged in reversed pulls it down with it instead of burning them",
+        "(LM5050-1 datasheet 8.2.6). Braking energy cannot return to the packs: the brake chopper takes what the rover does not use."],
+        drawn=True, paper="A3")
     W, gnd, v33, lab = marks(sh)
-    Y = 99.06                                      # VBAT rail, then BUS42 after the shunt
+    org = lambda pt, ang=270: lab("L:ORGND", pt, ang)
 
-    jb = CONN2(sh, "XT90PB-M (battery in)", "XT90M", "VBAT", "GND", mirror=True)
-    at_pin(jb, 1, (30.48, Y))
-    W(PIN(jb, 2), (35.56, PIN(jb, 2)[1]), (35.56, 116.84))
-    gnd((35.56, 116.84))
-    W((35.56, 111.76), (43.18, 111.76))
-    sh.mark("flag", (43.18, 111.76))
-    lab("VBAT", (162.56, Y), 90)
-    sh.mark("flag", (53.34, Y))
-    hang(sh, DZ(sh, "SMCJ45A", "VBAT", "GND", fp="SMC", rot=270, MPN="SMCJ45A"), (63.5, Y))
-    for x in (76.2, 91.44):
-        hang(sh, CP(sh, "100uF/100V", "VBAT", "GND", fp="CPR12", rot=0, MPN="EEU-FC2A101"), (x, Y))
-    for x in (106.68, 121.92, 137.16, 152.4):
-        hang(sh, C(sh, 2.2e-6, "VBAT", "GND", fp="C1210", volt=100, rot=0, MPN="GCJ32DR72A225KA01L"), (x, Y))
+    def source(j, net, x, y, refs):
+        """Connector's + rail: input capacitor, bleeder and the clamp for the controllers' IN pin."""
+        c_, r_, d_ = refs
+        at_pin(j, 1, (x, y))
+        W(PIN(j, 1), (x + 45.72, y))
+        lab(net, (x + 45.72, y), 0)
+        sh.mark("flag", (x + 7.62, y))
+        fixed(hang(sh, C(sh, 100e-9, net, "GND", volt=100, rot=0), (x + 15.24, y)), c_)
+        fixed(hang(sh, R(sh, 47e3, net, "GND", rot=0), (x + 25.4, y)), r_)
+        dc = fixed(hang(sh, DS(sh, "PMEG10010ELR", net, "L:ORGND", fp="SOD123W", rot=270, MPN="PMEG10010ELRX"),
+                        (x + 35.56, y), gnd=False), d_)
+        org(PIN(dc, 2))
 
-    # 4-terminal shunt (Kelvin land pattern) with the INA228 input filter straight below its sense fingers
-    rs = sh.add("Device:R_Shunt", "R", "1m 5W", FP["SHUNT2512K"],
-                {1: "VBAT", 2: "L:SNS_P", 3: "L:SNS_N", 4: "BUS42"}, rot=90, mirror="x",
-                fields={"MPN": "CSS2H-2512R-1L00F"})
-    at_pin(rs, 1, (171.45, Y))
-    rs.label_at = {"Reference": (-3.81, -5.08), "Value": (-3.81, -2.54)}
-    W(PIN(jb, 1), PIN(rs, 1))
-    rp = hang(sh, R(sh, 10, "L:SNS_P", "L:INA_P", rot=0), PIN(rs, 2), gap=5.08, gnd=False)
-    rn = hang(sh, R(sh, 10, "L:SNS_N", "L:INA_N", rot=0), PIN(rs, 3), gap=5.08, gnd=False)
-    cf = sh.add("Device:C_Small", "C", "100nF", FP["C0603"], {1: "L:INA_P", 2: "L:INA_N"}, rot=90)
-    at_pin(cf, 1, (PIN(rp, 2)[0], PIN(rp, 2)[1] + 2.54))
-    U = sh.add("PowerBoard_rev3:INA228", "U", "INA228AIDGSR", "Package_SO:TSSOP-10_3x3mm_P0.5mm",
-               {1: "GND", 2: "GND", 3: "INA_ALERT", 4: "I2C_SDA", 5: "I2C_SCL", 6: "+3V3", 7: "GND",
-                8: "L:INA_VB", 9: "L:INA_N", 10: "L:INA_P"}, fields={"MPN": "INA228AIDGSR"})
-    at_pin(U, 10, (PIN(rp, 2)[0], 127.0))
-    P = lambda n: PIN(U, n)
-    W(PIN(rp, 2), P(10))
-    W(PIN(rn, 2), P(9))
-    # 1 k in the VBUS tap (2026-12-27): pins 7 (GND) and 8 sit 0.2 mm apart, and dirt there would otherwise bridge the
-    # fused battery itself. The pin draws about 40 uA (1 M input), so the reading drops 0.1 %.
-    rv = fixed(hang(sh, R(sh, 1e3, "BUS42", "L:INA_VB", rot=0), (P(8)[0], Y), gap=5.08, gnd=False), "R204")
-    rv.label_at = {"Reference": (2.54, -1.27), "Value": (2.54, 1.27)}
-    W(PIN(rv, 2), P(8))
+    def ideal(net_in, net_out, gate, x, y, fets, u_, r_, c_):
+        """Ideal diode: net_in -> net_out. The first FET stands on the rail, a second one in parallel above it."""
+        W((x - 25.4, y), (x - 5.08, y))
+        lab(net_in, (x - 25.4, y), 180)
+        W((x + 5.08, y), (x + 33.02, y))
+        lab(net_out, (x + 33.02, y), 0)
+        for k, ref in enumerate(fets):
+            yq = y - 15.24 * k
+            qf = fixed(sh.add("Transistor_FET:BSC040N10NS5", "Q", "BSC040N10NS5", FP["TDSON8"],
+                              {1: net_in, 4: gate, 5: net_out}, rot=270, mirror="x",
+                              fields={"MPN": "BSC040N10NS5ATMA1"}), ref)
+            at_pin(qf, 1, (x - 5.08, yq))
+            qf.label_at = {"Reference": (-3.81, -7.62), "Value": (-3.81, -5.08)}
+            if k:
+                W((x - 5.08, yq), (x - 15.24, yq), (x - 15.24, y))
+                W((x + 5.08, yq), (x + 15.24, yq), (x + 15.24, y))
+                lab(gate, PIN(qf, 4), 270)
+        u = fixed(sh.add("Power_Management:LM5050-1", "U", "LM5050MK-1", "Package_TO_SOT_SMD:TSOT-23-6",
+                         {1: "L:VS_" + u_, 2: "L:ORGND", 3: "L:ORGND", 4: net_in, 5: gate, 6: net_out},
+                         fields={"MPN": "LM5050MK-1/NOPB"}), u_)
+        at_pin(u, 5, (x, y + 12.7))
+        W((x, y + 7.62), (x, y + 12.7))
+        if len(fets) > 1:
+            lab(gate, (x, y + 10.16), 0)
+        p = lambda n: PIN(u, n)
+        W(p(4), (x - 12.7, p(4)[1]), (x - 12.7, y))
+        W(p(6), (x + 12.7, p(6)[1]), (x + 12.7, y))
+        W(p(3), (x - 10.16, p(3)[1]), (x - 10.16, p(2)[1] + 2.54), (x, p(2)[1] + 2.54), p(2))
+        org((x, p(2)[1] + 2.54))
+        xv = x + 25.4
+        rv = fixed(R(sh, 100, net_out, "L:VS_" + u_, rot=0), r_)
+        at_pin(rv, 1, (xv, y + 5.08))
+        W((xv, y), PIN(rv, 1))
+        W(PIN(rv, 2), (xv, p(1)[1]), p(1))
+        cv = fixed(hang(sh, C(sh, 100e-9, "L:VS_" + u_, "L:ORGND", volt=100, rot=0), (xv, p(1)[1]), gnd=False), c_)
+        org(PIN(cv, 2))
 
-    # supply, I2C, alert pull-up
-    vs = P(6)
-    W(vs, (160.02, vs[1]), (160.02, vs[1] - 5.08))
-    v33((160.02, vs[1] - 5.08))
-    hang(sh, C(sh, 100e-9, "+3V3", "GND", rot=0), (160.02, vs[1]))
-    for n, net in ((3, "INA_ALERT"), (4, "I2C_SDA"), (5, "I2C_SCL")):
-        W(P(n), (215.9, P(n)[1]))
-        lab(net, (215.9, P(n)[1]), 0)
-    ra = R(sh, 10e3, "+3V3", "INA_ALERT", rot=0)
-    at_pin(ra, 2, (203.2, P(3)[1]))
-    v33(PIN(ra, 1))
-    g, a0, a1 = P(7), P(2), P(1)
-    W(g, (g[0], g[1] + 2.54), (a1[0], a1[1] + 2.54), a1)
-    W(a0, (a0[0], a0[1] + 2.54))
-    W((a0[0], a0[1] + 2.54), (a0[0], a0[1] + 5.08))
-    gnd((a0[0], a0[1] + 5.08))
+    def meter(tag, x, y, refs, a0):
+        """Shunt between the pack's minus and GND, INA228 below its sense fingers (IN+ on the GND side)."""
+        new = refs is not None
+        fx = (lambda p, k: fixed(p, refs[k])) if new else (lambda p, k: p)
+        n, inp, inn = f"L:PACK{tag}_N", f"L:INA{tag}_P", f"L:INA{tag}_N"
+        rs = fx(sh.add("Device:R_Shunt", "R", "1m 5W", FP["SHUNT2512K"],
+                       {1: "GND", 2: f"L:SNS{tag}_P", 3: f"L:SNS{tag}_N", 4: n}, rot=90, mirror="x",
+                       fields={"MPN": "CSS2H-2512R-1L00F"}), 0)
+        at_pin(rs, 1, (x, y))
+        rs.label_at = {"Reference": (-3.81, -5.08), "Value": (-3.81, -2.54)}
+        W((x - 5.08, y), PIN(rs, 1))
+        gnd((x - 5.08, y))
+        W(PIN(rs, 4), (x + 17.78, y))
+        lab(n, (x + 17.78, y), 0)
+        rp = fx(hang(sh, R(sh, 10, f"L:SNS{tag}_P", inp, rot=0), PIN(rs, 2), gap=5.08, gnd=False), 1)
+        rn = fx(hang(sh, R(sh, 10, f"L:SNS{tag}_N", inn, rot=0), PIN(rs, 3), gap=5.08, gnd=False), 2)
+        cf = fx(sh.add("Device:C_Small", "C", "100nF", FP["C0603"], {1: inp, 2: inn}, rot=90), 3)
+        at_pin(cf, 1, (PIN(rp, 2)[0], PIN(rp, 2)[1] + 2.54))
+        U = fx(sh.add("PowerBoard_rev3:INA228", "U", "INA228AIDGSR", "Package_SO:TSSOP-10_3x3mm_P0.5mm",
+                      {1: "GND", 2: a0, 3: "INA_ALERT", 4: "I2C_SDA", 5: "I2C_SCL", 6: "+3V3", 7: "GND",
+                       8: f"L:INA{tag}_VB", 9: inn, 10: inp}, fields={"MPN": "INA228AIDGSR"}), 4)
+        at_pin(U, 10, (PIN(rp, 2)[0], y + 27.94))
+        P = lambda k: PIN(U, k)
+        W(PIN(rp, 2), P(10))
+        W(PIN(rn, 2), P(9))
+        # 22 k in the VBUS tap (2026-12-27): a pack plugged in reversed puts -42 V here, and the pin takes 5 mA at most
+        # (1.9 mA through 22 k; 1 k would let 42 mA through). It also keeps dirt between pins 7 (GND) and 8, 0.2 mm
+        # apart, from bridging the battery. The pin's 1 M (0.8-1.2) input makes the reading 2.2 % low: firmware F33.
+        rv = fixed(R(sh, 22e3, f"PACK_{tag}", f"L:INA{tag}_VB", rot=0), refs[5] if new else "R204")
+        at_pin(rv, 1, (P(8)[0], y + 8.89))
+        lab(f"PACK_{tag}", (P(8)[0], y + 6.35), 90)
+        W((P(8)[0], y + 6.35), PIN(rv, 1))
+        rv.label_at = {"Reference": (2.54, -1.27), "Value": (2.54, 1.27)}
+        W(PIN(rv, 2), P(8))
+        vs = P(6)
+        xs = vs[0] - 7.62
+        W(vs, (xs, vs[1]), (xs, vs[1] - 5.08))
+        v33((xs, vs[1] - 5.08))
+        fx(hang(sh, C(sh, 100e-9, "+3V3", "GND", rot=0), (xs, vs[1])), 6)
+        for k, net in ((3, "INA_ALERT"), (4, "I2C_SDA"), (5, "I2C_SCL")):
+            W(P(k), (P(k)[0] + 20.32, P(k)[1]))
+            lab(net, (P(k)[0] + 20.32, P(k)[1]), 0)
+        if not new:                                        # one pull-up serves both alert outputs
+            ra = R(sh, 10e3, "+3V3", "INA_ALERT", rot=0)
+            at_pin(ra, 2, (P(3)[0] + 7.62, P(3)[1]))
+            v33(PIN(ra, 1))
+        g, a0p, a1 = P(7), P(2), P(1)
+        W(g, (g[0], g[1] + 2.54), (a1[0], g[1] + 2.54), a1)
+        if a0 == "GND":
+            W(a0p, (a0p[0], a0p[1] + 2.54))
+        else:                                              # A0 on +3V3: address 0x41
+            W((a0p[0], a0p[1]), (a0p[0], a0p[1] + 1.27), (a1[0] + 5.08, a0p[1] + 1.27), (a1[0] + 5.08, a0p[1] - 2.54))
+            v33((a1[0] + 5.08, a0p[1] - 2.54))
+        W((g[0], g[1] + 2.54), (g[0], g[1] + 5.08))
+        gnd((g[0], g[1] + 5.08))
 
-    # bus side: test point, flag, charger input, label
-    W(PIN(rs, 4), (254.0, Y))
-    lab("BUS42", (254.0, Y), 0)
-    sh.mark("flag", (205.74, Y))
-    jc = CONN2(sh, "XT60PB-M (charger in)", "XT60M", "BUS42", "L:CHG_N")
-    at_pin(jc, 1, (243.84, 114.3))
-    jc.label_at = {"Reference": (2.54, 0), "Value": (2.54, 2.54)}
-    W((238.76, Y), (238.76, 114.3), PIN(jc, 1))
+    def minus(j, net, x, y):
+        W(PIN(j, 2), (x + 5.08, PIN(j, 2)[1]), (x + 5.08, y + 10.16))
+        if net == "GND":
+            gnd((x + 5.08, y + 10.16))
+        else:
+            lab(net, (x + 5.08, y + 10.16), 270)
 
-    # pack charge port: + on the battery side of the shunt, - back to the charger only (female, unlike the charger input)
-    yc = 170.18
-    jbc = CONN2(sh, "XT60PB-F (pack charge port)", "XT60F", "VBAT", "L:CHG_N", mirror=True)   # female since 2026-12-08: its pins are live (VBAT)
-    at_pin(jbc, 1, (30.48, 132.08))
-    W(PIN(jbc, 1), (50.8, 132.08), (50.8, Y))
-    W(PIN(jbc, 2), (45.72, PIN(jbc, 2)[1]), (45.72, yc), (241.3, yc), (241.3, PIN(jc, 2)[1]), PIN(jc, 2))
-    lab("L:CHG_N", (127.0, yc), 0)
-    GTP(sh, (66.04, 124.46))
-    sh.shift(0, -22.86)
+    # references of the first parts follow the sheet order used since the layout freeze: J1 J2 J3, D1, C1-C6, R1-R4, U1
+    XJ, XQ, YA, YB, YC = 33.02, 119.38, 91.44, 157.48, 223.52
+    ja = CONN2(sh, "XT90PB-M (battery A)", "XT90M", "PACK_A", "L:PACKA_N", mirror=True)
+    jc = CONN2(sh, "XT60PB-M (charger in, 42 V)", "XT60M", "CHG_P", "GND", mirror=True)
+    jb = CONN2(sh, "XT90PB-M (battery B)", "XT90M", "PACK_B", "L:PACKB_N", mirror=True)
+    source(ja, "PACK_A", XJ, YA, ("C155", "R209", "D35"))
+    minus(ja, "L:PACKA_N", XJ, YA)
+    source(jb, "PACK_B", XJ, YB, ("C156", "R210", "D36"))
+    minus(jb, "L:PACKB_N", XJ, YB)
+    source(jc, "CHG_P", XJ, YC, ("C157", "R211", "D37"))
+    minus(jc, "GND", XJ, YC)
+
+    ideal("PACK_A", "BUS42", "L:GATE_A", XQ, YA, ("Q29", "Q30"), "U28", "R205", "C151")
+    ideal("PACK_B", "BUS42", "L:GATE_B", XQ, YB, ("Q31", "Q32"), "U29", "R206", "C152")
+    ideal("CHG_P", "PACK_A", "L:GATE_CA", XQ, YC, ("Q33",), "U30", "R207", "C153")
+    ideal("CHG_P", "PACK_B", "L:GATE_CB", XQ + 78.74, YC, ("Q34",), "U31", "R208", "C154")
+
+    # common bus: TVS, bulk and ceramic capacitance
+    Yb, xb = YC, 278.13
+    lab("BUS42", (xb, Yb), 180)
+    W((xb, Yb), (xb + 96.52, Yb))
+    sh.mark("flag", (xb + 7.62, Yb))
+    hang(sh, DZ(sh, "SMBJ45A", "BUS42", "GND", rot=270, MPN="SMBJ45A"), (xb + 15.24, Yb))
+    for k in range(2):
+        hang(sh, CP(sh, "100uF/100V", "BUS42", "GND", fp="CPR12", rot=0, MPN="EEU-FC2A101"), (xb + 30.48 + 13.97 * k, Yb))
+    for k in range(4):
+        hang(sh, C(sh, 2.2e-6, "BUS42", "GND", fp="C1210", volt=100, rot=0, MPN="GCJ32DR72A225KA01L"),
+             (xb + 58.42 + 12.7 * k, Yb))
+    # the controllers' ground, one Schottky above GND
+    xb, y0 = 317.5, 63.5
+    org((xb + 10.16, y0), 180)
+    W((xb + 10.16, y0), (xb + 22.86, y0))
+    sh.mark("flag", (xb + 15.24, y0))
+    d0 = fixed(DS(sh, "PMEG10010ELR", "GND", "L:ORGND", fp="SOD123W", rot=180, MPN="PMEG10010ELRX"), "D38")
+    at_pin(d0, 2, (xb + 22.86, y0))
+    W(PIN(d0, 1), (PIN(d0, 1)[0] + 5.08, y0))
+    gnd((PIN(d0, 1)[0] + 5.08, y0))
+    sh.mark("flag", (PIN(d0, 1)[0] + 5.08, y0))
+    GTP(sh, (xb + 63.5, y0))
+
+    meter("A", 270.51, YA - 27.94, None, "GND")
+    meter("B", 270.51, YB - 17.78, ("R212", "R213", "R214", "C158", "U32", "R215", "C159"), "+3V3")
     return sh
 
 
@@ -1897,10 +1985,10 @@ def sheet_mcu():
     lab("AUX5_SNS", (93.98, ya), 0)
 
     # --- USB-C: VBUS out to the logic OR, CC pull-downs, D-/D+ through the ESD array
-    J = sh.add("Connector:USB_C_Receptacle_USB2.0_16P", "J", "USB4105-GF-A (flash/debug)", FP["USBC"],
+    J = sh.add("Connector:USB_C_Receptacle_USB2.0_16P", "J", "GT-USB-7051A (flash/debug, upright)", FP["USBC"],
                {"A1": "GND", "A4": "VBUS_USB", "A5": "L:CC1", "B5": "L:CC2", "A6": "L:DP_C", "B6": "L:DP_C",
                 "A7": "L:DN_C", "B7": "L:DN_C", "A8": None, "B8": None, "SH": "GND"}, at=(241.3, 101.6),
-               fields={"MPN": "USB4105-GF-A"})
+               fields={"MPN": "GT-USB-7051A"})
     Pj = lambda n: PIN(J, n)
     xu = Pj("A4")[0]
     W(Pj("A4"), (320.04, Pj("A4")[1]))
@@ -2103,7 +2191,7 @@ def sheet_can():
         "Bus pins survive +-58 V faults internally. No external TVS: a 24 V CAN TVS would conduct if a CAN wire touched 42 V.",
         "Split termination enabled by closing both solder jumpers (only at a bus end).",
         "STB has an internal pull-up: the transceiver stays in standby (bus silent) until the ESP32 drives STB low.",
-        "Two Molex CLIK-Mate 4p for daisy-chaining (1 CAN_H, 2 CAN_L, 3 GND, 4 shield): header 502585-0470, plug 502578-0400.",
+        "Two upright JST-XH 4p for daisy-chaining (1 CAN_H, 2 CAN_L, 3 GND, 4 shield), the only 4-pin XH on the board. Plug XHP-4.",
         "CubeMars actuators carry CAN in their power plug and run at 1 Mbit/s. Terminate both bus ends only (120 ohm): here "
         "with the jumpers if the board is an end, in the harness at the far end."],
         drawn=True)
@@ -2154,17 +2242,14 @@ def sheet_can():
 
     # two connectors in parallel (CANH crosses CANL once, without a junction)
     for i, y1 in ((1, 124.46), (2, 149.86)):
-        j = sh.add("Connector_Generic_MountingPin:Conn_01x04_MountingPin", "J",
-                   f"CAN {i} (Molex CLIK-Mate 502585-0470)", FP["CLIK4"],
-                   {1: "CANH", 2: "CANL", 3: "GND", 4: "GND", "MP": "GND"},
-                   fields={"MPN": "502585-0470"})
+        j = sh.add("Connector_Generic:Conn_01x04", "J", f"B4B-XH-A(LF)(SN) (CAN {i})", FP["XH4"],
+                   {1: "CANH", 2: "CANL", 3: "GND", 4: "GND"}, fields={"MPN": "B4B-XH-A(LF)(SN)"})
         at_pin(j, 1, (210.82, y1))
         W((190.5, y1), PIN(j, 1))
         W((195.58, PIN(j, 2)[1]), PIN(j, 2))
-        xg, yg = 205.74, PIN(j, "MP")[1] + 2.54
+        xg, yg = 205.74, PIN(j, 4)[1]
         W(PIN(j, 3), (xg, PIN(j, 3)[1]), (xg, yg + 2.54))
-        W(PIN(j, 4), (xg, PIN(j, 4)[1]))
-        W(PIN(j, "MP"), (PIN(j, "MP")[0], yg), (xg, yg))
+        W(PIN(j, 4), (xg, yg))
         gnd((xg, yg + 2.54))
     return sh
 

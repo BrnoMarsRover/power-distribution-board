@@ -48,9 +48,16 @@ mm, iu = pcbnew.ToMM, pcbnew.FromMM
 I42D, I42C, I24, I12, I5 = 30.0, 22.0, 11.1, 11.1, 11.1
 BOOST_IN, CHARGE = 2.6, 10.0
 SCEN = [
-    ("VBAT", 0.15, {"J1.1": I42D + I42C}, {"R1.1": I42D + I42C}),
-    ("BUS42", 0.15, {"R1.4": I42D + I42C}, {"R5.1": I42D, "R23.1": I42C}),
-    ("BUS42@CHG", 0.15, {"J2.2": CHARGE}, {"R1.4": CHARGE}),              # charger in, rover running from it
+    # two packs: each case is one pack carrying everything (the other is out), the worst the copper can see;
+    # the big connector pad is always the sink: same result, and the solver stays fast
+    ("PACK_A", 0.15, {"Q29.2": (I42D + I42C) / 2, "Q30.2": (I42D + I42C) / 2}, {"J1.1": I42D + I42C}),
+    ("PACK_B", 0.15, {"Q31.2": (I42D + I42C) / 2, "Q32.2": (I42D + I42C) / 2}, {"J3.1": I42D + I42C}),
+    ("BUS42@A", 0.15, {"Q29.5": (I42D + I42C) / 2, "Q30.5": (I42D + I42C) / 2}, {"R5.1": I42D, "R23.1": I42C}),
+    ("BUS42@B", 0.15, {"Q31.5": (I42D + I42C) / 2, "Q32.5": (I42D + I42C) / 2}, {"R5.1": I42D, "R23.1": I42C}),
+    ("PACKA_N", 0.15, {"R1.4": I42D + I42C}, {"J1.2": I42D + I42C}),
+    ("PACKB_N", 0.15, {"R212.4": I42D + I42C}, {"J3.2": I42D + I42C}),
+    ("CHG_P@A", 0.15, {"J2.2": CHARGE}, {"Q33.2": CHARGE}),                # all of the charger into one pack
+    ("CHG_P@B", 0.15, {"J2.2": CHARGE}, {"Q34.2": CHARGE}),
     ("DRN@42D", 0.15, {"R5.4": I42D}, {"Q2.2": I42D / 2, "Q3.2": I42D / 2}),
     ("DRN@42C", 0.15, {"R23.4": I42C}, {"Q6.2": I42C / 2, "Q7.2": I42C / 2}),
     ("OUT42D", 0.15, {"Q2.3": I42D / 2, "Q3.3": I42D / 2}, {"J8.1": I42D / 3, "J9.1": I42D / 3, "J10.1": I42D / 3}),
@@ -65,11 +72,16 @@ SCEN = [
     ("VIN5", 0.15, {"J7.2": I5}, {"R77.1": I5}),
     ("DRN@5", 0.15, {"R77.4": I5}, {"Q16.2": I5}),
     ("OUT5", 0.15, {"Q16.3": I5}, {f"F{k}.1": I5 / 6 for k in range(13, 19)}),
-    ("GND", float(os.environ.get("GND_H", "0.4")),
+    ("GND@A", float(os.environ.get("GND_H", "0.4")),
      dict({"J8.2": I42D / 3, "J9.2": I42D / 3, "J10.2": I42D / 3, "J11.2": I42C / 2, "J12.2": I42C / 2},
           **{f"J{k}.1": I24 / 6 for k in range(14, 20)}, **{f"J{k}.1": I12 / 6 for k in range(20, 26)},
           **{f"J{k}.1": I5 / 6 for k in range(26, 32)}),
-     {"J1.2": I42D + I42C, "J5.1": I24, "J6.1": I12, "J7.1": I5}),
+     {"R1.1": I42D + I42C, "J5.1": I24, "J6.1": I12, "J7.1": I5}),
+    ("GND@B", float(os.environ.get("GND_H", "0.4")),
+     dict({"J8.2": I42D / 3, "J9.2": I42D / 3, "J10.2": I42D / 3, "J11.2": I42C / 2, "J12.2": I42C / 2},
+          **{f"J{k}.1": I24 / 6 for k in range(14, 20)}, **{f"J{k}.1": I12 / 6 for k in range(20, 26)},
+          **{f"J{k}.1": I5 / 6 for k in range(26, 32)}),
+     {"R212.1": I42D + I42C, "J5.1": I24, "J6.1": I12, "J7.1": I5}),
 ]
 
 b, FP = None, {}
@@ -413,7 +425,7 @@ def corridors(board, out=CORRIDORS, log=print):
     grow = int(round(CORR_GROW / CORR_H))
     names, out_masks = [], []
     for name, h, src, snk in SCEN:
-        if name == "GND":
+        if name.split("@")[0] == "GND":
             continue
         net = net_of(name, list(src) + list(snk))
         masks = masks_for(net, g)

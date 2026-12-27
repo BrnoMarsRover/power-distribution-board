@@ -50,7 +50,7 @@
 
 (rule "Hand soldering: power pads connect solid"
   (constraint zone_connection solid)
-  (condition "A.Type == 'Pad' && (A.Library_Link == 'Connector_AMASS:*' || A.Library_Link == 'PowerBoard_rev3:XT90*' || A.Library_Link == 'PowerBoard_rev3:DEANS*' || A.Library_Link == 'Package_TO_SOT_SMD:TO-263*' || A.Library_Link == 'Package_TO_SOT_SMD:TO-252*' || A.Library_Link == 'Fuse:*' || A.Library_Link == 'Resistor_SMD:R_2512*' || A.Library_Link == 'PowerBoard_rev3:R_Bourns_CSS2H*' || A.Library_Link == 'PowerBoard_rev3:WireBridge*' || A.Library_Link == 'PowerBoard_rev3:Fuse_*' || A.Library_Link == 'Inductor_SMD:*')"))
+  (condition "A.Type == 'Pad' && (A.Library_Link == 'Connector_AMASS:*' || A.Library_Link == 'PowerBoard_rev3:XT90*' || A.Library_Link == 'PowerBoard_rev3:DEANS*' || A.Library_Link == 'Package_TO_SOT_SMD:TO-263*' || A.Library_Link == 'Package_TO_SOT_SMD:TO-252*' || A.Library_Link == 'Package_TO_SOT_SMD:TDSON-8*' || A.Library_Link == 'Fuse:*' || A.Library_Link == 'Resistor_SMD:R_2512*' || A.Library_Link == 'PowerBoard_rev3:R_Bourns_CSS2H*' || A.Library_Link == 'PowerBoard_rev3:WireBridge*' || A.Library_Link == 'PowerBoard_rev3:Fuse_*' || A.Library_Link == 'Inductor_SMD:*')"))
 
 (rule "JLC: no blind, buried or micro vias"
   (constraint disallow buried_via micro_via))
@@ -97,10 +97,10 @@
 
 # Mounting hardware (2026-12-27): the holes are GND, and only solder mask separates a washer or a nut from the pours around them. H1 has the
 # unfused battery beside it: 5.5 mm from the hole centre (pad radius 3.2 + 2.3). H5 has OUT12: 4.3 mm, clear of a normal 7 mm washer (its neck needs the width).
-(rule "Mounting hole H1: VBAT stays clear of the hardware"
+(rule "Mounting hole H1: the pack input stays clear of the hardware"
   (layer outer)
   (constraint clearance (min 2.3mm))
-  (condition "A.Type == 'Zone' && A.NetName == 'VBAT' && B.Type == 'Pad' && B.Library_Link == 'MountingHole:*'"))
+  (condition "A.Type == 'Zone' && A.NetName == 'PACK_A' && B.Type == 'Pad' && B.Library_Link == 'MountingHole:*'"))
 
 (rule "Mounting hole H5: OUT12 stays clear of the hardware"
   (layer outer)

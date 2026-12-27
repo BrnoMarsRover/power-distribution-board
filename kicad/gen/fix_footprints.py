@@ -4,10 +4,10 @@
   reference text and silk outlines 0.15 mm thick (JLC silkscreen minimum; the outlines were 0.10 mm until 2026-12-09).
 - ESP32-S3-WROOM-1U_HandSolder: the stock footprint's twelve 0.2 mm thermal vias (below JLC's 0.3 mm
   standard drill) become one 1.2 mm plated hole, so the ground pad can be soldered from the back.
-- USB_C_Receptacle_GCT_USB4105-GF-A_2oz: the stock USB4105 footprint with its four shell-leg pads
-  widened from 1.0 to 1.15 mm (and 0.15 mm taller), so the plated slots keep a 0.275 mm annular ring,
-  above JLC's 0.254 mm minimum for 2 oz outer copper. The four corner SMD pads lose 0.05 mm on the side
-  facing the plastic locating pegs, which brings them from 0.194 to 0.24 mm off the NPTH (JLC 0.2 mm).
+- USB_C_Receptacle_G-Switch_GT-USB-7051A_2oz (2026-12-27, the upright port that replaced the USB4105 at the board edge):
+  the stock footprint with its four shell-leg pads widened from 1.1 to 1.25 mm on the 0.7 mm holes, so they keep a
+  0.275 mm annular ring, above JLC's 0.254 mm minimum for 2 oz outer copper; data pads A6/A7/B6/B7 0.07 mm shorter on
+  the inside, so that one track between the rows joins A7 and B7.
 - ESP32-S3-WROOM-1U_HandSolder (2026-12-09, datasheet pass): the centre paste window, which lay entirely inside the
   1.2 mm hole, is dropped (paste would run into the hole); the other eight stay.
 - TSSOP-8_3x3mm_P0.65mm_SOT505-2 (2026-12-09): KiCad's TSSOP-8 is drawn for SOT505-1 (long leads); U18's Nexperia
@@ -28,20 +28,20 @@ MM = pcbnew.FromMM
 IO = pcbnew.PCB_IO_KICAD_SEXPR()
 
 # first load in the file: later pcbnew.FootprintLoad calls on another library come back untyped (SWIG)
-fp = pcbnew.FootprintLoad(STOCK.replace("RF_Module", "Connector_USB"),
-                          "USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal")
+fp = pcbnew.FootprintLoad(STOCK.replace("RF_Module", "Connector_USB"), "USB_C_Receptacle_G-Switch_GT-USB-7051x")
 for pad in fp.Pads():
     if pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH:
         drill = pad.GetDrillSize()
         pad.SetSize(pcbnew.VECTOR2I(drill.x + MM(0.55), drill.y + MM(0.55)))   # 0.275 mm ring all round
-    elif pad.GetNumber() in ("A1", "B12", "A12", "B1"):   # corner pads: 0.194 -> 0.24 mm to the locating pegs
-        pad.SetSize(pcbnew.VECTOR2I(pad.GetSizeX(), pad.GetSizeY() - MM(0.05)))
-        pad.SetPosition(pad.GetPosition() - pcbnew.VECTOR2I(0, MM(0.025)))      # trimmed on the peg side
-fp.SetFPID(pcbnew.LIB_ID("PowerBoard_rev3", "USB_C_Receptacle_GCT_USB4105-GF-A_2oz"))
-fp.SetLibDescription("GCT USB4105-GF-A USB 2.0 Type-C receptacle; shell-leg pads widened for a 0.275 mm "
-                     "annular ring (JLC 2 oz outer copper)")
+fp.SetFPID(pcbnew.LIB_ID("PowerBoard_rev3", "USB_C_Receptacle_G-Switch_GT-USB-7051A_2oz"))
+fp.SetLibDescription("G-Switch GT-USB-7051A USB 2.0 Type-C receptacle, upright, SMD; shell-leg pads widened for a "
+                     "0.275 mm annular ring (JLC 2 oz outer copper)")
+for p in fp.Pads():                      # data pads 0.07 mm shorter on the inside: one track between the rows
+    if p.GetNumber() in ("A6", "A7", "B6", "B7"):
+        v = p.GetPosition(); sgn = 1 if v.y > 0 else -1
+        p.SetPosition(pcbnew.VECTOR2I(v.x, sgn * MM(0.795))); p.SetSize(pcbnew.VECTOR2I(MM(0.3), MM(0.93)))
 IO.FootprintSave(str(LIB), fp)
-print("USB_C_Receptacle_GCT_USB4105-GF-A_2oz saved, shell pads",
+print("USB_C_Receptacle_G-Switch_GT-USB-7051A_2oz saved, shell pads",
       sorted({tuple(round(pcbnew.ToMM(v), 2) for v in (p.GetSizeX(), p.GetSizeY()))
               for p in fp.Pads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH}))
 

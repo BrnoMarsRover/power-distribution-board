@@ -52,19 +52,6 @@
   "pkg": "SOT-23"
  },
  {
-  "MPN": "502585-0470",
-  "Value": "CAN 1 (Molex CLIK-Mate 502585-0470),CAN 2 (Molex CLIK-Mate 502585-0470)",
-  "Footprint": "Connector_Molex:Molex_CLIK-Mate_502585-0470_1x04-1MP_P1.50mm_Horizontal",
-  "Qty": 2,
-  "Refs": "J34,J35",
-  "match": "exact",
-  "LCSC": "C724099",
-  "model": "502585-0470",
-  "type": "extended",
-  "stock": 22696,
-  "pkg": "SMD,P=1.5mm,Surface Mount，Right Angle"
- },
- {
   "MPN": "ADC128D818CIMTX/NOPB",
   "Value": "ADC128D818",
   "Footprint": "Package_SO:TSSOP-16_4.4x5mm_P0.65mm",
@@ -1390,19 +1377,6 @@
   "pkg": "SMB"
  },
  {
-  "MPN": "SMCJ45A",
-  "Value": "SMCJ45A",
-  "Footprint": "Diode_SMD:D_SMC",
-  "Qty": 1,
-  "Refs": "D1",
-  "match": "exact",
-  "LCSC": "C2994055",
-  "model": "SMCJ45A",
-  "type": "extended",
-  "stock": 4235,
-  "pkg": "SMC"
- },
- {
   "MPN": "SMD2920B300TF/30",
   "Value": "SMD2920B300TF/30",
   "Footprint": "Fuse:Fuse_2920_7451Metric_Pad2.10x5.45mm_HandSolder",
@@ -1544,19 +1518,6 @@
   "type": "extended",
   "stock": 7840,
   "pkg": "VSSOP-19"
- },
- {
-  "MPN": "USB4105-GF-A",
-  "Value": "USB4105-GF-A (flash/debug)",
-  "Footprint": "PowerBoard_rev3:USB_C_Receptacle_GCT_USB4105-GF-A_2oz",
-  "Qty": 1,
-  "Refs": "J32",
-  "match": "exact",
-  "LCSC": "C3020560",
-  "model": "USB4105-GF-A",
-  "type": "extended",
-  "stock": 3541,
-  "pkg": "SMD"
  },
  {
   "MPN": "USBLC6-2SC6",
@@ -2020,5 +1981,83 @@
   "type": "extended",
   "stock": 670,
   "pkg": "SOT-23-6"
+ },
+ {
+  "MPN": "LM5050MK-1/NOPB",
+  "Value": "LM5050MK-1",
+  "Footprint": "Package_TO_SOT_SMD:TSOT-23-6",
+  "Qty": 4,
+  "Refs": "U28-U31",
+  "match": "exact",
+  "LCSC": "C129323",
+  "model": "LM5050MK-1/NOPB",
+  "type": "extended",
+  "stock": 2434,
+  "pkg": "TSOT-23-6"
+ },
+ {
+  "MPN": "BSC040N10NS5ATMA1",
+  "Value": "BSC040N10NS5",
+  "Footprint": "Package_TO_SOT_SMD:TDSON-8-1",
+  "Qty": 6,
+  "Refs": "Q29-Q34",
+  "match": "exact",
+  "LCSC": "C534334",
+  "model": "BSC040N10NS5",
+  "type": "extended",
+  "stock": 42046,
+  "pkg": "TDSON-8(5x6)"
+ },
+ {
+  "MPN": "PMEG10010ELRX",
+  "Value": "PMEG10010ELR",
+  "Footprint": "Diode_SMD:Nexperia_CFP3_SOD-123W",
+  "Qty": 4,
+  "Refs": "D35-D38",
+  "match": "exact",
+  "LCSC": "C179426",
+  "model": "PMEG10010ELRX",
+  "type": "extended",
+  "stock": 15167,
+  "pkg": "SOD-123W"
+ },
+ {
+  "MPN": "GT-USB-7051A",
+  "Value": "GT-USB-7051A (flash/debug, upright)",
+  "Footprint": "PowerBoard_rev3:USB_C_Receptacle_G-Switch_GT-USB-7051A_2oz",
+  "Qty": 1,
+  "Refs": "J32",
+  "match": "exact",
+  "LCSC": "C2843970",
+  "model": "GT-USB-7051A",
+  "type": "extended",
+  "stock": 9131,
+  "pkg": "SMD"
+ },
+ {
+  "MPN": "B4B-XH-A(LF)(SN)",
+  "Value": "B4B-XH-A(LF)(SN) (CAN 1),B4B-XH-A(LF)(SN) (CAN 2)",
+  "Footprint": "Connector_JST:JST_XH_B4B-XH-A_1x04_P2.50mm_Vertical",
+  "Qty": 2,
+  "Refs": "J34,J35",
+  "match": "exact",
+  "LCSC": "C144395",
+  "model": "B4B-XH-A(LF)(SN)",
+  "type": "extended",
+  "stock": 334192,
+  "pkg": "Plugin,P=2.5mm"
+ },
+ {
+  "MPN": "RC0603FR-0747KL",
+  "Value": "47k",
+  "Footprint": "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder",
+  "Qty": 3,
+  "Refs": "R209-R211",
+  "match": "exact",
+  "LCSC": "C105579",
+  "model": "RC0603FR-0747KL",
+  "type": "extended",
+  "stock": 10099011,
+  "pkg": "0603"
  }
 ]

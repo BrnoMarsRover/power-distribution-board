@@ -66,7 +66,7 @@ VIA_KEEP = __import__("power_rails").STRIP_KEEP + [("FLT_24", (68.0, _FY - 0.8, 
 # (net, box): where a net's via may stand in a strip after all, at its edge, because it has no other way: MOTOR_OK
 # from R169 / D21 (on the bottom inside the 5 V strip, walled east by F13's output pad, R169 and VSNS_OUT_54's line)
 VIA_OK = [("MOTOR_OK", (109.3, 80.4, 110.1, 81.4))]
-HV = ("VBAT", "BUS42", "OUT42", "OUT54", "/54 V", "/42 V", "/Brake", "/Battery")
+HV = ("PACK_A", "PACK_B", "CHG_P", "BUS42", "OUT42", "OUT54", "/54 V", "/42 V", "/Brake", "/Battery")
 LAYER_COST = {B: 1.0, IN2: 1.6}
 VIA_COST = 1.6                  # mm of track a via is worth
 CORR_ROUTE = False              # the router ignores the corridors (2026-11-24: pricing vias in them, or only moving GND's
