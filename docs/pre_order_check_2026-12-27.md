@@ -25,8 +25,8 @@ found. Simulated values are estimates, not measurements. Firmware rules and B1-B
 
 ## Limits
 
-- **One pack alone: 20 A continuous.** Board at 45 °C air without a fan: Q31 90 °C at 20 A, about 150 °C at 30 A. 30 A shared by two packs: 83 °C.
-- 10 A charging: 70 °C at the hottest part.
+- **One pack alone: 20 A continuous.** Board at 45 °C air without a fan: the pack's MOSFETs 75 °C at 20 A, 115 °C at 30 A (corrected: a model error had shown 90 and 150 °C), and over 130 °C at 30 A in 60 °C air. 30 A shared by two packs: 82 °C at the hottest part.
+- 10 A charging: 66 °C at the hottest part.
 
 ## Firmware (now F34-F37 and F21 in `design.md`)
 

@@ -849,7 +849,9 @@ comparator with a 1.242 V reference:
 - **Reverse polarity:** a reversed pack or charger does no harm since 2026-12-27 (4.1, with its one exception).
 - **Heat:** in a closed box at 55 °C the board is good for about 30 A of battery current with the boost at 100 W (U10 and
   C1 / C2 are the limits; estimate from before the two-pack change). **One pack alone: 20 A continuous** (45 °C air, no fan: its MOSFETs
-  90 °C at 20 A, about 150 °C at 30 A; 30 A over two packs 83 °C; simulated 2026-12-27). With a fan, or in open air, the design currents hold. Plan airflow over U10 / Q23.
+  75 °C at 20 A, 115 °C at 30 A; hottest part with 30 A over two packs 82 °C, Q23; simulated 2026-12-27 with 1 oz inner copper). *Corrected the
+  same day: the first run put half of a top-side MOSFET's heat into bare board and showed 90 and 150 °C. The 20 A rule stays: at 30 A in 60 °C
+  air the MOSFETs pass 130 °C, where the TG135 board softens, and C1 / C2 their 105 °C.* With a fan, or in open air, the design currents hold. Plan airflow over U10 / Q23.
 - **Mounting:** if the box is metal, use nylon standoffs at H2–H5 and one metal bond at H1. Otherwise the battery return finds
   a second path through the chassis. Support the board under the connector rows.
 - **EMC (estimate):** the boost's ripple is some 23–33 dB above the CISPR 32 class B line on the battery cable at the switching
@@ -877,7 +879,7 @@ comparator with a 1.242 V reference:
 - **F30. Pack state.** Track each pack on its own: absent (under about 5 V), present, charging (current into the pack). Both ALERT
   pins share INA_ALERT, and an absent pack would hold it down for good: switch its undervoltage alert off, and on again when
   the pack returns. Reset a pack's Ah / Wh count when it is plugged in; treat it as full when it sits at the charger's end voltage.
-- **F31. One pack left.** Lower the total current limit to what one pack may give (15–20 A for three strings of NCR18650B, and never over 20 A continuous: the board's heat; set
+- **F31. One pack left.** Lower the total current limit to what one pack may give (15–20 A for three strings of NCR18650B, and never over 20 A continuous: the board's heat in a hot box; set
   it from the final cells) before a pack is pulled, or at once when one disappears. Show on the display which pack is weaker
   and that it is safe to pull it.
 - **F32. Braking.** BRAKE_ACT is normal now. Limit by the resistor's temperature model; drop the drives only at its limit or
