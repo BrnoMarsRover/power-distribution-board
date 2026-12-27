@@ -789,14 +789,15 @@ comparator with a 1.242 V reference:
 
 | Rail | Divider | Trips at (worst case) | Highest voltage at the outputs, simulated with a shorted converter |
 |---|---|---|---|
-| 24 V | 150 k / 6.8 k | 28.6 V (27.0–30.3) | about 34–37 V for some 10 µs, instead of 42 V for good |
-| 12 V | 100 k / 9.1 k | 14.9 V (14.0–15.7) | about 16–20 V |
-| 5 V | 82 k / 22 k | 5.87 V (5.54–6.2) | about 6.4–10 V |
+| 24 V | 150 k / 6.8 k | 28.6 V (27.0–30.3) | 29–31 V typical, up to 35 V worst case; for microseconds, instead of 42 V for good |
+| 12 V | 100 k / 9.1 k | 14.9 V (14.0–15.7) | 15–18 V typical, up to 21 V worst case |
+| 5 V | 82 k / 22 k | 5.87 V (5.54–6.2) | 6–8 V typical, up to 11 V worst case |
 
 - It measures the FETs' drain (behind the shunt) and pulls the TPS48111's EN/UVLO low. Both the main and the
   pre-charge FET open within about 12 µs. It holds for as long as the voltage is there, with the firmware dead or alive.
 - 220 pF at the comparator's input filters spikes; D34 protects the 5 V one's input. The supply is +3V3 (always on).
-- The peak depends on the loads' capacitance: a bare 5 V rail can see close to 10 V for microseconds.
+- The peak depends on the loads' capacitance: a bare 5 V rail can see about 11 V for microseconds. `gen/ovp_sim.py` has the
+  model; the converters' inductors and capacitors in it are assumed (AMPUL publishes neither).
 - It does not latch. When the voltage goes back to normal the eFuse may close again, so firmware has to latch it (F23).
 - The rail inputs themselves have to stand 42 V for hours: SMBJ45A TVS and 63 V capacitors.
 
