@@ -109,7 +109,8 @@ These are the things the generator could not settle on its own:
   pre-charge ramp time (470 µF per drive is assumed).
 - [ ] **Brake resistor.** Size the off-board resistor (10 Ω / 100 W assumed) to the
   rover's braking energy.
-- [x] **Boost inductor footprint.** Coilcraft MSS1583-223MED on KiCad's `L_Coilcraft_MSS1583-XXX`.
+- [x] **Boost inductor footprint.** Bourns SRP1265A-220M (13.5 × 12.5 mm) on KiCad's `L_Coilcraft_MSS1583-XXX`: its
+  contacts reach from 4.0 to 7.0 mm off the middle, the pads from 3.85 to 7.65 mm.
 - [ ] **Aux buck (LM5017).** On first power-up, check the switching frequency (about
   400 kHz) and that the FB ripple is clean, with no bursts of pulses followed by long gaps.
   Then check the output at 0 and 0.5 A. The Type 3 ripple values are TI's starting point.

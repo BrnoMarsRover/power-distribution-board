@@ -17,7 +17,8 @@ CPL positions are the middle of the parts' pads, which is where JLC's own footpr
 Rotations (2026-12-27): JLC turns ITS OWN library footprint, whose zero differs from KiCad's and even between parts in the
 same package, and it counts a bottom-side part as seen from below. jlc_rotation.json holds, per LCSC code, the turn from
 KiCad's footprint to JLC's (degrees, counter-clockwise, 0 = the same); see jlc_angle(). "at": "origin" = place it by
-KiCad's footprint origin (the body's middle) instead of the pads' middle.
+KiCad's footprint origin (the body's middle) instead of the pads' middle. gen/jlc_placement_test.py checks the result
+against the pads of JLC's own footprints: run it after every export.
 
     python3 kicad/gen/jlc_export.py
 """
@@ -80,8 +81,7 @@ def jlc_angle(code, kicad_deg, bottom):
     return (seen - ROT.get(code, {}).get("turn", 0)) % 360
 
 
-GLOBAL = {"MSS1583-223MED": "boost inductor L1 (Coilcraft): no stock (2026-12-27)",
-          "CSS2H-2512R-L500F": "input shunt R5 (Bourns 0.5 mOhm Kelvin): 1 in stock, 2 needed (2026-12-27)"}
+GLOBAL = {}          # MPN -> why; empty since 2026-12-27 (R5 and L1 replaced by stocked parts)
 
 
 def refs(s):
@@ -223,16 +223,18 @@ def main():
              "| Tooling holes | Added by JLC |",
              "", "Spacing: JLC's 2 oz multilayer minimum is 0.15 / 0.15 mm (6 mil; checked 2026-12-27, the older 8/8 mil is gone). The "
              "smallest copper gap here is 0.200 mm, at the 0.5 mm-pitch parts (TPS48111 U2-U6, INA228 U1 / U32, USB-C J32).", "",
-             "Assembly remark for the order: the boost inductor L1 (15 mm, by far the heaviest SMD part) is on the BOTTOM side. "
+             "Assembly remark for the order: the boost inductor L1 (13.5 mm, by far the heaviest SMD part) is on the BOTTOM side. "
              "Reflow the top side first and the bottom side last, so L1 never hangs upside down in the oven.", "",
              "Order option: tick \"Confirm Parts Placement\", so JLC shows its own placement for approval before soldering.", "",
              "Rotations are converted to JLC's own footprints since 2026-12-27 (gen/jlc_rotation.json). Before confirming, compare "
-             "JLC's preview with `placement_check.html` in this folder, the parts without proof first.", "",
+             "JLC's preview with `placement_check.html` in this folder. `gen/jlc_placement_test.py` has compared every part with "
+             "the pads of JLC's own footprint.", "",
              "## Substituted (no stock under the original code)", "", "| Original MPN | Ordered | LCSC | Why | Parts |", "|---|---|---|---|---|"]
     lines += [f"| {a} | {b} | {c} | {d} | {e} |" for a, b, c, d, e in subs]
-    lines += ["", "## Global sourcing at JLC (short of stock; choose \"Global Sourcing\" for these in the BOM step)", "",
-              "| MPN | LCSC | Why | Parts |", "|---|---|---|---|"]
-    lines += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in glob_]
+    if glob_:
+        lines += ["", "## Global sourcing at JLC (short of stock; choose \"Global Sourcing\" for these in the BOM step)", "",
+                  "| MPN | LCSC | Why | Parts |", "|---|---|---|---|"]
+        lines += [f"| {a} | {b} | {c} | {d} |" for a, b, c, d in glob_]
     if fitted:
         lines += ["", "## Fitted by hand", "", "| Part | MPN | Refs |", "|---|---|---|"]
         lines += [f"| {v} | {m} | {rf} |" for v, rf, m in fitted]

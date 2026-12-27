@@ -238,7 +238,7 @@ def power_on_text(r, v):
 
 
 BOOST = dict(vin_min=30.0, vin_max=42.0, vout=54.0, pout=100.0, eff=0.95, fsw=300e3,
-             inductor=("MSS1583-223MED", 22e-6, 10.4, 0.026, "Coilcraft"),
+             inductor=("SRP1265A-220M", 22e-6, 12, 0.0325, "Bourns"),
              fet="FDD86102", qg_at_vcc=14e-9, c_cer=2.2e-6, n_cer=6, cer_derate=0.45,
              c_bulk=100e-6, n_bulk=2, esr_bulk=0.18,     # EEU-FC2A101: 0.18 ohm impedance at 100 kHz
              a_s=10, k_slope=0.85, f_cross=8e3)

@@ -14,14 +14,11 @@ from PIL import Image
 import jlc_export as je
 
 ROT, OUT, mm = je.ROT, je.OUT, pcbnew.ToMM
-SHUNT = ("C2073667", "C4175647", "C2093761")
 PX = 2000
 
 
 def look(ref, code, fp):
     """(marker text, pad the marker stands on, what must be seen)"""
-    if code in SHUNT:
-        return "S", "2", "4-terminal shunt: the two small sense contacts must lie on the two small pads"
     if ref[0] == "J":
         if "XT" in fp:
             return "+", "1" if "XT90" in fp else "2", "cut corners = minus. On this board they always point RIGHT, away from the +"
@@ -63,9 +60,9 @@ def main():
     groups = []
     for r in csv.DictReader((OUT / "bom_jlc.csv").open()):
         code = r["LCSC Part #"]
-        if code not in ROT and code not in SHUNT:
+        if code not in ROT or r["Designator"][0] == "R":
             continue
-        info = ROT.get(code, {"proven": False, "why": "no public copy found (4-terminal: the sense contacts must meet the small pads)"})
+        info = ROT[code]
         for side in ("Top", "Bottom"):
             parts = []
             for ref in r["Designator"].split(","):

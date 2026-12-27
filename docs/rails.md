@@ -50,7 +50,7 @@ The 12 V eFuse starts only once the converter group is fully on, so its pre-char
 | Operating point | 30-42 V in (the converter group's output, OUT42C) -> 54 V, 100 W (1.85 A); the XMG-105HP draws 90 W at most, 70 W of it PoE |
 | Duty cycle | 0.26 - 0.47 (below 50 %, so slope compensation is not critical) |
 | Switching frequency | 300 kHz, RT = 30k |
-| Inductor | MSS1583-223MED (Coilcraft), 22 uH, Isat 10.4 A (above the 8.75 A max current limit), DCR 26 mOhm, 0.32 W |
+| Inductor | SRP1265A-220M (Bourns), 22 uH, Isat 12 A (above the 8.75 A max current limit), DCR 32.5 mOhm, 0.40 W |
 | Input current | 3.51 A average at 30 V, ripple 2.15 A p-p, peak 4.58 A |
 | Current sense R_S | 10 mOhm -> cycle-by-cycle limit 6.5 / 7.5 / 8.8 A (min / typ / max), below Isat |
 | FETs | FDD86102 (100 V, DPAK, Qg 19 nC) for both low and high side. Low gate charge matters: the LM5122 drives both gates from its internal VCC regulator, fed from VIN. That is 8 mA, or 0.35 W in the LM5122 at 42 V in. A D2PAK (117 nC) would burn about 3 W. |

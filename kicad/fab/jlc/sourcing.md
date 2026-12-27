@@ -24,11 +24,11 @@ Upload `gerbers.zip` for the board; then, under PCB Assembly, `bom_jlc.csv` and 
 
 Spacing: JLC's 2 oz multilayer minimum is 0.15 / 0.15 mm (6 mil; checked 2026-12-27, the older 8/8 mil is gone). The smallest copper gap here is 0.200 mm, at the 0.5 mm-pitch parts (TPS48111 U2-U6, INA228 U1 / U32, USB-C J32).
 
-Assembly remark for the order: the boost inductor L1 (15 mm, by far the heaviest SMD part) is on the BOTTOM side. Reflow the top side first and the bottom side last, so L1 never hangs upside down in the oven.
+Assembly remark for the order: the boost inductor L1 (13.5 mm, by far the heaviest SMD part) is on the BOTTOM side. Reflow the top side first and the bottom side last, so L1 never hangs upside down in the oven.
 
 Order option: tick "Confirm Parts Placement", so JLC shows its own placement for approval before soldering.
 
-Rotations are converted to JLC's own footprints since 2026-12-27 (gen/jlc_rotation.json). Before confirming, compare JLC's preview with `placement_check.html` in this folder, the parts without proof first.
+Rotations are converted to JLC's own footprints since 2026-12-27 (gen/jlc_rotation.json). Before confirming, compare JLC's preview with `placement_check.html` in this folder. `gen/jlc_placement_test.py` has compared every part with the pads of JLC's own footprint.
 
 ## Substituted (no stock under the original code)
 
@@ -58,13 +58,6 @@ Rotations are converted to JLC's own footprints since 2026-12-27 (gen/jlc_rotati
 | XT30UPB-F | XT30UPB-F30.G.Y | C108769 | same connector, gold-plated female (Amass) | J26-J31 |
 | XT90PB-F | XT90PB-F.G.Y | C19268045 | same connector, gold-plated (Amass) | J8-J12 |
 | XT90PB-M | XT90PB-M.G.Y | C3040688 | same connector, gold-plated (Amass) | J1,J3 |
-
-## Global sourcing at JLC (short of stock; choose "Global Sourcing" for these in the BOM step)
-
-| MPN | LCSC | Why | Parts |
-|---|---|---|---|
-| CSS2H-2512R-L500F | C2073667 | input shunt R5 (Bourns 0.5 mOhm Kelvin): 1 in stock, 2 needed (2026-12-27) | R5 |
-| MSS1583-223MED | C40612686 | boost inductor L1 (Coilcraft): no stock (2026-12-27) | L1 |
 
 ## Not assembled by JLC
 

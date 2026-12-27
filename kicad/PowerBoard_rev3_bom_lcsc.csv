@@ -15,6 +15,7 @@ Quantity,Manufacturer Part,Manufacturer,Comment,Designator,Footprint
 1,APT2012SYCK,Kingbright,yellow,D19,LED_0805_2012Metric_Pad1.15x1.40mm_HandSolder
 1,AP7361C-33ER-13,Diodes Incorporated,AP7361C-33ER,U12,SOT-223-3_TabPin2
 1,AQY212S,Panasonic,AQY212S,U22,SO-4_4.4x4.3mm_P2.54mm
+1,ASR-M-3-0.5F,Yezhan,0.5m,R5,R_Bourns_CSS2H-2512_Kelvin
 1,ATL431AIDBZR,Texas Instruments,ATL431AIDBZR,U24,SOT-23
 3,B2B-XH-A(LF)(SN),JST,"B2B-XH-A(LF)(SN) (54 V to Zyxel),B2B-XH-A(LF)(SN) (BMS soft-start via E-STOP),B2B-XH-A(LF)(SN) (motor switch)","J13,J36,J38",JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical
 1,B3B-XH-A(LF)(SN),JST,B3B-XH-A(LF)(SN) (host UART to Orin),J33,JST_XH_B3B-XH-A_1x03_P2.50mm_Vertical
@@ -50,7 +51,6 @@ Quantity,Manufacturer Part,Manufacturer,Comment,Designator,Footprint
 6,CL31B226KPHNNNE,Samsung Electro-Mechanics,22uF/10V,"C18,C27,C35,C46,C57,C105",C_1206_3216Metric_Pad1.33x1.80mm_HandSolder
 7,CL32B106KBJNNNE,Samsung Electro-Mechanics,10uF/50V,"C12,C13,C22,C23,C31,C42,C53",C_1210_3225Metric_Pad1.33x2.70mm_HandSolder
 3,CSS2H-2512K-2L00F,Bourns,2m,"R41,R59,R77",R_Bourns_CSS2H-2512_Kelvin
-1,CSS2H-2512R-L500F,Bourns,0.5m,R5,R_Bourns_CSS2H-2512_Kelvin
 3,CSS2H-2512R-1L00F,Bourns,"1m,1m 5W","R1,R23,R212",R_Bourns_CSS2H-2512_Kelvin
 4,EEU-FC2A101,Panasonic,100uF/100V,"C1,C2,C90,C91",CP_Radial_D12.5mm_P5.00mm
 1,ERJ-3RQF3R0V,Panasonic,3,R122,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder
@@ -76,7 +76,6 @@ Quantity,Manufacturer Part,Manufacturer,Comment,Designator,Footprint
 1,MF-USMF005-2,Bourns,MF-USMF005-2,F21,Fuse_1210_3225Metric_Pad1.42x2.65mm_HandSolder
 5,MMBT3904LT1G,onsemi,MMBT3904,"Q5,Q9,Q12,Q15,Q18",SOT-23
 1,MMSZ5242BT1G,onsemi,12V,D11,D_SOD-123
-1,MSS1583-223MED,Coilcraft,22uH 10.4A,L1,L_Coilcraft_MSS1583-XXX
 1,MUN5311DW1T1G,onsemi,MUN5311DW1,Q28,SOT-363_SC-70-6
 1,NCP18XH103F03RB,Murata,10k NTC,TH1,R_0603_1608Metric_Pad0.98x0.95mm_HandSolder
 4,PMEG10010ELRX,Nexperia,PMEG10010ELR,D35-D38,Nexperia_CFP3_SOD-123W
@@ -132,6 +131,7 @@ Quantity,Manufacturer Part,Manufacturer,Comment,Designator,Footprint
 1,SN74LVC1G17DBVR,Texas Instruments,SN74LVC1G17DBVR,U19,SOT-23-5
 3,SR2512FK-7W22RL,YAGEO,22,R178-R180,R_2512_6332Metric_Pad1.40x3.35mm_HandSolder
 2,SR2512JK-7W10RL,YAGEO,10,"R176,R177",R_2512_6332Metric_Pad1.40x3.35mm_HandSolder
+1,SRP1265A-220M,Bourns,22uH 12A,L1,L_Coilcraft_MSS1583-XXX
 1,SRR1260-330M,Bourns,33uH,L2,L_Bourns_SRR1260
 6,STPS3H100U,STMicroelectronics,STPS3H100U,"D12,D22,D23,D31-D33",D_SMB
 1,TCA9535PWR,Texas Instruments,TCA9535PWR,U17,TSSOP-24_4.4x7.8mm_P0.65mm

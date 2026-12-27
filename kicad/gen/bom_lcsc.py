@@ -23,7 +23,7 @@ MFR = [  # MPN prefix -> manufacturer (longest match wins)
     ("AP7361", "Diodes Incorporated"), ("1N5819HW", "Diodes Incorporated"), ("BAS21-7", "Diodes Incorporated"),
     ("SMBJ58A-13-F", "Diodes Incorporated"), ("SMBJ", "Littelfuse"), ("SMCJ", "Littelfuse"),
     ("IPB", "Infineon"), ("STPS", "STMicroelectronics"), ("USBLC6", "STMicroelectronics"),
-    ("ESP32", "Espressif"), ("MF-", "Bourns"), ("CSS2H", "Bourns"), ("SRR", "Bourns"), ("MSS", "Coilcraft"),
+    ("ESP32", "Espressif"), ("MF-", "Bourns"), ("CSS2H", "Bourns"), ("SRR", "Bourns"), ("MSS", "Coilcraft"), ("SRP", "Bourns"), ("ASR-", "Yezhan"),
     ("0154", "Littelfuse"), ("APT2012", "Kingbright"), ("SMD2920", "YAGEO"), ("2920L", "LUTE"), ("C0805C", "KEMET"), ("GT-USB", "G-Switch"), ("LM5050", "Texas Instruments"), ("BSC040", "Infineon"), ("PMEG", "Nexperia"), ("WSL", "Vishay"), ("SS34-E3", "Vishay"),
     ("1N4148W-7-F", "Diodes Incorporated"), ("B340A", "Diodes Incorporated"), ("47053", "Molex"), ("74LVC1G74DP", "Nexperia"),
     ("PMEG", "Nexperia"), ("AO3400A", "Alpha & Omega"), ("ATL431", "Texas Instruments"), ("B3B-", "JST"), ("B6B-", "JST"),
