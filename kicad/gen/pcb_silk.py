@@ -171,7 +171,7 @@ for f in FP.values():
 
 # ---------------------------------------------------------------- output columns: header with polarity
 OBST = {False: obstacles(False), True: obstacles(True)}
-COLS = [("42V DRIVE  40A", 2.0, 24.0), ("42V CONVERTERS", 27.0, 49.0), ("24V OUT 3A EACH", 51.5, 75.6),
+COLS = [("42V DRIVE  40A", 2.0, 24.0), ("42V DC-DC/ARM", 27.0, 49.0), ("24V OUT 3A EACH", 51.5, 75.6),
         ("12V OUT 3A EACH", 77.0, 103.2), ("5V OUT 3A EACH", 104.6, 125.6)]
 for name, x0, x1 in COLS:
     text("+", x0 + 0.8, 73.3, h=1.6, bold=True)

@@ -1565,7 +1565,7 @@ module and chip datasheets and the exported netlist.
   ```
   inputs   USB · BATTERY IN · CHARGER · PACK | 24V IN | 12V IN | 5V IN | POWER BTN, BMS SS,
   switches 42V drive + converter eFuses      | 24V    | 12V    | 5V    | MOTOR SW, ORIN UART
-  outputs  42V DRIVE (3 XT90)  42V CONV (2)  | 24V ×6 | 12V ×6 | 5V ×6 | aux supply
+  outputs  42V DRIVE (3 XT90)  42V DC-DC/ARM (2) | 24V ×6 | 12V ×6 | 5V ×6 | aux supply
            BRAKE RESISTOR XT60 · 54V boost   | Deans  | XT60   | XT30  | (beside the ESP32)
   right column: JST block · aux supply · ESP32 + LEDs · USB, RESET, BOOT · CAN 1 · CAN 2
   bottom-left: 54V boost under the converter XT90s · fuse · 54V ZYXEL out
