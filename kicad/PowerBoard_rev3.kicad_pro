@@ -652,7 +652,15 @@
     "netclass_patterns": [
       {
         "netclass": "HV_Bus",
-        "pattern": "VBAT"
+        "pattern": "PACK_A"
+      },
+      {
+        "netclass": "HV_Bus",
+        "pattern": "PACK_B"
+      },
+      {
+        "netclass": "HV_Bus",
+        "pattern": "CHG_P"
       },
       {
         "netclass": "HV_Bus",
@@ -675,8 +683,12 @@
         "pattern": "/Brake*/BRK_SW"
       },
       {
-        "netclass": "HV_Bus",
-        "pattern": "*/CHG_N"
+        "netclass": "Power",
+        "pattern": "*/PACKA_N"
+      },
+      {
+        "netclass": "Power",
+        "pattern": "*/PACKB_N"
       },
       {
         "netclass": "HV_Power",

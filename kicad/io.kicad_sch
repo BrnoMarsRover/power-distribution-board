@@ -3942,7 +3942,7 @@
 		)
 		(uuid "7955fec2-0710-51ed-8d59-2e58e6694180")
 	)
-	(text "Soft power: the BMS soft-start loop (through the E-STOP) is closed by button pole 1 or by the AQY212S that the ESP32 holds (PWR_HOLD, GPIO40). Pole 2 reads the button (PWR_BTN, GPIO41, low = on). Button off: the ESP32 asks the Jetson to stow and shut down, then releases PWR_HOLD. A reset or a dead ESP32 releases it too."
+	(text "Soft power: the BMS soft-start loop (through the E-STOP) is closed by button pole 1 or by the AQY212S that the ESP32 holds (PWR_HOLD, GPIO4). Pole 2 reads the button (PWR_BTN, GPIO41, low = on). Button off: the ESP32 asks the Jetson to stow and shut down, then releases PWR_HOLD. A reset or a dead ESP32 releases it too."
 		(exclude_from_sim no)
 		(at 20 54 0)
 		(effects
@@ -4139,10 +4139,6 @@
 		(uuid "24faddd8-2899-5bb1-b213-8d4f2c81dfff")
 	)
 	(no_connect
-		(at 109.22 119.38)
-		(uuid "58108a53-3554-54a4-a5e1-460e0de6127d")
-	)
-	(no_connect
 		(at 218.44 185.42)
 		(uuid "663e571c-e717-5738-a2d6-7ce7b68a4e9c")
 	)
@@ -4199,16 +4195,6 @@
 			(type default)
 		)
 		(uuid "0953c762-138f-5ab6-a8c9-acc90552c9cb")
-	)
-	(wire
-		(pts
-			(xy 218.44 104.14) (xy 213.36 104.14)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "09a880e7-b053-5ab4-82fc-b8c0a4cd0c50")
 	)
 	(wire
 		(pts
@@ -4679,16 +4665,6 @@
 			(type default)
 		)
 		(uuid "5335cc94-5a6b-5989-b52a-73b4474342f3")
-	)
-	(wire
-		(pts
-			(xy 218.44 180.34) (xy 213.36 180.34)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "536a6159-f449-5024-9b56-872fdbef43b1")
 	)
 	(wire
 		(pts
@@ -5192,16 +5168,6 @@
 	)
 	(wire
 		(pts
-			(xy 109.22 93.98) (xy 129.54 93.98)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "bbafd04f-2dcb-56b9-bf04-412cd764b088")
-	)
-	(wire
-		(pts
 			(xy 231.14 149.86) (xy 269.24 149.86)
 		)
 		(stroke
@@ -5700,7 +5666,7 @@
 		)
 		(uuid "fdcb5d6e-d215-5157-8435-5d9dc9f4a34e")
 	)
-	(global_label "INP_42D"
+	(global_label "INPG_5"
 		(shape passive)
 		(at 129.54 106.68 0)
 		(fields_autoplaced yes)
@@ -5748,7 +5714,7 @@
 			)
 		)
 	)
-	(global_label "VSNS_OUT_54"
+	(global_label "VSNS_IN_5"
 		(shape passive)
 		(at 195.58 170.18 180)
 		(fields_autoplaced yes)
@@ -5772,7 +5738,7 @@
 			)
 		)
 	)
-	(global_label "INP_5"
+	(global_label "INPG_12"
 		(shape passive)
 		(at 129.54 99.06 0)
 		(fields_autoplaced yes)
@@ -5820,7 +5786,7 @@
 			)
 		)
 	)
-	(global_label "VSNS_OUT_24"
+	(global_label "AUX5_SNS"
 		(shape passive)
 		(at 195.58 162.56 180)
 		(fields_autoplaced yes)
@@ -5844,7 +5810,7 @@
 			)
 		)
 	)
-	(global_label "INPG_42D"
+	(global_label "INP_5"
 		(shape passive)
 		(at 129.54 104.14 0)
 		(fields_autoplaced yes)
@@ -5916,7 +5882,7 @@
 			)
 		)
 	)
-	(global_label "INPG_42C"
+	(global_label "INP_24"
 		(shape passive)
 		(at 129.54 88.9 0)
 		(fields_autoplaced yes)
@@ -5940,7 +5906,7 @@
 			)
 		)
 	)
-	(global_label "INPG_24"
+	(global_label "INP_42D"
 		(shape passive)
 		(at 129.54 111.76 0)
 		(fields_autoplaced yes)
@@ -5964,7 +5930,7 @@
 			)
 		)
 	)
-	(global_label "VSNS_OUT_42D"
+	(global_label "IMON_42C"
 		(shape passive)
 		(at 195.58 106.68 180)
 		(fields_autoplaced yes)
@@ -6060,7 +6026,7 @@
 			)
 		)
 	)
-	(global_label "INP_42C"
+	(global_label "INPG_24"
 		(shape passive)
 		(at 129.54 91.44 0)
 		(fields_autoplaced yes)
@@ -6108,7 +6074,7 @@
 			)
 		)
 	)
-	(global_label "INPG_5"
+	(global_label "INP_42C"
 		(shape passive)
 		(at 129.54 116.84 0)
 		(fields_autoplaced yes)
@@ -6252,7 +6218,7 @@
 			)
 		)
 	)
-	(global_label "VSNS_IN_12"
+	(global_label "VSNS_OUT_5"
 		(shape passive)
 		(at 195.58 175.26 180)
 		(fields_autoplaced yes)
@@ -6276,7 +6242,7 @@
 			)
 		)
 	)
-	(global_label "INPG_12"
+	(global_label "INPG_42D"
 		(shape passive)
 		(at 129.54 114.3 0)
 		(fields_autoplaced yes)
@@ -6300,7 +6266,7 @@
 			)
 		)
 	)
-	(global_label "IMON_5"
+	(global_label "IMON_42D"
 		(shape passive)
 		(at 195.58 101.6 180)
 		(fields_autoplaced yes)
@@ -6348,7 +6314,7 @@
 			)
 		)
 	)
-	(global_label "IMON_42D"
+	(global_label "IMON_12"
 		(shape passive)
 		(at 195.58 91.44 180)
 		(fields_autoplaced yes)
@@ -6372,7 +6338,7 @@
 			)
 		)
 	)
-	(global_label "VSNS_OUT_12"
+	(global_label "NTC_SNS"
 		(shape passive)
 		(at 195.58 165.1 180)
 		(fields_autoplaced yes)
@@ -6444,7 +6410,7 @@
 			)
 		)
 	)
-	(global_label "IMON_42C"
+	(global_label "VSNS_OUT_12"
 		(shape passive)
 		(at 195.58 93.98 180)
 		(fields_autoplaced yes)
@@ -6468,7 +6434,7 @@
 			)
 		)
 	)
-	(global_label "VSNS_IN_5"
+	(global_label "VSNS_IN_12"
 		(shape passive)
 		(at 195.58 177.8 180)
 		(fields_autoplaced yes)
@@ -6516,7 +6482,7 @@
 			)
 		)
 	)
-	(global_label "VSNS_OUT_5"
+	(global_label "IMON_5"
 		(shape passive)
 		(at 195.58 167.64 180)
 		(fields_autoplaced yes)
@@ -6540,7 +6506,7 @@
 			)
 		)
 	)
-	(global_label "IMON_12"
+	(global_label "VSNS_OUT_24"
 		(shape passive)
 		(at 195.58 99.06 180)
 		(fields_autoplaced yes)
@@ -6609,30 +6575,6 @@
 					(size 1.27 1.27)
 				)
 				(justify right)
-			)
-		)
-	)
-	(global_label "INP_24"
-		(shape passive)
-		(at 129.54 93.98 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "feae5776-f010-5b63-96eb-7e29316f5401")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 129.54 93.98 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
 			)
 		)
 	)
@@ -7905,83 +7847,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:GND")
-		(at 213.36 180.34 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "286de89a-85f7-5f73-8ee4-7208b81152c5")
-		(property "Reference" "#PWRio023"
-			(at 213.36 186.69 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 213.36 184.15 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 213.36 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 213.36 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 213.36 180.34 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "136903b7-76c1-569d-bece-1d11fe9d1074")
-		)
-		(instances
-			(project "PowerBoard_rev3"
-				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/a49d71e0-df6f-5957-a2f8-e887a3c1578b"
-					(reference "#PWRio023")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Interface_Expansion:TCA9535PWR")
 		(at 91.44 109.22 0)
 		(unit 1)
@@ -9125,83 +8990,6 @@
 			(project "PowerBoard_rev3"
 				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/a49d71e0-df6f-5957-a2f8-e887a3c1578b"
 					(reference "#PWRio005")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
-		(lib_id "power:GND")
-		(at 213.36 104.14 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "5851c4d5-48b2-56d1-9ff0-2fc56b5e134b")
-		(property "Reference" "#PWRio017"
-			(at 213.36 110.49 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "GND"
-			(at 213.36 107.95 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 213.36 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 213.36 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 213.36 104.14 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b090e405-30f6-57c4-bb9d-99e4f6f3df03")
-		)
-		(instances
-			(project "PowerBoard_rev3"
-				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/a49d71e0-df6f-5957-a2f8-e887a3c1578b"
-					(reference "#PWRio017")
 					(unit 1)
 				)
 			)
@@ -13221,6 +13009,112 @@
 					(reference "#PWRio006")
 					(unit 1)
 				)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 218.44 104.14) (xy 195.58 104.14)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "bd490932-e0a1-42d4-9ee8-a8f4ae8f070a")
+	)
+	(global_label "VSNS_OUT_42D"
+		(shape passive)
+		(at 195.58 104.14 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "c8756aee-6897-41d1-80e3-8510382c3b68")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 195.58 104.14 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(wire
+		(pts
+			(xy 218.44 180.34) (xy 195.58 180.34)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "6b98e908-acd0-4790-8856-9410da324ba8")
+	)
+	(global_label "VSNS_OUT_54"
+		(shape passive)
+		(at 195.58 180.34 180)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify right)
+		)
+		(uuid "49c49021-4822-48f2-9a1d-64d641b4dc04")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 195.58 180.34 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify right)
+			)
+		)
+	)
+	(no_connect
+		(at 109.22 93.98)
+		(uuid "881673db-57cd-41cf-8d9d-c795c54e634e")
+	)
+	(wire
+		(pts
+			(xy 109.22 119.38) (xy 129.54 119.38)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "f8a96e68-3628-41a6-9006-49397172b5d8")
+	)
+	(global_label "INPG_42C"
+		(shape passive)
+		(at 129.54 119.38 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "401bd22e-8881-426c-a2f8-cd24d8186ff9")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 129.54 119.38 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
 			)
 		)
 	)

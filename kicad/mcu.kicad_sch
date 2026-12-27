@@ -4877,7 +4877,7 @@
 		)
 		(uuid "a145ddd0-0b2c-55e0-8c3e-2632b8159777")
 	)
-	(text "Pin map from docs/design.md section 6.6. Strapping pins IO0/45/46 are not used for I/O; IO3 is display MOSI (never burn STRAP_JTAG_SEL)."
+	(text "Pin map from docs/design.md section 6.6. Strapping pins IO0/45/46 are not used for I/O; IO3 is the display chip select (never burn STRAP_JTAG_SEL). The internal ADC is not used: board temperature and the 5.3 V supply go to U21."
 		(exclude_from_sim no)
 		(at 20 24 0)
 		(effects
@@ -5006,10 +5006,6 @@
 		(diameter 0)
 		(color 0 0 0 0)
 		(uuid "efa587a4-fbc3-5606-8a67-fa1588ea3b71")
-	)
-	(no_connect
-		(at 180.34 149.86)
-		(uuid "09e870a7-9cf5-54e1-bde4-2e3c22f2898b")
 	)
 	(no_connect
 		(at 256.54 114.3)
@@ -5371,16 +5367,6 @@
 	)
 	(wire
 		(pts
-			(xy 149.86 139.7) (xy 144.78 139.7)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "3ce7ae11-abff-5c3e-b1fc-94205e9712c7")
-	)
-	(wire
-		(pts
 			(xy 149.86 162.56) (xy 144.78 162.56)
 		)
 		(stroke
@@ -5428,16 +5414,6 @@
 			(type default)
 		)
 		(uuid "46c84de7-9634-586c-be8e-9035872342a8")
-	)
-	(wire
-		(pts
-			(xy 149.86 137.16) (xy 144.78 137.16)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "48664a62-5a23-58a0-b375-ca5e030f387e")
 	)
 	(wire
 		(pts
@@ -5708,16 +5684,6 @@
 			(type default)
 		)
 		(uuid "74bbed2c-cc2f-5af6-a5a0-2e89511399ee")
-	)
-	(wire
-		(pts
-			(xy 149.86 147.32) (xy 144.78 147.32)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "75466099-614a-5d78-a6bd-3f443315a3b0")
 	)
 	(wire
 		(pts
@@ -5998,16 +5964,6 @@
 			(type default)
 		)
 		(uuid "98c67143-4a0a-5a9b-bdeb-2366036e5692")
-	)
-	(wire
-		(pts
-			(xy 193.04 213.36) (xy 193.04 218.44)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "9da5f3a3-01bf-5392-ab2f-060b93fba5f2")
 	)
 	(wire
 		(pts
@@ -6341,16 +6297,6 @@
 	)
 	(wire
 		(pts
-			(xy 180.34 160.02) (xy 185.42 160.02)
-		)
-		(stroke
-			(width 0)
-			(type default)
-		)
-		(uuid "d5a4ae6e-56c9-5cba-8951-9d775533aeaf")
-	)
-	(wire
-		(pts
 			(xy 149.86 152.4) (xy 144.78 152.4)
 		)
 		(stroke
@@ -6609,7 +6555,7 @@
 		)
 		(uuid "f3c59f19-14a8-5211-ae09-ac2cb817c271")
 	)
-	(global_label "DISP_MOSI"
+	(global_label "DISP_CS"
 		(shape passive)
 		(at 144.78 142.24 180)
 		(fields_autoplaced yes)
@@ -6657,7 +6603,7 @@
 			)
 		)
 	)
-	(global_label "SPARE_IO38"
+	(global_label "FAN_PWM"
 		(shape passive)
 		(at 185.42 154.94 0)
 		(fields_autoplaced yes)
@@ -6678,30 +6624,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "SPARE_IO38"
-		(shape passive)
-		(at 193.04 218.44 270)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "0bb60581-de87-5c8a-87fb-0479d4bdb767")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 193.04 218.44 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -6801,7 +6723,7 @@
 			)
 		)
 	)
-	(global_label "FLT_24"
+	(global_label "FLT_5"
 		(shape passive)
 		(at 185.42 137.16 0)
 		(fields_autoplaced yes)
@@ -6873,7 +6795,7 @@
 			)
 		)
 	)
-	(global_label "I2C_SDA"
+	(global_label "PWR_HOLD"
 		(shape passive)
 		(at 144.78 144.78 180)
 		(fields_autoplaced yes)
@@ -6918,30 +6840,6 @@
 					(size 1.27 1.27)
 				)
 				(justify left)
-			)
-		)
-	)
-	(global_label "NTC_SNS"
-		(shape passive)
-		(at 144.78 137.16 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "35d52f3f-fd13-5718-84a8-d61e7c8ec7da")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 144.78 137.16 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
 			)
 		)
 	)
@@ -7089,7 +6987,7 @@
 			)
 		)
 	)
-	(global_label "INA_ALERT"
+	(global_label "DISP_SCK"
 		(shape passive)
 		(at 144.78 160.02 180)
 		(fields_autoplaced yes)
@@ -7137,7 +7035,7 @@
 			)
 		)
 	)
-	(global_label "+5V_LOGIC"
+	(global_label "+5V3_AUX"
 		(shape passive)
 		(at 68.58 172.72 180)
 		(fields_autoplaced yes)
@@ -7161,7 +7059,7 @@
 			)
 		)
 	)
-	(global_label "FAN_PWM"
+	(global_label "CAN_RXD"
 		(shape passive)
 		(at 185.42 147.32 0)
 		(fields_autoplaced yes)
@@ -7209,31 +7107,7 @@
 			)
 		)
 	)
-	(global_label "PWR_HOLD"
-		(shape passive)
-		(at 185.42 160.02 0)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify left)
-		)
-		(uuid "5914889b-edc0-5abe-bb8f-e123b86953f1")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 185.42 160.02 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify left)
-			)
-		)
-	)
-	(global_label "FLT_42C"
+	(global_label "FLT_24"
 		(shape passive)
 		(at 144.78 152.4 180)
 		(fields_autoplaced yes)
@@ -7259,30 +7133,6 @@
 	)
 	(global_label "I2C_SCL"
 		(shape passive)
-		(at 144.78 147.32 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "5cbb3206-9a6a-501d-ad96-40e2deefccb5")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 144.78 147.32 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "CAN_TXD"
-		(shape passive)
 		(at 144.78 165.1 180)
 		(fields_autoplaced yes)
 		(effects
@@ -7294,30 +7144,6 @@
 		(uuid "5d3ec0d1-d233-5035-83a7-b75f9bfad83b")
 		(property "Intersheetrefs" "${INTERSHEET_REFS}"
 			(at 144.78 165.1 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-				(justify right)
-			)
-		)
-	)
-	(global_label "AUX5_SNS"
-		(shape passive)
-		(at 144.78 139.7 180)
-		(fields_autoplaced yes)
-		(effects
-			(font
-				(size 1 1)
-			)
-			(justify right)
-		)
-		(uuid "5e5168d4-e04f-59a2-b987-a51e1ac94957")
-		(property "Intersheetrefs" "${INTERSHEET_REFS}"
-			(at 144.78 139.7 0)
 			(hide yes)
 			(show_name no)
 			(do_not_autoplace no)
@@ -7353,7 +7179,7 @@
 			)
 		)
 	)
-	(global_label "BTN_LED"
+	(global_label "INA_ALERT"
 		(shape passive)
 		(at 144.78 172.72 180)
 		(fields_autoplaced yes)
@@ -7473,7 +7299,7 @@
 			)
 		)
 	)
-	(global_label "FLT_5"
+	(global_label "FLT_12"
 		(shape passive)
 		(at 144.78 175.26 180)
 		(fields_autoplaced yes)
@@ -7497,7 +7323,7 @@
 			)
 		)
 	)
-	(global_label "FLT_12"
+	(global_label "DISP_MOSI"
 		(shape passive)
 		(at 144.78 157.48 180)
 		(fields_autoplaced yes)
@@ -7689,7 +7515,7 @@
 			)
 		)
 	)
-	(global_label "FLT_42D"
+	(global_label "BTN_LED"
 		(shape passive)
 		(at 144.78 149.86 180)
 		(fields_autoplaced yes)
@@ -7713,7 +7539,7 @@
 			)
 		)
 	)
-	(global_label "DISP_CS"
+	(global_label "CAN_STB"
 		(shape passive)
 		(at 185.42 152.4 0)
 		(fields_autoplaced yes)
@@ -7785,7 +7611,7 @@
 			)
 		)
 	)
-	(global_label "CAN_RXD"
+	(global_label "FLT_42C"
 		(shape passive)
 		(at 144.78 167.64 180)
 		(fields_autoplaced yes)
@@ -7809,7 +7635,7 @@
 			)
 		)
 	)
-	(global_label "DISP_SCK"
+	(global_label "FLT_42D"
 		(shape passive)
 		(at 144.78 170.18 180)
 		(fields_autoplaced yes)
@@ -8025,7 +7851,7 @@
 			)
 		)
 	)
-	(global_label "CAN_STB"
+	(global_label "I2C_SDA"
 		(shape passive)
 		(at 144.78 162.56 180)
 		(fields_autoplaced yes)
@@ -9951,96 +9777,6 @@
 		)
 	)
 	(symbol
-		(lib_id "Device:R")
-		(at 193.04 209.55 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom yes)
-		(on_board yes)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "3521b62e-b082-5a8c-8499-fdbbf417036e")
-		(property "Reference" "R159"
-			(at 195.072 209.55 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "10k"
-			(at 193.04 209.55 90)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" "Resistor_SMD:R_0603_1608Metric_Pad0.98x0.95mm_HandSolder"
-			(at 193.04 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 193.04 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 193.04 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "MPN" "RC0603FR-0710KL"
-			(at 193.04 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "1e51e094-8e09-5ec2-b57c-81878355e5d7")
-		)
-		(pin "2"
-			(uuid "776fa861-bf93-5744-b33f-ac10691c78ad")
-		)
-		(instances
-			(project "PowerBoard_rev3"
-				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/0f4c8e4d-36f6-5e6f-a801-0296a18d8e21"
-					(reference "R159")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Connector:TestPoint")
 		(at 88.9 215.9 0)
 		(unit 1)
@@ -11044,7 +10780,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "6.8k"
 			(at 83.82 191.77 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -11087,7 +10823,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "RC0603FR-076K8L"
 			(at 83.82 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -12647,7 +12383,7 @@
 				)
 			)
 		)
-		(property "Value" "10k"
+		(property "Value" "2.2k"
 			(at 30.48 191.77 90)
 			(show_name no)
 			(do_not_autoplace no)
@@ -12690,7 +12426,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0710KL"
+		(property "MPN" "RC0603FR-072K2L"
 			(at 30.48 191.77 0)
 			(hide yes)
 			(show_name no)
@@ -16465,83 +16201,6 @@
 		)
 	)
 	(symbol
-		(lib_id "power:+3V3")
-		(at 193.04 205.74 0)
-		(unit 1)
-		(body_style 1)
-		(exclude_from_sim no)
-		(in_bom no)
-		(on_board no)
-		(in_pos_files yes)
-		(dnp no)
-		(uuid "ea46f026-a383-52fa-af58-f810d53f611a")
-		(property "Reference" "#PWRmcu035"
-			(at 193.04 209.55 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Value" "+3V3"
-			(at 193.04 202.184 0)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Footprint" ""
-			(at 193.04 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Datasheet" ""
-			(at 193.04 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(property "Description" ""
-			(at 193.04 205.74 0)
-			(hide yes)
-			(show_name no)
-			(do_not_autoplace no)
-			(effects
-				(font
-					(size 1.27 1.27)
-				)
-			)
-		)
-		(pin "1"
-			(uuid "b12d4b89-2d9a-5c2f-a364-ed76ee5df519")
-		)
-		(instances
-			(project "PowerBoard_rev3"
-				(path "/516ab0ea-2d5a-54c1-908c-ca4e966c6d14/0f4c8e4d-36f6-5e6f-a801-0296a18d8e21"
-					(reference "#PWRmcu035")
-					(unit 1)
-				)
-			)
-		)
-	)
-	(symbol
 		(lib_id "Device:R")
 		(at 229.87 154.94 270)
 		(unit 1)
@@ -17438,5 +17097,55 @@
 				)
 			)
 		)
+	)
+	(no_connect
+		(at 149.86 147.32)
+		(uuid "0cd98397-fc4b-4b95-ae88-bbc3e814e176")
+	)
+	(no_connect
+		(at 180.34 160.02)
+		(uuid "312093a3-1c14-4237-80ae-1870e5d8d681")
+	)
+	(wire
+		(pts
+			(xy 180.34 149.86) (xy 185.42 149.86)
+		)
+		(stroke
+			(width 0)
+			(type default)
+		)
+		(uuid "700127fe-2bf0-4642-b968-01e5dc22c206")
+	)
+	(global_label "CAN_TXD"
+		(shape passive)
+		(at 185.42 149.86 0)
+		(fields_autoplaced yes)
+		(effects
+			(font
+				(size 1 1)
+			)
+			(justify left)
+		)
+		(uuid "d4276ffb-b22a-4db6-bf4d-da6a83d14b1f")
+		(property "Intersheetrefs" "${INTERSHEET_REFS}"
+			(at 185.42 149.86 0)
+			(hide yes)
+			(show_name no)
+			(do_not_autoplace no)
+			(effects
+				(font
+					(size 1.27 1.27)
+				)
+				(justify left)
+			)
+		)
+	)
+	(no_connect
+		(at 149.86 139.7)
+		(uuid "d98a0383-3358-4a6b-b5e0-ceb7eb167d16")
+	)
+	(no_connect
+		(at 149.86 137.16)
+		(uuid "1b09dba0-b64e-40e7-94cc-ef7ac813d54e")
 	)
 )
