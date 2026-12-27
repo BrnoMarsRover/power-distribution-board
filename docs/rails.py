@@ -121,6 +121,8 @@ RAILS = [
          note="Converter-feed group: two XT90 feeds for three converters (one feed is Y-split in the harness, "
               "so c_out is 1.5 converters' input capacitance per feed), plus the on-board 54 V boost. "
               "24 V 300 W + 12 V 150 W + 5 V 150 W + 54 V 100 W is about 26 A at 30 V, inside the 30 A design. "
+              "Since 2026-12-27 the arm's three AK60-39 share the 24 V converter's feed through a Y splitter (design.md 5.4); "
+              "their capacitance is not counted here. With the chosen converters flat out (18.4 A at 30 V) about 10 A is left for them. "
               "c_extra is the boost's output side and the Zyxel's input (ASSUMED 600 uF), which this "
               "pre-charge also charges, through the boost inductor and its high-side FET's body diode. "
               "Defaults ON, because the 12 V converter powers the Orin."),

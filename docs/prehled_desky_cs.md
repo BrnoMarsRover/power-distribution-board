@@ -21,8 +21,8 @@ není vyrobená. KiCad 10, 4 vrstvy, 150 × 150 mm.
 ## Spínané větve (5× eFuse)
 - Každou větev tvoří řadič TPS48111-Q1, výkonové N-MOSFETy IPB042N10N3G a bočník.
 - Větve:
-  - 42 V pohony: 3× XT90 (pojezd, natáčení kol a AK60-39 na manipulátoru; vypínač motorů vypne všechny)
-  - 42 V napájení měničů: 2× XT90
+  - 42 V pohony: 3× XT90 (pojezd a natáčení kol; vypínač motorů vypne všechny)
+  - 42 V napájení měničů: 2× XT90. Přes rozbočku i tři AK60-39 na manipulátoru, takže rameno drží i po vypnutí motorů
   - 24 V: 6× Deans T
   - 12 V: 6× XT60
   - 5 V: 6× XT30

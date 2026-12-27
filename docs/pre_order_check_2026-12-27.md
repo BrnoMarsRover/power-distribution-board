@@ -41,7 +41,9 @@ found. Simulated values are estimates, not measurements. Firmware rules and B1-B
 - 1 kΩ in each pack's BMS switch wire. Test the BMS switch on one pack before connecting all.
 - J13 (54 V), J36 (motor switch) and J38 (BMS switch) take the same plug. 54 V on J38 would reach the BMSs: mark the plugs and keep the
   J38 lead too short to reach J13.
-- Never run the arm drives without the brake resistor.
+- Never run the drives without the brake resistor.
+- **Arm (2026-12-27):** its three AK60-39 go on the 24 V converter's XT90 (42V CONVERTERS) through a Y splitter, with their own fuse
+  (58 V DC or more). Connect them only with the power off. The motor switch does not stop the arm.
 
 ## First power-on
 
